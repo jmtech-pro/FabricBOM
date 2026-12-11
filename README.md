@@ -28,7 +28,7 @@ Designed to be run entirely offline. Install it as a web app on most modern brow
 - **Inline editing** — edit quantities, notes, product and section names, and item types directly in the BOM table
 - **Drag-to-reorder** — drag products, sections (with everything under them), and individual line items into any order; line items can also be moved with ↑/↓ from the keyboard
 - **Copy & paste** — duplicate a product, or a section with everything under it, anywhere in the BOM; the clipboard persists across reloads and other open tabs, so blocks can be moved between projects
-- **Add part numbers** — with a price list loaded, **Add ▸ Add part numbers** opens on a search of it: part numbers and descriptions, `OR` / `NOT` / `"phrases"`, family and type filters, and one result per part number with its price (term versions -12 / -36 / -60 collapse to -DD). Tap **+ Add**, and again for more. Anything else can be typed in manually, with sub-headings to organize the lines
+- **Add part numbers** — with a price list loaded, **Add ▸ Add part numbers** opens on a search of it: part numbers and descriptions, `OR` / `NOT` / `"phrases"`, family and type filters, and one result per part number (term versions -12 / -36 / -60 collapse to -DD) showing every term's price side by side, with the project's term highlighted. Tap **+ Add**, and again for more. Anything else can be typed in manually, with sub-headings to organize the lines
 - **Configure a product** — **Add ▸ Configure a product…** opens the product list (behind ☰ on a phone) to build a FortiGate, FortiSwitch, FortiAP and more step by step
 
 ### Project Management
