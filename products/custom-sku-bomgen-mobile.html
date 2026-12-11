@@ -645,6 +645,32 @@ input.sku-input {
   font-size: 12px; color: var(--forti-text-secondary); background: var(--forti-white);
   border: 1px dashed var(--forti-input-border); border-radius: var(--radius); padding: 9px 12px; line-height: 1.5;
 }
+/* ── Paste a list ── */
+.paste-card {
+  background: var(--forti-white); border: 1px dashed var(--forti-input-border); border-radius: var(--radius);
+}
+.paste-card.open { border-style: solid; border-color: var(--forti-border); }
+.paste-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px;
+  background: none; border: none; font-family: inherit; font-size: 13px; color: var(--forti-text);
+  text-align: left; cursor: pointer; border-radius: var(--radius);
+}
+.paste-toggle:hover { background: var(--forti-section-header); }
+.paste-toggle svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--forti-text-secondary); }
+.paste-sub { color: var(--forti-text-muted); font-size: 12px; }
+.paste-body { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+.paste-body[hidden] { display: none; }
+/* 16px keeps iOS from zooming in when the box is focused */
+#paste-text { font-family: 'Courier New', monospace; font-size: 16px; min-height: 124px; }
+#paste-text::placeholder { color: var(--forti-text-muted); opacity: .75; }
+.paste-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.paste-result:empty { display: none; }
+.paste-ok, .paste-warn { font-size: 12px; line-height: 1.5; border-radius: 4px; padding: 8px 10px; }
+.paste-ok   { color: #1A6B3A; background: #F0FFF6; border: 1px solid #9BD6B8; }
+.paste-warn { color: var(--forti-warn-text); background: var(--forti-warn-bg); border: 1px solid var(--forti-warn-border); margin-top: 6px; }
+.paste-warn code { font-family: 'Courier New', monospace; font-size: 11px; overflow-wrap: anywhere; }
+.paste-warn .btn { margin-top: 6px; }
+
 #sku-rows:empty::before {
   content: attr(data-empty); display: block; text-align: center;
   font-size: 12px; color: var(--forti-text-muted); padding: 14px 8px;
@@ -769,6 +795,25 @@ input.sku-input {
       <button type="button" class="ps-more" id="ps-more" style="display:none">Show more</button>
     </div>
   </div>
+  <!-- Paste a list: part numbers from an email or spreadsheet, one per line.
+       Shown with or without a price list. -->
+  <div class="paste-card" id="paste-card">
+    <button type="button" class="paste-toggle" id="paste-open" aria-expanded="false" aria-controls="paste-body">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 2.5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1h-1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="5.5" y="1.5" width="5" height="2.5" rx=".8" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span><strong>Paste a list</strong> <span class="paste-sub">— part numbers from an email or spreadsheet</span></span>
+    </button>
+    <div class="paste-body" id="paste-body" hidden>
+      <label for="paste-text">One part number per line, with an optional quantity</label>
+      <textarea id="paste-text" rows="5" spellcheck="false" autocorrect="off" autocapitalize="characters"
+                placeholder="For example:&#10;FG-120G-BDL-950-DD  2&#10;FS-148F, 4&#10;FN-TRAN-SFP+SR  6"></textarea>
+      <div class="paste-actions">
+        <button type="button" class="btn btn-success btn-sm" id="paste-add">Add these</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="paste-close">Close</button>
+      </div>
+      <div class="paste-result" id="paste-result" aria-live="polite"></div>
+    </div>
+  </div>
+
   <div class="ps-nopricing" id="ps-nopricing" style="display:none">
     Tip: load a price list in <strong>Settings</strong> to search part numbers here instead of typing them.
   </div>
@@ -1376,6 +1421,7 @@ function resetForm(skipSeed) {
   document.getElementById('ps-input').value = '';
   document.getElementById('ps-family').value = '';
   document.getElementById('ps-type').value = '';
+  _pasteReset();
   updateRowCountBadge();
   window.scrollTo(0, 0);
   // With a price list the dialog opens on its search box; without one it
@@ -2015,6 +2061,156 @@ async function _prepareMode(seed) {
   // Typing a part number or quantity into a row updates the result buttons and "Add N to BOM".
   document.getElementById('sku-rows').addEventListener('input', e => {
     if (/^(sku|qty)-/.test(e.target.id || '')) { _updateAddLabel(); _psRefreshAdded(); }
+  });
+})();
+
+// ─────────────────────────────────────────────
+//  Paste a list
+//  One part number per line with an optional quantity: text from an email,
+//  or columns copied from a spreadsheet. Spaces, commas, semicolons and tabs
+//  all separate; "2x FS-148F" and "FS-148F x2" work too, and lines with no
+//  part number (a header row, a greeting) are ignored. Every line becomes a
+//  row in the list below, the same rows search and manual entry use.
+//  With a price list loaded, rows are filled from it (term suffixes become
+//  -DD, like a search pick) and part numbers it doesn't have wait for
+//  "Add anyway"; without one, every line is added as typed.
+// ─────────────────────────────────────────────
+let _pasteMissing = [];
+
+const _isQtyTok = t => /^[x×]?\d{1,5}[x×]?$/i.test(t);
+const _isSkuTok = t => !_isQtyTok(t) && t.length >= 3 && /[a-z]/i.test(t) && /[\d-]/.test(t)
+                       && /^[a-z0-9][a-z0-9+\-_./]*$/i.test(t);
+
+function _parsePasted(text) {
+  const items = [];
+  let ignored = 0;
+  for (const raw of String(text || '').split(/\r\n|\r|\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    // Spreadsheet cells arrive tab-separated (and may hold spaces); otherwise split on any separator.
+    const cols = (line.includes('\t') ? line.split('\t') : line.split(/[,;]+|\s+/))
+      .map(c => c.trim().replace(/^["']+|["']+$/g, '').trim()).filter(Boolean);
+    const si = cols.findIndex(_isSkuTok);
+    if (si === -1) { ignored++; continue; }
+    let qi = cols.findIndex((c, i) => i > si && _isQtyTok(c));        // "FS-148F 4"
+    if (qi === -1) qi = cols.findIndex((c, i) => i < si && _isQtyTok(c));  // "4 x FS-148F"
+    const qty  = qi === -1 ? 1 : Math.max(1, parseInt(cols[qi].replace(/[x×]/gi, ''), 10) || 1);
+    const desc = cols.filter((c, i) => i !== si && i !== qi && !/^[x×]$/i.test(c)).join(' ').trim();
+    items.push({ sku: cols[si].toUpperCase(), qty, desc });
+  }
+  return { items, ignored };
+}
+
+function _skuRowCards() { return [...document.querySelectorAll('#sku-rows [data-row-type="sku"]')]; }
+function _rowVal(card, f) { return (document.getElementById(`${f}-${card.dataset.rowId}`)?.value || '').trim(); }
+
+// Add one pasted part number: bump the quantity of a row that already has it,
+// else fill a blank row or a new one — from the price list when it's there.
+function _pasteAddRow(m) {
+  const want = m.g ? m.g.key : m.sku;
+  const existing = _skuRowCards().find(c => _rowVal(c, 'sku').toUpperCase() === want);
+  if (existing) {
+    const qEl = document.getElementById(`qty-${existing.dataset.rowId}`);
+    qEl.value = (parseInt(qEl.value, 10) || 0) + m.qty;
+    return existing;
+  }
+  let card = _skuRowCards().find(c => !_rowVal(c, 'sku') && !_rowVal(c, 'desc'));
+  if (!card) { addSkuRow(null, false); card = _skuRowCards().pop(); }
+  const id = parseInt(card.dataset.rowId, 10);
+  if (m.g) {
+    const v = m.g.variants.find(x => String(x.row.SKU || '').trim().toUpperCase() === m.sku) || _psPick(m.g);
+    fillRowFromPricing(id, rowToAcItem(v.row));
+  } else {
+    document.getElementById(`sku-${id}`).value = m.sku;
+    if (m.desc) document.getElementById(`desc-${id}`).value = m.desc;
+  }
+  document.getElementById(`qty-${id}`).value = m.qty;
+  return card;
+}
+
+const _TERM_WORDS = { '': 'co-term', '12': '1 year', '24': '2 years', '36': '3 years', '48': '4 years', '60': '5 years' };
+
+function _pasteAdd() {
+  const ta  = document.getElementById('paste-text');
+  const out = document.getElementById('paste-result');
+  const { items, ignored } = _parsePasted(ta.value);
+  if (!items.length) {
+    out.innerHTML = `<div class="paste-warn">${ta.value.trim() ? 'No part numbers found in that text.' : 'Paste one or more part numbers first.'}</div>`;
+    return;
+  }
+  // The same part number twice (or as -12 and -36 of one subscription) becomes one row.
+  const byKey = _psIndex ? new Map(_psIndex.map(g => [g.key, g])) : null;
+  const merged = new Map();
+  for (const it of items) {
+    const g  = byKey ? byKey.get(normalizeSkuTerm(it.sku).toUpperCase()) : null;
+    const mk = g ? g.key : it.sku;
+    const m  = merged.get(mk);
+    if (m) { m.qty += it.qty; if (!m.desc) m.desc = it.desc; m.terms.add(_psTermOf(it.sku)); }
+    else merged.set(mk, { ...it, g, terms: new Set([_psTermOf(it.sku)]) });
+  }
+  const all   = [...merged.values()];
+  const found = byKey ? all.filter(m => m.g) : all;
+  _pasteMissing = byKey ? all.filter(m => !m.g) : [];
+  found.forEach(_pasteAddRow);
+  updateRowCountBadge();
+  document.getElementById('err-no-rows').style.display = 'none';
+  ta.value = '';
+
+  const units = found.reduce((s, m) => s + m.qty, 0);
+  let msg = found.length
+    ? `Added ${found.length} part number${found.length !== 1 ? 's' : ''} (${units} unit${units !== 1 ? 's' : ''}) to the list below.`
+    : 'None of these are in the price list.';
+  if (ignored) msg += ` Ignored ${ignored} line${ignored !== 1 ? 's' : ''} without a part number.`;
+  if (!byKey && found.some(m => !m.desc)) msg += ' Fill in any missing descriptions before adding to the BOM.';
+  // Term suffixes became -DD; say so when they don't match the project's term.
+  const projTerm = _psProjectTerm();
+  const pasted = new Set(found.filter(m => m.g).flatMap(m => [...m.terms]).filter(Boolean));
+  if (pasted.size && [...pasted].some(t => t !== projTerm)) {
+    msg += ` Term suffixes (${[...pasted].map(t => '-' + t).join(', ')}) became -DD, so the project's term (${_TERM_WORDS[projTerm] || projTerm}) applies; pick As-Is on a row to keep its own.`;
+  }
+  let html = `<div class="paste-ok">${escHtml(msg)}</div>`;
+  if (_pasteMissing.length) {
+    const list = _pasteMissing.map(m => `<code>${escHtml(m.sku)}</code>${m.qty > 1 ? ' ×' + m.qty : ''}`).join(', ');
+    html += `<div class="paste-warn">Not in the price list: ${list}.<br>
+      <button type="button" class="btn btn-secondary btn-sm" id="paste-anyway">Add anyway — I'll type the descriptions</button></div>`;
+  }
+  out.innerHTML = html;
+}
+
+function _pasteAddAnyway() {
+  if (!_pasteMissing.length) return;
+  const cards = _pasteMissing.map(m => _pasteAddRow({ ...m, g: null }));
+  const n = _pasteMissing.length;
+  _pasteMissing = [];
+  updateRowCountBadge();
+  document.getElementById('paste-result').innerHTML =
+    `<div class="paste-ok">Added ${n} more. Fill in a description for ${n !== 1 ? 'each' : 'it'} before adding to the BOM.</div>`;
+  cards[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function _pasteOpen(open) {
+  const card = document.getElementById('paste-card');
+  const body = document.getElementById('paste-body');
+  body.hidden = !open;
+  card.classList.toggle('open', open);
+  document.getElementById('paste-open').setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(() => document.getElementById('paste-text').focus(), 50);
+}
+
+function _pasteReset() {
+  _pasteMissing = [];
+  document.getElementById('paste-text').value = '';
+  document.getElementById('paste-result').innerHTML = '';
+  _pasteOpen(false);
+}
+
+(function wirePaste() {
+  document.getElementById('paste-open').addEventListener('click', () =>
+    _pasteOpen(document.getElementById('paste-body').hidden));
+  document.getElementById('paste-close').addEventListener('click', _pasteReset);
+  document.getElementById('paste-add').addEventListener('click', _pasteAdd);
+  document.getElementById('paste-result').addEventListener('click', e => {
+    if (e.target.closest('#paste-anyway')) _pasteAddAnyway();
   });
 })();
 

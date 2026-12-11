@@ -1087,7 +1087,7 @@
 <div id="add-menu">
   <button class="dm-item dm-rich" onclick="openSkuModal();closeAddMenu()">
     <svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><circle cx="5.4" cy="5.4" r="3.6" stroke="currentColor" stroke-width="1.2"/><path d="M8.1 8.1l3.2 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <span class="dm-text"><span class="dm-title">Add part numbers</span><span class="dm-desc" id="add-menu-sku-desc">Search the price list or type them in</span></span>
+    <span class="dm-text"><span class="dm-title">Add part numbers</span><span class="dm-desc" id="add-menu-sku-desc">Search the price list, paste a list, or type them in</span></span>
   </button>
   <button class="dm-item dm-rich" onclick="configureProduct()">
     <svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 3.5h5M9.5 3.5h2M1.5 9.5h2M6.5 9.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="5" cy="9.5" r="1.5" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -3568,8 +3568,8 @@ function toggleAddMenu(e) {
   closeCopyMenu();
   closeProjectMenu();
   document.getElementById('add-menu-sku-desc').textContent = _hasPricingData
-    ? 'Search the price list or type them in'
-    : 'Type them in — load a price list in Settings to search';
+    ? 'Search the price list, paste a list, or type them in'
+    : 'Paste or type them in — load a price list in Settings to search';
   placeMenu(menu, e.currentTarget);
 }
 function closeAddMenu() { document.getElementById('add-menu').classList.remove('on'); }
