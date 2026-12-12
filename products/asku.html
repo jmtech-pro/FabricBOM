@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pricing Dataset Search</title>
+<title>Search price list</title>
 <style>
   :root {
     --red:#EE3124; --border:#DDE1E9; --bg:#F2F4F7; --white:#FFFFFF;
@@ -97,7 +97,26 @@
   td.center { text-align: center; }
   .muted { color: var(--textm); }
   mark { background: rgba(238,49,36,.12); border-radius: 2px; padding: 0 1px; color: inherit; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .empty-state { padding: 2.5rem; text-align: center; color: var(--text2); font-size: 13px; }
+  /* Add column (sticky on the left) and clickable rows */
+  th.add-col, td.add-col { position: sticky; left: 0; width: 44px; min-width: 44px; padding: 0; text-align: center; z-index: 1; border-right: 1px solid var(--border); }
+  th.add-col { z-index: 3; background: var(--th); }
+  td.add-col { background: var(--white); }
+  tbody tr:nth-child(even) td.add-col { background: var(--ts); }
+  tbody tr.sku-row { cursor: pointer; }
+  tbody tr.sku-row:hover td, tbody tr.sku-row:focus-visible td { background: #FDF1F0; }
+  tbody tr.sku-row:focus-visible { outline: 2px solid rgba(238,49,36,.6); outline-offset: -2px; }
+  .add-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ib); border-radius: 6px; background: var(--white); color: var(--text); font-size: 17px; line-height: 1; cursor: pointer; padding: 0; }
+  .add-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .add-btn:focus-visible { outline: 2px solid rgba(238,49,36,.7); outline-offset: 1px; }
+  .add-btn.done { background: #2E9E5B; border-color: #2E9E5B; color: #fff; }
+  body.standalone .add-col { display: none; }
+  @media (hover: none) {
+    tbody td { padding-top: 11px; padding-bottom: 11px; }
+    th.add-col, td.add-col { width: 48px; min-width: 48px; }
+    .add-btn { width: 40px; height: 40px; font-size: 20px; }
+  }
   .page-note { padding: 9px 11px; text-align: center; font-size: 11px; color: var(--text2); background: var(--sh); border-top: 1px solid var(--border); }
 
   /* CONTEXT MENU */
@@ -134,8 +153,8 @@
       </svg>
     </div>
     <div>
-      <h1>Pricing Dataset Search</h1>
-      <div class="sub">Search the imported price list from <code>toolbox_shared</code> IndexedDB. Right-click any column header to show/hide columns. Drag headers to reorder. Drag the right edge to resize.</div>
+      <h1>Search price list</h1>
+      <div class="sub">Tap a row to see everything about a part number, or <strong>+</strong> to add it to the end of your BOM. Right-click a column header to show or hide columns; drag headers to reorder and their right edge to resize.</div>
     </div>
   </div>
 
@@ -198,7 +217,7 @@ let _db = null;
 
 /* ── Column registry ── */
 const ALL_COLS = [
-  { key: 'SKU',                       label: 'SKU',         width: 120, align: 'left'   },
+  { key: 'SKU',                       label: 'SKU',         width: 185, align: 'left'   },
   { key: 'Product',                   label: 'Product',     width: 160, align: 'left'   },
   { key: 'Product Family Group',      label: 'Family',      width: 150, align: 'left'   },
   { key: 'Product Type',              label: 'Type',        width: 110, align: 'left'   },
@@ -378,7 +397,7 @@ function filteredRows() {
 function syncTableWidth() {
   const wrap = document.getElementById('table-wrap');
   const cols = visibleCols();
-  const totalW = cols.reduce((s,c)=>s+c.width, 0);
+  const totalW = cols.reduce((s,c)=>s+c.width, 0) + (EMBEDDED ? ADD_W : 0);
   document.getElementById('results-table').style.width = Math.max(totalW, wrap.clientWidth) + 'px';
 }
 
@@ -388,6 +407,13 @@ function buildThead() {
   const tr   = document.getElementById('thead-row');
   tr.innerHTML = '';
   const cols = visibleCols();
+  if (EMBEDDED) {
+    const th = document.createElement('th');
+    th.className = 'add-col';
+    th.style.width = ADD_W + 'px';
+    th.innerHTML = '<span class="sr-only">Add</span>';
+    tr.appendChild(th);
+  }
 
   cols.forEach(col => {
     const th = document.createElement('th');
@@ -427,7 +453,7 @@ function buildThead() {
 function renderTable(rows) {
   const tbody   = document.getElementById('results-body');
   const cols    = visibleCols();
-  const colSpan = cols.length || 1;
+  const colSpan = (cols.length || 1) + (EMBEDDED ? 1 : 0);
   const count   = rows.length;
 
   document.getElementById('result-count').textContent = count.toLocaleString() + ' row' + (count!==1?'s':'');
@@ -446,7 +472,9 @@ function renderTable(rows) {
       if (col.align === 'right')    return `<td style="text-align:right">${hi(raw)}</td>`;
       return `<td title="${esc(raw)}">${hi(raw)}</td>`;
     }).join('');
-    return `<tr>${cells}</tr>`;
+    const sku = String(r.SKU || '').trim();
+    if (!EMBEDDED || !sku) return `<tr>${cells}</tr>`;
+    return `<tr class="sku-row" tabindex="0" data-sku="${esc(sku)}" aria-label="${esc(sku)}: show details"><td class="add-col"><button type="button" class="add-btn" aria-label="Add ${esc(sku)} to the BOM" title="Add to the end of the BOM">+</button></td>${cells}</tr>`;
   }).join('');
 
   const extra = count > PAGE
@@ -582,6 +610,35 @@ function onSearch() {
   renderTable(filteredRows());
 }
 
+/* ── Add to the BOM / details card (handled by the FabricBOM hub) ── */
+const EMBEDDED = window.parent !== window;
+const ADD_W = matchMedia('(hover: none)').matches ? 48 : 44;
+if (!EMBEDDED) document.body.classList.add('standalone');
+function toHub(msg) { if (EMBEDDED) window.parent.postMessage(msg, '*'); }
+document.getElementById('results-body').addEventListener('click', e => {
+  const tr = e.target.closest('tr.sku-row');
+  if (!tr) return;
+  const btn = e.target.closest('.add-btn');
+  if (btn) {
+    toHub({ type: 'FABRICBOM_QUICK_ADD', sku: tr.dataset.sku, qty: 1 });
+    btn.classList.add('done'); btn.textContent = '✓';
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('done'); btn.textContent = '+'; }, 1200);
+    return;
+  }
+  if (String(window.getSelection() || '').length) return;   // selecting text, not opening
+  toHub({ type: 'FABRICBOM_SKU_CARD', sku: tr.dataset.sku });
+});
+document.getElementById('results-body').addEventListener('keydown', e => {
+  const tr = e.target.closest && e.target.closest('tr.sku-row');
+  if (!tr || e.target !== tr) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toHub({ type: 'FABRICBOM_SKU_CARD', sku: tr.dataset.sku }); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const n = e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling;
+    if (n && n.matches('tr.sku-row')) n.focus();
+  }
+});
+
 /* ── Init ── */
 async function init() {
   try {
@@ -611,7 +668,11 @@ async function init() {
     families.forEach(f => { const o=document.createElement('option'); o.value=f; o.textContent=f; famSel.appendChild(o); });
     types.forEach(t    => { const o=document.createElement('option'); o.value=t; o.textContent=t; typSel.appendChild(o); });
 
+    // Opened from the sidebar's "See all …": start with that search
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { document.getElementById('search-input').value = q; compileQuery(q); }
     redraw();
+    if (q) onSearch();
   } catch (err) {
     document.getElementById('results-body').innerHTML =
       `<tr><td class="empty-state">Error reading IndexedDB: ${esc(err.message)}</td></tr>`;
