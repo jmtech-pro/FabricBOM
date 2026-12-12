@@ -359,7 +359,7 @@ input.invalid, select.invalid { border-color:var(--forti-red); }
   <div class="card-body">
     <div class="actions">
       <button class="btn btn-primary" onclick="generateBOM()">Preview BOM</button>
-      <button class="btn btn-green" onclick="addToProjectBOM()">Add to Project BOM</button>
+      <button class="btn btn-green" onclick="addToProjectBOM()">Add to BOM</button>
       <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
       <span id="smsg"></span>
     </div>
@@ -743,7 +743,7 @@ function addToProjectBOM() {
     meta:    _lastMeta,
   }, '*');
   const msg = document.getElementById('smsg');
-  msg.textContent = '✔ Added to Project BOM';
+  msg.textContent = '✔ Added to BOM';
   setTimeout(() => { msg.textContent = ''; }, 3000);
 }
 

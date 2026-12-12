@@ -228,7 +228,7 @@
     </button>
     <button class="btn btn-p" onclick="addToProjectBOM()" style="background:#2E7D32;border-color:#2E7D32;">
       <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Add to Project BOM
+      Add to BOM
     </button>
     <button class="btn btn-s" onclick="resetForm()">
       <svg viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5a5 5 0 1 0 1.2-3.2L1.5 2v3h3" stroke="#6B7589" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -747,7 +747,7 @@ function addToProjectBOM() {
   if (!generateBOM()) return;
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({ type:'FORTIBOM_ADD', product:'FortiSwitch', label:_lastLabel, rows:_lastRows, meta:_lastMeta }, '*');
-    document.getElementById('smsg').textContent = '✓ Added to Project BOM.';
+    document.getElementById('smsg').textContent = '✓ Added to BOM.';
     document.getElementById('smsg').style.color = '#2E7D32';
   }
 }

@@ -467,7 +467,7 @@ input.invalid, select.invalid {
 ════════════════════════════════════════════════════════════ -->
 <div class="actions">
   <button class="btn btn-primary" onclick="generateBOM()">Preview BOM</button>
-  <button class="btn btn-green"   onclick="addToProjectBOM()">Add to Project BOM</button>
+  <button class="btn btn-green"   onclick="addToProjectBOM()">Add to BOM</button>
   <button class="btn btn-ghost"   onclick="resetForm()">Reset</button>
   <span id="smsg"></span>
 </div>
@@ -878,7 +878,7 @@ function addToProjectBOM() {
     }, '*');
   }
   const smsg = document.getElementById('smsg');
-  smsg.textContent = '✓ Added to Project BOM.';
+  smsg.textContent = '✓ Added to BOM.';
   smsg.style.color = '#2E7D32';
 }
 

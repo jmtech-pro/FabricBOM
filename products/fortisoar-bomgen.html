@@ -423,7 +423,7 @@ hr { border: none; border-top: 1px solid var(--forti-border); margin: 14px 0; }
 <!-- Actions -->
 <div class="actions">
   <button onclick="generateBOM()">🔍 Preview BOM</button>
-  <button class="success" onclick="addToProjectBOM()">＋ Add to Project BOM</button>
+  <button class="success" onclick="addToProjectBOM()">＋ Add to BOM</button>
   <button class="secondary" onclick="resetForm()">↺ Reset</button>
   <span id="smsg"></span>
 </div>
@@ -770,7 +770,7 @@ function addToProjectBOM() {
       meta:    _lastMeta,
     }, '*');
     const s = document.getElementById('smsg');
-    s.textContent = '✓ Added to Project BOM.';
+    s.textContent = '✓ Added to BOM.';
     s.style.color = '#2E7D32';
   } else {
     const s = document.getElementById('smsg');

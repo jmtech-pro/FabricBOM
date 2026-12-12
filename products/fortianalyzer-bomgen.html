@@ -36,7 +36,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="build-timestamp" content="2026-05-15T10:00:00Z">
 <meta name="build-id" content="fortianalyzer-bomgen-20260515-100000">
-<meta name="description" content="Build a FortiAnalyzer Bill of Materials for FabricBOM. Configure deployment type, model, quantity, and service add-ons, then add to your Project BOM.">
+<meta name="description" content="Build a FortiAnalyzer Bill of Materials for FabricBOM. Configure deployment type, model, quantity, and service add-ons, then add to your BOM.">
 <meta name="robots" content="noindex">
 <title>FortiAnalyzer BOM Generator — FabricBOM</title>
 <style>
@@ -749,7 +749,7 @@ legend{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.0
   <!-- Action buttons -->
   <div class="btn-row">
     <button class="btn btn-primary" data-fb-role="preview-bom"    onclick="generateBOM()">Preview BOM</button>
-    <button class="btn btn-green"   data-fb-role="add-to-project" onclick="addToProjectBOM()">Add to Project BOM</button>
+    <button class="btn btn-green"   data-fb-role="add-to-project" onclick="addToProjectBOM()">Add to BOM</button>
     <button class="btn btn-ghost"   data-fb-role="reset-form"     onclick="resetForm()">Reset</button>
     <span id="smsg" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
@@ -766,7 +766,7 @@ legend{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.0
       </div>
       <div style="overflow-x:auto;">
         <table id="bom-table" data-fb-role="preview-table">
-          <caption class="visually-hidden">Preview of the FortiAnalyzer BOM rows that will be added to the Project BOM.</caption>
+          <caption class="visually-hidden">Preview of the FortiAnalyzer BOM rows that will be added to the BOM.</caption>
           <thead><tr><th scope="col">Part Number</th><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead>
           <tbody id="bom-tbody"></tbody>
         </table>
@@ -779,7 +779,7 @@ legend{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.0
 <!-- ═══════════════════════════════════════ EXAMPLES ════════════════════════ -->
 <section id="panel-examples" role="tabpanel" aria-labelledby="tab-examples" data-fb-role="panel" class="tab-panel" hidden>
 
-  <div class="callout info" style="margin-bottom:14px;"><span class="ci">💡</span><div>These examples come directly from the FortiAnalyzer ordering guide (FAZ-OG-R24-20251218). Edit quantities as needed, then click <strong>Add Example to Project BOM</strong>.</div></div>
+  <div class="callout info" style="margin-bottom:14px;"><span class="ci">💡</span><div>These examples come directly from the FortiAnalyzer ordering guide (FAZ-OG-R24-20251218). Edit quantities as needed, then click <strong>Add Example to BOM</strong>.</div></div>
 
   <!-- Example 1 -->
   <div class="card" data-example-id="cloud-device">
@@ -808,7 +808,7 @@ legend{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.0
         </table>
       </div>
       <div style="margin-top:10px;">
-        <button class="btn btn-green" data-fb-role="add-example" data-example-id="cloud-device" onclick="addExampleToProjectBOM('cloud-device')">Add Example to Project BOM</button>
+        <button class="btn btn-green" data-fb-role="add-example" data-example-id="cloud-device" onclick="addExampleToProjectBOM('cloud-device')">Add Example to BOM</button>
         <button class="btn btn-ghost" style="margin-left:6px;" data-fb-role="reset-example" data-example-id="cloud-device" onclick="resetExample('cloud-device')">Reset</button>
         <span class="emsg" id="emsg-cloud-device" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true" style="margin-left:8px;"></span>
       </div>
@@ -848,7 +848,7 @@ legend{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.0
         </table>
       </div>
       <div style="margin-top:10px;">
-        <button class="btn btn-green" data-fb-role="add-example" data-example-id="cloud-gbday" onclick="addExampleToProjectBOM('cloud-gbday')">Add Example to Project BOM</button>
+        <button class="btn btn-green" data-fb-role="add-example" data-example-id="cloud-gbday" onclick="addExampleToProjectBOM('cloud-gbday')">Add Example to BOM</button>
         <button class="btn btn-ghost" style="margin-left:6px;" data-fb-role="reset-example" data-example-id="cloud-gbday" onclick="resetExample('cloud-gbday')">Reset</button>
         <span class="emsg" id="emsg-cloud-gbday" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true" style="margin-left:8px;"></span>
       </div>
@@ -873,7 +873,7 @@ legend{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.0
         </table>
       </div>
       <div style="margin-top:10px;">
-        <button class="btn btn-green" data-fb-role="add-example" data-example-id="vm-perp" onclick="addExampleToProjectBOM('vm-perp')">Add Example to Project BOM</button>
+        <button class="btn btn-green" data-fb-role="add-example" data-example-id="vm-perp" onclick="addExampleToProjectBOM('vm-perp')">Add Example to BOM</button>
         <button class="btn btn-ghost" style="margin-left:6px;" data-fb-role="reset-example" data-example-id="vm-perp" onclick="resetExample('vm-perp')">Reset</button>
         <span class="emsg" id="emsg-vm-perp" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true" style="margin-left:8px;"></span>
       </div>
@@ -1836,7 +1836,7 @@ function addToProjectBOM() {
   if(!generateBOM())return false;
   if(window.parent&&window.parent!==window){
     window.parent.postMessage({type:'FABRICBOM_ADD',product:'FortiAnalyzer',label:_lastLabel,rows:cartRowsFrom(_lastRows),meta:_lastMeta},'*');
-    const s=$id('smsg');s.textContent='✓ Added to Project BOM.';s.style.color='#2E7D32';
+    const s=$id('smsg');s.textContent='✓ Added to BOM.';s.style.color='#2E7D32';
   } else {
     const s=$id('smsg');s.textContent='✓ (standalone — no parent shell)';s.style.color='#6B7589';
   }
@@ -1890,7 +1890,7 @@ function addExampleToProjectBOM(exId) {
   if(window.parent&&window.parent!==window){
     window.parent.postMessage({type:'FABRICBOM_ADD',product:'FortiAnalyzer',label:'FortiAnalyzer — Example: '+ex.title,rows:cartRowsFrom(rows),meta:{source:'example',exampleId:exId}},'*');
   }
-  if(msg){msg.textContent='✓ Added to Project BOM.';msg.style.color='#2E7D32';}
+  if(msg){msg.textContent='✓ Added to BOM.';msg.style.color='#2E7D32';}
   return true;
 }
 function resetExample(exId) {

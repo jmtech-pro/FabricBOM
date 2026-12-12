@@ -368,7 +368,7 @@ button:hover { opacity:.85; }
 ═══════════════════════════════════════════════════════════ -->
 <div class="actions">
   <button class="btn-primary" onclick="generateBOM()">Preview BOM</button>
-  <button class="btn-success" onclick="addToProjectBOM()">Add to Project BOM</button>
+  <button class="btn-success" onclick="addToProjectBOM()">Add to BOM</button>
   <button class="btn-neutral" onclick="resetForm()">Reset</button>
   <span id="smsg"></span>
 </div>
@@ -708,7 +708,7 @@ function addToProjectBOM() {
     }, '*');
   }
   const s = document.getElementById('smsg');
-  s.textContent = '✓ Added to Project BOM.';
+  s.textContent = '✓ Added to BOM.';
   s.style.color = '#2E7D32';
 }
 

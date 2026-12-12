@@ -870,7 +870,7 @@
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8a4.6 4.6 0 0 0-4.6 4.6v2.7c0 .7-.2 1.4-.6 2l-1 1.6h12.4l-1-1.6c-.4-.6-.6-1.3-.6-2V7.4A4.6 4.6 0 0 0 10 2.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.1 16.2a2 2 0 0 0 3.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <span id="notif-count" hidden></span>
   </button>
-  <button id="cart-btn" onclick="showPBV()" title="Project BOM">
+  <button id="cart-btn" onclick="showPBV()" title="Current BOM">
     <svg viewBox="0 0 15 15" fill="none"><path d="M1 1h2l2 7h7l1-5H5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="13" r="1" fill="currentColor"/></svg>
     <span id="bom-save-dot" class="save-dot"></span>
     <span id="cbadge" aria-label="Items in BOM">0</span>
@@ -886,7 +886,7 @@
 <div id="main" role="presentation">
   <nav id="sidebar" aria-label="Product navigation">
     <div class="nav-action-wrap">
-      <button class="nav-action" id="new-bom-btn" onclick="newProject()" title="Clear the Project BOM and Project Information and start fresh">
+      <button class="nav-action" id="new-bom-btn" onclick="newProject()" title="Clear the current BOM and its project details and start fresh">
         <svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M7 1H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5L7 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 1v4h4" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 6.2v3.6M4.7 8h3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         New BOM
       </button>
@@ -894,13 +894,13 @@
     <div class="nsl" style="padding-bottom:4px;">Project</div>
     <div class="ni proj" id="nav-proj" onclick="showPBV()" tabindex="0" role="button">
       <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="#E8EAF0" stroke-width="1.2"/><path d="M5 6h8M5 9h8M5 12h5" stroke="#E8EAF0" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <span class="ni-label">Project BOM</span>
+      <span class="ni-label">Current BOM</span>
       <span id="nav-bom-save-dot" class="save-dot" style="margin-left:2px;"></span>
       <span class="ni-badge" id="sb-badge">0</span>
     </div>
     <div class="ni" id="nav-saved" onclick="showSavedProjects()" tabindex="0" role="button">
       <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="2" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="4" y="9" width="10" height="5" rx="1" stroke="currentColor" stroke-width="1.1"/></svg>
-      <span class="ni-label">Saved Projects</span>
+      <span class="ni-label">Saved BOMs</span>
       <span class="ni-badge" id="sp-badge">0</span>
     </div>
     <div class="n-sep" style="margin-top:8px;"></div>
@@ -932,7 +932,7 @@
     </a>
   </nav>
 
-  <main id="content" role="main" aria-label="Product configurator and project BOM">
+  <main id="content" role="main" aria-label="Product configurator and BOM">
     <div id="ch">
       <span class="bci">FabricBOM</span>
       <span class="bcs">›</span>
@@ -960,11 +960,11 @@
         <ol class="ws-steps">
           <li><span class="sn">1</span>Pick a product from the left sidebar</li>
           <li><span class="sn">2</span>Configure options in the product page</li>
-          <li><span class="sn">3</span>Click "Add to Project BOM" at the bottom of that page</li>
-          <li><span class="sn">4</span>Repeat for each product, then open Project BOM</li>
+          <li><span class="sn">3</span>Click "Add to BOM" at the bottom of that page</li>
+          <li><span class="sn">4</span>Repeat for each product, then open Current BOM</li>
         </ol>
         <div class="hint">Multiple runs of the same product are supported</div>
-        <div class="hint">Already know your part numbers? Use <strong>Add part numbers</strong> or load a project from <strong>Saved Projects</strong> — the product pages are optional.</div>
+        <div class="hint">Already know your part numbers? Use <strong>Add part numbers</strong> or open one from <strong>Saved BOMs</strong> — the product pages are optional.</div>
         <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center;">
           <button class="btn bs" onclick="openImport()" title="Open a FabricBOM project — a .fbom file, or an Excel / CSV file exported from FabricBOM"><svg viewBox="0 0 13 13" fill="none"><path d="M6.5 9V1.5M3.5 4.5l3-3 3 3" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round"/></svg>Open file</button>
           <button class="btn bp" onclick="openSkuModal()"><svg viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="7" rx="1" stroke="#fff" stroke-width="1.1"/><path d="M3.5 6.5h6M6.5 5v3" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg>Add part numbers</button>
@@ -980,7 +980,7 @@
       <!-- Project header: name, details line, term, scope. "Edit details" opens the form. -->
       <div id="proj-info-card" class="view-mode">
         <div class="ph">
-          <div class="ph-eyebrow">Project BOM</div>
+          <div class="ph-eyebrow">Current BOM</div>
           <h1 class="ph-title empty" id="ph-title">Untitled project</h1>
           <div class="ph-meta">
             <span class="ph-meta-items" id="ph-meta-items"></span>
@@ -1036,7 +1036,7 @@
           <button type="button" class="tb-paste-x" onclick="clearClip()" aria-label="Clear the copied item" title="Clear the copied item"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         </div>
         <span class="tb-spacer"></span>
-        <button type="button" class="tb-btn" id="save-btn" onclick="saveProject()" title="Save this project to Saved Projects">
+        <button type="button" class="tb-btn" id="save-btn" onclick="saveProject()" title="Save this BOM to Saved BOMs">
           <svg class="ico-saved" width="14" height="14" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 7l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="save-btn-label">Save</span><span id="save-btn-dot" class="save-dot"></span>
         </button>
@@ -1097,7 +1097,7 @@
       <div class="lc">
         <div class="lch">
           <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="1" stroke="#6B7589" stroke-width="1.1"/><rect x="4" y="1" width="5" height="4" rx=".5" stroke="#6B7589" stroke-width="1.1"/><rect x="3" y="7" width="7" height="4" rx=".5" stroke="#6B7589" stroke-width="1.1"/></svg>
-          <h2>Saved Projects</h2>
+          <h2>Saved BOMs</h2>
           <button class="btn bs" style="margin-left:auto;font-size:11px;padding:4px 10px;" onclick="backupProjects()" title="Download a Markdown backup of all saved projects"><svg viewBox="0 0 13 13" fill="none" style="width:12px;height:12px;"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Backup All</button>
         </div>
         <div id="spv-filter-wrap">
@@ -1286,7 +1286,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
               <button class="btn bd" onclick="clearScope('pricing')">Clear Pricelist</button>
               <button class="btn bd" onclick="clearScope('history')">Clear Version History</button>
-              <button class="btn bd" onclick="clearScope('saved')">Clear Saved Projects</button>
+              <button class="btn bd" onclick="clearScope('saved')">Clear Saved BOMs</button>
               <button class="btn bd" onclick="clearScope('all')">Clear Everything</button>
             </div>
             <div style="font-size:11px;color:var(--c-textm);margin-top:6px;line-height:1.5;">
@@ -1498,7 +1498,7 @@
     <div style="padding:18px;font-size:13px;color:var(--c-text);line-height:1.6;">
       <p id="bom-share-msg"></p>
       <p style="margin-top:10px;font-size:12px;color:#C0392B;background:#FEF0EE;border:1px solid #F5C6C2;border-radius:3px;padding:8px 12px;">
-        Your current Project BOM will be replaced. Consider saving it first.
+        Your current BOM will be replaced. Consider saving it first.
       </p>
     </div>
     <div style="padding:12px 18px;border-top:1px solid var(--c-border);display:flex;justify-content:flex-end;gap:8px;background:var(--c-sh);">
@@ -2228,7 +2228,7 @@ function loadProduct(path, label, navEl) {
 function showPBV() {
   _saveNavState({ type: 'pbv' });
   setActiveNav(document.getElementById('nav-proj'));
-  document.getElementById('bc').textContent = 'Project BOM';
+  document.getElementById('bc').textContent = 'Current BOM';
   document.getElementById('pfw').style.display = 'none';
   document.getElementById('spv').style.display = 'none';
   const stv = document.getElementById('stv'); if (stv) stv.style.display = 'none';
@@ -2295,7 +2295,7 @@ function showAbout() {
       <span style="font-size:22px;font-weight:700;letter-spacing:.01em;"><span style="color:var(--forti-red);">Fabric</span><span style="color:#2A2F3A;">BOM</span></span>
     </div>
     <span style="font-size:12px;color:var(--forti-text-muted);margin-bottom:8px;">v1.0.1.f</span>
-    <p>Cross-product Bill of Materials generator for Fortinet deployments. Build BOMs per product, then combine them into a Project BOM.</p>
+    <p>Cross-product Bill of Materials generator for Fortinet deployments. Build BOMs per product, then combine them into one BOM.</p>
     <div class="hint" style="max-width:380px;text-align:left;">
       <strong style="color:#4A5168;display:block;margin-bottom:4px;">Disclaimer</strong>
       FabricBOM is not an officially sanctioned Fortinet product. Always validate output against the official Fortinet product ordering guides.
@@ -2342,7 +2342,7 @@ window.addEventListener('message', e => {
     renderGroups();
     saveCart();
     markDirty();
-    toast(`✓ Added to Project BOM: ${label || 'part numbers'}`);
+    toast(`✓ Added to BOM: ${label || 'part numbers'}`);
     if (cart.length === 1) showPBV();
   }
 });
@@ -2377,9 +2377,9 @@ function updateSaveIndicator() {
     sb.classList.toggle('is-saved', saved);
     sb.classList.toggle('is-dirty', dirty);
     document.getElementById('save-btn-label').textContent = saved ? 'Saved' : 'Save';
-    sb.title = saved ? 'Saved to Saved Projects — no unsaved changes'
-             : dirty ? 'Unsaved changes — click to save this project to Saved Projects'
-             : 'Save this project to Saved Projects';
+    sb.title = saved ? 'Saved to Saved BOMs — no unsaved changes'
+             : dirty ? 'Unsaved changes — click to save this BOM to Saved BOMs'
+             : 'Save this BOM to Saved BOMs';
   }
 }
 function markDirty() { bomDirty = true; updateSaveIndicator(); }
@@ -2463,7 +2463,7 @@ function updateSectionLabel(entryId, rowIdx, value) {
   markDirty();
   renderGroups();
 }
-function clearCart() { if (!confirm('Clear all items from the Project BOM?')) return; cart=[]; seq=0; if (location.hash.startsWith('#bom=')) history.replaceState(null, '', location.pathname); updateBadges(); renderGroups(); saveCart(); markSaved(); }
+function clearCart() { if (!confirm('Clear all items from the current BOM?')) return; cart=[]; seq=0; if (location.hash.startsWith('#bom=')) history.replaceState(null, '', location.pathname); updateBadges(); renderGroups(); saveCart(); markSaved(); }
 function newProject() {
   // Warn whenever there is anything to lose — BOM items and/or Project Information.
   const itemN = cart.filter(c => !c._type).length;
@@ -4005,7 +4005,7 @@ function saveProject() {
 function showSavedProjects() {
   _saveNavState({ type: 'spv' });
   setActiveNav(document.getElementById('nav-saved'));
-  document.getElementById('bc').textContent = 'Saved Projects';
+  document.getElementById('bc').textContent = 'Saved BOMs';
   document.getElementById('pfw').style.display = 'none';
   document.getElementById('pbv').style.display = 'none';
   const stv = document.getElementById('stv'); if (stv) stv.style.display = 'none';
@@ -4059,7 +4059,7 @@ function renderSavedProjects() {
       : `<div class="sp-empty">
       <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="5" stroke="#9BA5BA" stroke-width="2"/><rect x="16" y="6" width="16" height="14" rx="2" stroke="#9BA5BA" stroke-width="2"/><rect x="12" y="26" width="24" height="12" rx="2" stroke="#9BA5BA" stroke-width="2"/></svg>
       <h3>No saved projects yet</h3>
-      <p>Use the <strong>Save Project</strong> button in your Project BOM to save a snapshot you can resume later.</p>
+      <p>Use <strong>Save</strong> on your current BOM to keep a copy you can come back to later.</p>
     </div>`;
     return;
   }
@@ -4122,7 +4122,7 @@ function toggleRevisions(projectKey) {
 function loadSavedProject(id) {
   const snap = savedProjects.find(p => p.id === id);
   if (!snap) return;
-  if (cart.length && !confirm(`Load "${snap.meta.cust || 'this project'}"? Your current Project BOM will be replaced.`)) return;
+  if (cart.length && !confirm(`Load "${snap.meta.cust || 'this project'}"? Your current BOM will be replaced.`)) return;
   cart = JSON.parse(JSON.stringify(snap.cart));
   seq  = snap.seq;
   collapsedGroups = new Set(Array.isArray(snap.collapsed) ? snap.collapsed : []);
@@ -4459,7 +4459,7 @@ async function downloadBOM(fmt) {
 
   if (typeof XLSX === 'undefined') { toast('⚠ Excel export unavailable — the spreadsheet library did not load'); return; }
   const info = bomInfoRows();
-  const aoa = [['FabricBOM — Project BOM'], ...info, [], t.header, ...t.rows];
+  const aoa = [['FabricBOM — Bill of Materials'], ...info, [], t.header, ...t.rows];
   const hdrRow = info.length + 2;                       // 0-based index of the column header row
   const lastDataRow = hdrRow + t.rows.length;
   if (t.priced && t.anyPrice) {
@@ -4777,7 +4777,7 @@ function parseImportFile(file) {
         if (result.via === 'exact')  msg += ' Exact copy of the exported project.';
         if (result.via === 'edited') msg += ' Your edits in the spreadsheet are included.';
       }
-      if (cart.length) msg += ' This replaces the current Project BOM.';
+      if (cart.length) msg += ' This replaces the current BOM.';
       warn.textContent = msg;
       warn.style.display='block'; warn.style.color='#1A6B3A'; warn.style.background='#F0FFF6'; warn.style.borderColor='#9BD6B8';
     } catch(err) { fail('Could not read this file: ' + err.message); }

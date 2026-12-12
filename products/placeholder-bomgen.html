@@ -458,7 +458,7 @@
   </div>
   <div>
     <h1>Placeholder Product — BOM Generator</h1>
-    <div class="subtitle">Configure product specifics below, then click Preview BOM or Add to Project BOM</div>
+    <div class="subtitle">Configure product specifics below, then click Preview BOM or Add to BOM</div>
   </div>
 </div>
 
@@ -537,7 +537,7 @@
     </button>
     <button class="btn btn-primary" onclick="addToProjectBOM()" style="background:#2E7D32;border-color:#2E7D32;">
       <svg viewBox="0 0 14 14" fill="none"><path d="M7 1v9M3.5 6.5l3.5 3.5 3.5-3.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-1" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Add to Project BOM
+      Add to BOM
     </button>
     <button class="btn btn-secondary" onclick="resetForm()">
       <svg viewBox="0 0 14 14" fill="none"><path d="M2 7a5 5 0 1 0 1.5-3.5L2 2v3h3" stroke="#6B7589" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -615,7 +615,7 @@
     if (!generateBOM()) return;
     if (window.parent && window.parent !== window) {
       window.parent.postMessage({ type:'FORTIBOM_ADD', product:'Placeholder', label:_lastLabel, rows:_lastRows, meta:_lastMeta }, '*');
-      document.getElementById('status-msg').textContent = '✓ Added to Project BOM.';
+      document.getElementById('status-msg').textContent = '✓ Added to BOM.';
       document.getElementById('status-msg').style.color = '#2E7D32';
     }
   }

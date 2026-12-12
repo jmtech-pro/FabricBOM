@@ -10,7 +10,7 @@
 
 ## Overview
 
-FabricBOM is a client-side web application for building and exporting structured Bill of Materials quotes for Fortinet network security deployments. Select from 30+ supported products across eight solution categories, configure hardware models, support tiers, and add-on licenses, then assemble everything into a single exportable Project BOM — no backend, no installation, no internet connection required.
+FabricBOM is a client-side web application for building and exporting structured Bill of Materials quotes for Fortinet network security deployments. Select from 30+ supported products across eight solution categories, configure hardware models, support tiers, and add-on licenses, then assemble everything into a single exportable BOM — no backend, no installation, no internet connection required.
 
 Designed to be run entirely offline. Install it as a web app on most modern browsers, iOS, or Android for convenient repeat access.
 
@@ -43,9 +43,9 @@ Designed to be run entirely offline. Install it as a web app on most modern brow
 - **Auto-applied pricing** — matched prices appear inline; SKUs with no price match are flagged automatically
 - **Price list check** — every time the BOM is shown, or a part number or the term changes, each line is checked against the price list: subscriptions follow the project term only to a term the price list actually has (a part number sold as -12 only stays -12; one without the chosen term uses the nearest term it does have and says so), and descriptions come from the price list. Your own text is kept, so turning off **Settings ▸ Currency & Pricing ▸ Use price list descriptions** brings it back
 - **Notifications** — the bell in the top bar lights up when something needs attention: no price list yet (with an **Upload price list** button, opened once on a first visit), or part numbers the price list doesn't have (**Show it** jumps to the first one). A link pinned to the bottom of the panel (currently *Take a tour of the Security Fabric*) lights the bell with a dot until it's dismissed; the link itself stays
-- **Upload from anywhere** — without a price list, the welcome screen and an empty Project BOM show an **Upload price list** box (drop a file on it or tap the button), and the BOM's footer has an upload link
+- **Upload from anywhere** — without a price list, the welcome screen and an empty BOM show an **Upload price list** box (drop a file on it or tap the button), and the BOM's footer has an upload link
 - **Section totals** — optionally show a price total on each section
-- **Quote scope** — in Pricing & Quotes, quote the entire Project BOM or just one section, so a multi-phase BOM can be priced and exported per phase / site
+- **Quote scope** — in Pricing & Quotes, quote the entire BOM or just one section, so a multi-phase BOM can be priced and exported per phase / site
 - **Discount matrix columns** — add, rename, re-type, and remove extra partner-type and named-account columns directly in the Discount Matrix; no CSV round trip needed, and rates carry over on rename
 
 ### Export & Sharing
@@ -112,7 +112,7 @@ python3 -m http.server 8080
 
 1. Select a product from the sidebar (use the search box to filter quickly)
 2. Configure the hardware model, quantity, support tier, and any add-on licenses
-3. Click **Add to Project BOM**
+3. Click **Add to BOM**
 4. Repeat for each product; use **Add ▸ Add section** to divide the BOM by site, phase, or option, and **Add ▸ Add part numbers** for SKUs you already know
 5. Fill in project metadata (customer name, opportunity ID, SE, date, scope)
 6. Optionally upload a Fortinet price list to show pricing

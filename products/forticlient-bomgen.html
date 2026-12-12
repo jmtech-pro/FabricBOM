@@ -77,7 +77,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FortiClient BOM Generator — FabricBOM</title>
-<meta name="description" content="Build a FortiClient Bill of Materials for FabricBOM. Choose deployment, solution tier, endpoint count, and add-on services, then add the result to your Project BOM.">
+<meta name="description" content="Build a FortiClient Bill of Materials for FabricBOM. Choose deployment, solution tier, endpoint count, and add-on services, then add the result to your BOM.">
 <meta name="robots" content="noindex">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
@@ -564,7 +564,7 @@ td.sku-cell { white-space:nowrap; }
     <div class="card-body">
       <div class="actions">
         <button class="btn btn-primary" data-fb-role="preview-bom" onclick="generateBOM()">Preview BOM</button>
-        <button class="btn btn-add" data-fb-role="add-to-project" onclick="addToProjectBOM()">Add to Project BOM</button>
+        <button class="btn btn-add" data-fb-role="add-to-project" onclick="addToProjectBOM()">Add to BOM</button>
         <button class="btn btn-ghost" data-fb-role="reset-form" onclick="resetForm()">Reset</button>
         <span id="smsg" class="smsg" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -577,12 +577,12 @@ td.sku-cell { white-space:nowrap; }
     <div class="card-body">
       <div class="table-wrap">
         <table id="bom-preview" data-fb-role="preview-table">
-          <caption class="visually-hidden">Preview of the FortiClient BOM rows that will be added to the Project BOM.</caption>
+          <caption class="visually-hidden">Preview of the FortiClient BOM rows that will be added to the BOM.</caption>
           <thead><tr><th scope="col">Part Number</th><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead>
           <tbody id="bom-body"></tbody>
         </table>
       </div>
-      <p class="field-help">Warning and note rows appear here only; they aren't sent to the Project BOM. Set the 1, 3 or 5-year term in the Project BOM.</p>
+      <p class="field-help">Warning and note rows appear here only; they aren't sent to the BOM. Set the 1, 3 or 5-year term in the BOM.</p>
       <div class="actions">
         <button class="btn btn-ghost btn-sm" data-fb-role="copy-tsv" onclick="copyTSV()">Copy TSV</button>
         <button class="btn btn-ghost btn-sm" data-fb-role="print-preview" onclick="window.print()">Print</button>
@@ -609,7 +609,7 @@ td.sku-cell { white-space:nowrap; }
 
 <!-- ======================= EXAMPLES ======================= -->
 <section id="panel-examples" role="tabpanel" aria-labelledby="tab-examples" data-fb-role="panel" class="tab-panel" hidden>
-  <div class="callout info" role="note" style="margin-bottom:14px;"><div>These scenarios come from the ordering guide's order lifecycle. Change the quantities if you need to, then add the example straight to the Project BOM. The Builder tab isn't affected. Set the term in the Project BOM.</div></div>
+  <div class="callout info" role="note" style="margin-bottom:14px;"><div>These scenarios come from the ordering guide's order lifecycle. Change the quantities if you need to, then add the example straight to the BOM. The Builder tab isn't affected. Set the term in the BOM.</div></div>
   <div id="examples-host"></div>
 
   <section class="card" data-fb-role="lifecycle-guidance" aria-labelledby="life-h">
@@ -674,7 +674,7 @@ td.sku-cell { white-space:nowrap; }
         <ul>
           <li>The Q3 price list has no <code>Description #1</code>, <code>Term (Month)</code> or <code>Comments</code> columns. Descriptions come from <code>Item</code> with the "1 Year" wording removed, and terms come from the SKU suffix.</li>
           <li>With no <code>Comments</code> column, end-of-life, end-of-sale and replacement flags couldn't be checked.</li>
-          <li>Every SKU also has -24 and -48 (2-year and 4-year) versions in the price list. The Project BOM only substitutes -12, -36 and -60.</li>
+          <li>Every SKU also has -24 and -48 (2-year and 4-year) versions in the price list. The BOM only substitutes -12, -36 and -60.</li>
           <li>EMS04-537 and EMS04-538 (on-premise forensics) aren't in the ordering guide's forensics table but are on the price list. On 2026-09-15 the user chose to include them, consistent with the guide's on-premise upgrade matrix and forensics FAQ.</li>
           <li>FC1-10-FCTST-1284-02 is filed under the FortiIdentity Cloud product family in the price list (exact SKU match).</li>
         </ul>
@@ -1136,10 +1136,10 @@ function addToProjectBOM() {
       rows: cartRowsFrom(_lastRows),
       meta: _lastMeta,
     }, '*');
-    s.textContent = '✓ Added to Project BOM.';
+    s.textContent = '✓ Added to BOM.';
     s.style.color = '#2E7D32';
   } else {
-    s.textContent = 'Preview only. Open this page inside FabricBOM to add it to a Project BOM.';
+    s.textContent = 'Preview only. Open this page inside FabricBOM to add it to a BOM.';
     s.style.color = 'var(--forti-text-secondary)';
   }
   return true;
@@ -1196,7 +1196,7 @@ function renderExamples() {
       </table>
       </div>
       <div class="actions">
-        <button class="btn btn-add" data-fb-role="add-example" data-example-id="${id}" onclick="addExampleToProjectBOM('${id}')">Add Example to Project BOM</button>
+        <button class="btn btn-add" data-fb-role="add-example" data-example-id="${id}" onclick="addExampleToProjectBOM('${id}')">Add Example to BOM</button>
         <button class="btn btn-ghost" data-fb-role="reset-example" data-example-id="${id}" onclick="resetExample('${id}')">Reset Example</button>
         <span class="emsg" id="emsg-${id}" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -1232,9 +1232,9 @@ function addExampleToProjectBOM(exampleId) {
       rows: cartRowsFrom(sendRows),
       meta: { source:'example', exampleId },
     }, '*');
-    msg.textContent = '✓ Added to Project BOM.'; msg.style.color = '#2E7D32';
+    msg.textContent = '✓ Added to BOM.'; msg.style.color = '#2E7D32';
   } else {
-    msg.textContent = 'Open this page inside FabricBOM to add it to a Project BOM.'; msg.style.color = 'var(--forti-text-secondary)';
+    msg.textContent = 'Open this page inside FabricBOM to add it to a BOM.'; msg.style.color = 'var(--forti-text-secondary)';
   }
   return true;
 }

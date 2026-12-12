@@ -240,7 +240,7 @@
         <label class="lbl">Project</label>
         <select id="src-sel" onchange="onSrcChange()" style="min-width:260px;max-width:400px">
           <option value="">— Select a BOM —</option>
-          <option value="__current__">Current Project BOM</option>
+          <option value="__current__">Current BOM</option>
         </select>
       </div>
       <div class="grp" id="sec-grp" style="display:none">
@@ -534,7 +534,7 @@ function populateSourceSelect() {
 
   if (projects.length) {
     const grp = document.createElement('optgroup');
-    grp.label = 'Saved Projects';
+    grp.label = 'Saved BOMs';
     for (const p of projects) {
       const opt = document.createElement('option');
       opt.value = p.id;

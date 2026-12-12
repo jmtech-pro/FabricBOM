@@ -547,7 +547,7 @@ table.bom .section-row td {
   <div class="card-body">
     <div class="actions">
       <button class="btn btn-primary" onclick="generateBOM()">Preview BOM</button>
-      <button class="btn btn-success" onclick="addToProjectBOM()">Add to Project BOM</button>
+      <button class="btn btn-success" onclick="addToProjectBOM()">Add to BOM</button>
       <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
       <span id="smsg" class="smsg"></span>
     </div>
@@ -942,7 +942,7 @@ function renderBOM(rows) {
   sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-// ─── Add to Project BOM ───────────────────────────────────────────────────────
+// ─── Add to BOM ───────────────────────────────────────────────────────
 function addToProjectBOM() {
   if (!generateBOM()) return;
   if (window.parent && window.parent !== window) {
@@ -953,7 +953,7 @@ function addToProjectBOM() {
       rows:  _lastRows,
       meta:  _lastMeta
     }, '*');
-    showStatus('✓ Added to Project BOM.', '#2E7D32');
+    showStatus('✓ Added to BOM.', '#2E7D32');
   } else {
     showStatus('✓ BOM generated (standalone mode).', '#2E7D32');
   }

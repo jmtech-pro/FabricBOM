@@ -597,7 +597,7 @@
           <div class="field-note">FTE2 exam voucher (one per student).</div>
         </div>
       </div>
-      <p class="field-note" style="margin-top:8px;">Training items are one-time SKUs (no term). The Project BOM term selector does not affect them.</p>
+      <p class="field-note" style="margin-top:8px;">Training items are one-time SKUs (no term). The BOM's term selector does not affect them.</p>
     </div>
   </div>
 
@@ -606,7 +606,7 @@
     <div class="card-body">
       <div class="button-row">
         <button onclick="generateBOM()">Preview BOM</button>
-        <button onclick="addToProjectBOM()" class="green">Add to Project BOM</button>
+        <button onclick="addToProjectBOM()" class="green">Add to BOM</button>
         <button onclick="resetForm()">Reset</button>
         <span class="smsg" id="smsg"></span>
       </div>
@@ -1181,7 +1181,7 @@ function renderBOM(rows) {
 }
 
 /* =============================================================
-   Add to Project BOM
+   Add to BOM
    ============================================================= */
 function addToProjectBOM() {
   if (!generateBOM()) return;
@@ -1194,11 +1194,11 @@ function addToProjectBOM() {
       meta:   _lastMeta
     }, '*');
     const m = document.getElementById('smsg');
-    m.textContent = '✓ Added to Project BOM.';
+    m.textContent = '✓ Added to BOM.';
     m.style.color = '#2E7D32';
   } else {
     const m = document.getElementById('smsg');
-    m.textContent = '(Standalone preview — open inside FabricBOM to add to a Project BOM.)';
+    m.textContent = '(Standalone preview — open inside FabricBOM to add to a BOM.)';
     m.style.color = '#8A5800';
   }
 }

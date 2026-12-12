@@ -504,7 +504,7 @@ tbody tr:nth-child(even) td { background: var(--forti-table-stripe); }
   </div>
   <div>
     <div class="page-title">Custom SKU Entry</div>
-    <div class="page-subtitle">Manually add any Fortinet (or custom) part numbers to the Project BOM · FortiBOM Custom SKU Module</div>
+    <div class="page-subtitle">Manually add any Fortinet (or custom) part numbers to the BOM · FortiBOM Custom SKU Module</div>
   </div>
 </div>
 
@@ -593,7 +593,7 @@ tbody tr:nth-child(even) td { background: var(--forti-table-stripe); }
 <!-- ── Actions ── -->
 <div class="action-row">
   <button class="btn btn-primary" onclick="generateBOM()">Preview BOM</button>
-  <button class="btn btn-success" onclick="addToProjectBOM()">Add to Project BOM</button>
+  <button class="btn btn-success" onclick="addToProjectBOM()">Add to BOM</button>
   <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
   <span id="smsg"></span>
 </div>
@@ -984,7 +984,7 @@ function addToProjectBOM() {
   }, '*');
 
   const msg = document.getElementById('smsg');
-  msg.textContent = `✓ "${_lastLabel}" added to Project BOM`;
+  msg.textContent = `✓ "${_lastLabel}" added to BOM`;
   msg.className = '';
   msg.style.display = 'inline';
   setTimeout(() => { msg.style.display = 'none'; }, 4000);
