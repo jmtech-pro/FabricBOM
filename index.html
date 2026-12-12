@@ -131,35 +131,6 @@
   input.pi:focus,select.pi:focus,textarea.pi:focus{border-color:var(--forti-red);box-shadow:0 0 0 2px rgba(238,49,36,.1);}
   textarea.pi{resize:vertical;min-height:52px;}
 
-  /* Summary bar */
-  .sbar{background:var(--c-white);border:1px solid var(--c-border);border-radius:4px;padding:8px 14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
-  #sbar{position:sticky;top:0;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.12);background:var(--forti-content-bg);border-color:#B8BECC;border-left:3px solid var(--forti-red);}
-  #sbar.unpinned{position:static;box-shadow:none;border-color:transparent;}
-  #pin-btn{background:none;border:none;cursor:pointer;padding:3px;border-radius:3px;color:var(--c-textm);display:inline-flex;align-items:center;flex-shrink:0;transition:color .12s,background .12s;line-height:1;}
-  #pin-btn:hover{background:var(--c-sh);color:var(--c-text);}
-  #pin-btn.pinned{color:var(--forti-red);}
-  #pin-btn svg{width:13px;height:13px;}
-  #sbar .btn{padding:5px 8px;font-size:11px;gap:5px;}
-  #sbar .btn svg{width:12px;height:12px;}
-  #sbar .act-row{gap:6px;}
-  /* wrap: on very narrow phones the buttons drop to another row instead of overflowing */
-  .sbar-right{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center;}
-  @media (max-width:600px){ .sbar-right{gap:6px;} }
-  @media (max-width:400px){ #sbar .btn{padding-left:6px;padding-right:6px;} }
-  /* Save button: shows "Save" + dot while there are unsaved changes, "Saved" once stored */
-  #save-btn .save-dot{margin-left:1px;}
-  #save-btn .ico-saved{display:none;}
-  #save-btn.is-saved{color:#2E7D32;}
-  #save-btn.is-saved .ico-saved{display:block;}
-  #save-btn.is-saved .ico-save,#save-btn.is-saved .save-dot{display:none;}
-  #save-btn.is-dirty{border-color:#F7941D;}
-  /* Text that drops on phones so a control collapses to its icon. The full
-     name stays in the control's title / aria-label. */
-  @media (max-width:600px){ .lbl-wide{display:none;} }
-  .si .sl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--c-textm);}
-  .si .sv{font-size:13px;font-weight:600;color:var(--c-text);}
-  .si.hi .sv{color:var(--forti-red);}
-
   /* Buttons */
   .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:3px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:background .12s;}
   .btn svg{width:13px;height:13px;flex-shrink:0;}
@@ -171,160 +142,378 @@
   .bd:hover{background:#F5C6C2;}
   .act-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%;}
 
-  /* BOM groups */
-  .bg{background:var(--c-white);border:1px solid var(--c-border);border-radius:4px;overflow:hidden;}
-  .bgh{background:var(--c-th);border-bottom:1px solid var(--c-border);padding:8px 14px 8px 4px;display:flex;align-items:center;gap:10px;}
-  .bgh .drag-handle{padding:0 4px;}
-  .bgp{font-size:12px;font-weight:700;color:var(--c-text);flex:1;}
-  input.bgp.label-input{padding-left:0;padding-right:0;}
-  .bgm{font-size:11px;color:var(--c-text2);}
-  .bg-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#EEF3FF;color:#3557A5;border:1px solid #B8CBF5;border-radius:2px;padding:1px 6px;}
-  .bg-del{background:#FEF0EE;border:1px solid #F5C6C2;color:#C0392B;font-size:11px;font-weight:600;padding:3px 8px;border-radius:2px;cursor:pointer;font-family:inherit;margin-left:auto;}
-  .bg-del:hover{background:#F5C6C2;}
-  .bg-edit,.bg-copy{background:none;border:1px solid var(--c-ib);border-radius:2px;color:var(--c-text2);padding:4px 6px;cursor:pointer;display:inline-flex;align-items:center;transition:background .12s,color .12s,border-color .12s;}
-  .bg-edit:hover,.bg-copy:hover{background:var(--c-sh);color:var(--c-text);}
-  .bg-edit svg,.bg-copy svg{width:11px;height:11px;}
-
-  /* Copy / paste affordances */
-  .bg-copy.copied,.bgr-btn.copied{background:#EEF3FF;border-color:#B8CBF5;color:#3557A5;}
-  .bgr-btn.paste{background:#F4F8FF;border-color:#B8CBF5;color:#3557A5;}
-  .bgr-btn.paste:hover{background:#EEF3FF;color:#24417F;}
-  #paste-btn{display:none;align-items:center;max-width:250px;}
-  #paste-btn.on{display:inline-flex;}
-  #paste-btn .paste-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px;font-weight:600;color:#3557A5;}
-  #paste-btn .paste-x{margin-left:1px;padding:0 4px;border-radius:2px;color:var(--c-textm);font-size:14px;line-height:1;}
-  #paste-btn .paste-x:hover{background:rgba(0,0,0,.09);color:var(--c-text);}
-  #add-menu-paste .dm-paste-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px;}
-  /* Comfortable tap targets for the row actions on touch-sized screens */
-  @media (max-width:768px){
-    .bg-edit,.bg-copy,.bg-del,.bgr-btn{min-height:30px;justify-content:center;}
-    .bgr-btn{min-width:30px;}
+  /* ── PROJECT BOM (refreshed layout) ─────────────────────────────────────── */
+  :root{
+    --pb-text:#2A2F3A; --pb-label:#4A5168; --pb-muted:#6B7589; --pb-faint:#8C94A6; --pb-icon:#AEB5C3;
+    --pb-line:#E6E9EF; --pb-line2:#EEF0F4; --pb-input:#C8CDD9; --pb-link:#C0392B; --pb-link-h:#962D22;
+    --pb-bg:var(--forti-content-bg); --pb-pad:32px; --pb-max:1180px;
+    --pb-ring:0 0 0 3px rgba(238,49,36,.14);
   }
+  #pbv{padding:0;gap:0;color:var(--pb-text);font-size:14px;-webkit-tap-highlight-color:transparent;}
+  #ri-modal{-webkit-tap-highlight-color:transparent;}
+  .pbv-inner{width:100%;max-width:calc(var(--pb-max) + 2 * var(--pb-pad));margin:0 auto;padding:28px var(--pb-pad) 24px;display:flex;flex-direction:column;gap:20px;flex:1 0 auto;}
+  .pbv-inner > *{flex-shrink:0;}
+  @media (max-width:600px){ :root{--pb-pad:16px;} .pbv-inner{padding-top:16px;gap:16px;} }
 
-  /* BOM table */
-  .bt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  table.bt{width:100%;border-collapse:collapse;font-size:12px;min-width:580px;table-layout:fixed;}
-  table.bt thead th{background:var(--c-th);border:1px solid var(--c-border);padding:6px 10px;text-align:left;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#4A5268;white-space:nowrap;}
-  table.bt tbody td{border:1px solid var(--c-border);padding:6px 10px;vertical-align:top;font-size:12px;}
-  table.bt tbody tr.bt-even td{background:var(--c-sh);}
-  table.bt tbody tr:hover td{background:#EEF1F6;}
-  .sr td{background:#EAECF3!important;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--c-text2);padding:4px 10px;border-top:2px solid #C5CAD9;}
-  .sk{font-family:'Courier New',monospace;font-size:11px;color:#1A4E82;font-weight:700;white-space:nowrap;}
-  .qc{text-align:center;font-weight:700;color:var(--c-textm);}
-  .qty-input{width:58px;text-align:center;border:1px solid transparent;border-radius:3px;background:transparent;font-size:12px;font-weight:700;color:var(--c-textm);font-family:inherit;padding:1px 3px;-moz-appearance:textfield;}
-  .qty-input:hover{border-color:var(--c-border);}
-  .qty-input:focus{border-color:#4A90D9;outline:none;background:#fff;}
-  .qty-input::-webkit-inner-spin-button,.qty-input::-webkit-outer-spin-button{opacity:0;}
-  .qty-input:hover::-webkit-inner-spin-button,.qty-input:focus::-webkit-inner-spin-button{opacity:1;}
-  .note-input{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:3px;background:transparent;font-size:11px;color:var(--c-textm);font-family:inherit;padding:1px 3px;resize:none;overflow-y:auto;vertical-align:top;line-height:1.4;}
-  .note-input:hover{border-color:var(--c-border);}
-  .note-input:focus{border-color:#4A90D9;outline:none;background:#fff;}
-  .nc{color:var(--c-textm);font-size:11px;}
-  .br{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:2px;padding:1px 4px;}
-  .br-r{background:#FEE0DE;color:#C0392B;border:1px solid #F5C6C2;}
-  .br-o{background:#EEF3FF;color:#3557A5;border:1px solid #B8CBF5;}
-  .br-m{background:#FFF8EE;color:#8A5800;border:1px solid #F5D9A0;}
-  .br-ex{background:#F0F0F2;color:#6B7280;border:1px solid #D1D5DB;}
-  .br-attn{background:#FFF3CD;color:#7A4F00;border:1px solid #FECB2E;}
+  /* Shared controls */
+  .ph-link{background:none;border:none;padding:0;font:inherit;font-weight:600;color:var(--pb-link);cursor:pointer;text-decoration:none;border-radius:3px;}
+  .ph-link:hover{color:var(--pb-link-h);text-decoration:underline;}
+  .ph-link:focus-visible{outline:2px solid #EE3124;outline-offset:2px;}
+  .tb-btn{height:40px;padding:0 14px;border:1px solid var(--pb-input);border-radius:8px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--pb-text);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .12s,border-color .12s;box-sizing:border-box;}
+  .tb-btn:hover{background:#F7F8FA;border-color:#AEB5C3;}
+  .tb-btn:disabled{opacity:.45;cursor:default;}
+  .tb-btn:focus-visible,.tb-paste button:focus-visible,.kebab:focus-visible,.bgr-toggle:focus-visible,.bi-ic:focus-visible,.row-grip:focus-visible,.type-btn:focus-visible,.bi-open:focus-visible,.ro-btn:focus-visible{outline:2px solid #EE3124;outline-offset:2px;}
+  .tb-btn svg{flex-shrink:0;}
+  .tb-primary{background:#EE3124;border-color:#EE3124;color:#fff;}
+  .tb-primary:hover{background:#D42A1E;border-color:#D42A1E;}
+  .tb-icon{width:40px;padding:0;}
+  .tb-sm{height:32px;padding:0 12px;font-size:13px;border-radius:6px;}
 
-  /* Line-item reordering (drag handle in the first table column) */
-  .col-grip{width:24px;max-width:24px;padding:2px 0 2px 3px!important;text-align:center;}
-  .row-grip{background:none;border:none;padding:2px 1px;margin:0;cursor:grab;color:var(--c-ib);line-height:0;border-radius:2px;font-family:inherit;touch-action:none;transition:color .12s,background .12s;}
-  .row-grip:hover{color:var(--c-text2);background:rgba(0,0,0,.05);}
-  .row-grip:active{cursor:grabbing;}
-  .row-grip:focus-visible{outline:2px solid #4A90D9;outline-offset:1px;color:var(--c-text2);}
-  .row-grip svg{width:9px;height:14px;display:block;pointer-events:none;}
-  table.bt tbody tr.row-dragging td{opacity:.4;}
-  table.bt tbody tr.row-drag-over td{background:#FEF0EE!important;}
-  table.bt tbody tr.row-drag-over td:first-child{box-shadow:inset 3px 0 0 var(--forti-red);}
+  /* Project header */
+  #proj-info-card{display:flex;flex-direction:column;gap:16px;}
+  .ph{display:flex;flex-direction:column;gap:8px;min-width:0;}
+  .ph-eyebrow{font-size:13px;color:var(--pb-muted);}
+  .ph-title{margin:0;font-size:26px;line-height:1.2;font-weight:700;color:var(--pb-text);overflow-wrap:anywhere;}
+  .ph-title.empty{color:var(--pb-faint);}
+  .ph-lock,.ph-lock-sm{display:inline-flex;align-items:center;gap:8px;color:var(--pb-muted);}
+  .ph-lock{font-size:20px;font-weight:600;}
+  .ph-lock-sm{gap:5px;vertical-align:-2px;}
+  .ph-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:var(--pb-label);}
+  .ph-meta-items{display:contents;}
+  .ph-meta-items > span{overflow-wrap:anywhere;}
+  .ph-dot{color:var(--pb-input);}
+  .ph-br{display:none;}
+  .ph-term-wrap{position:relative;display:inline-flex;align-items:center;}
+  .ph-term{appearance:none;-webkit-appearance:none;height:30px;padding:0 28px 0 10px;border:1px solid var(--pb-input);border-radius:6px;background:#fff;font:inherit;font-size:14px;color:var(--pb-text);cursor:pointer;max-width:100%;}
+  .ph-term-wrap svg{position:absolute;right:9px;width:12px;height:12px;pointer-events:none;color:var(--pb-label);}
+  .ph-term:hover{border-color:#AEB5C3;}
+  .ph-term:focus-visible{outline:none;border-color:#EE3124;box-shadow:var(--pb-ring);}
+  .ph-term.term-warn{background:#FFF4E0;border-color:#F0D9A8;color:#8A5300;}
+  .ph-term.term-warn + svg{color:#8A5300;}
+  .ph-term:disabled{cursor:default;opacity:1;color:var(--pb-label);}
+  .ph-term:disabled:not(.term-warn){background:transparent;border-color:transparent;padding:0;height:auto;}
+  .ph-term:disabled + svg{display:none;}
+  .ph-term:disabled.term-warn{padding-right:10px;}
+  .ph-term-print{display:none;}
+  .ph-notes{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:760px;}
+  .ph-notes[hidden]{display:none;}
+  .ph-notes-text{margin:0;font-size:14px;line-height:1.45;color:var(--pb-label);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .ph-notes-text strong{color:var(--pb-text);font-weight:600;}
+  .ph-notes-text a{color:#1A4E82;}
+  #proj-info-card.pi-expanded .ph-notes-text{display:block;-webkit-line-clamp:unset;overflow:visible;}
+  .ph-notes .ph-link{font-size:14px;}
+  #proj-info-card:not(.view-mode) #pi-edit-btn,
+  #proj-info-card.pi-readonly #pi-edit-btn{display:none;}
+  /* Project details form (opened with "Edit details") */
+  #proj-info-card .lcb{background:#fff;border:1px solid var(--pb-line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;max-width:880px;}
+  #proj-info-card.view-mode .lcb{display:none;}
+  .pf-title{font-size:16px;font-weight:700;}
+  #proj-info-card .pfg{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px 16px;}
+  #proj-info-card .pg{gap:6px;}
+  #proj-info-card .pl{font-size:13px;font-weight:600;color:var(--pb-label);text-transform:none;letter-spacing:0;}
+  #proj-info-card input.pi,#proj-info-card textarea.pi{height:40px;border:1px solid var(--pb-input);border-radius:6px;padding:0 12px;font-size:14px;}
+  #proj-info-card textarea.pi{height:auto;min-height:76px;padding:10px 12px;line-height:1.45;}
+  #proj-info-card .pi:focus{border-color:#EE3124;box-shadow:var(--pb-ring);}
+  .pf-foot{display:flex;align-items:center;justify-content:flex-end;gap:20px;}
+  .pf-foot .tb-btn{min-width:100px;}
+  #pi-view{display:none!important;}
 
-  /* Responsive column hiding for BOM table */
-  .col-exp{visibility:hidden;width:0;max-width:0;overflow:hidden;padding:0!important;border-width:0!important;}
-  .col-desc{min-width:125px;flex: 1 1 auto;word-wrap: break-word;}
-  .exp-btn{background:none;border:1px solid var(--c-ib);border-radius:2px;color:var(--c-text2);font-size:13px;font-weight:700;width:20px;height:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit;transition:background .12s,color .12s;}
-  .exp-btn:hover,.exp-btn.open{background:var(--forti-red);color:#fff;border-color:var(--forti-red);}
-  .bom-detail{display:none;}
-  table.bt tbody .bom-detail td{padding:8px 12px!important;background:#F0F2F7!important;border-top:none!important;}
-  .det-tbl{width:100%;border-collapse:collapse;font-size:11px;}
-  .det-tbl tr+tr td{border-top:1px solid var(--c-border);}
-  .det-k{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--c-text2);padding:3px 10px 3px 0;width:90px;white-space:nowrap;vertical-align:top;}
-  .det-v{color:var(--c-text);vertical-align:top;padding:3px 0;}
-  .note-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;cursor:default;}
-  @media (max-width:649px) {
-    .col-notes{display:none;}
-    .col-exp{visibility:visible;width:28px;max-width:28px;overflow:visible;padding:2px 4px!important;border-width:1px!important;}
-    table.bt{min-width:0;}
-  }
-  @media (max-width:624px) {
-    .col-type{display:none;}
-  }
-  @media (max-width:599px) {
-    .col-desc{display:none;}
-  }
+  /* Read-only banner */
+  .ro-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;background:#FFF4E0;border:1px solid #F0D9A8;border-radius:10px;padding:10px 12px 10px 14px;font-size:14px;color:#5C3A00;}
+  .ro-banner[hidden]{display:none;}
+  .ro-banner > svg{flex-shrink:0;color:#8A5300;}
+  .ro-text{flex:1 1 260px;min-width:0;line-height:1.4;}
+  .ro-btn{height:34px;padding:0 12px;border:1px solid #E2C68C;border-radius:6px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#5C3A00;cursor:pointer;white-space:nowrap;}
+  .ro-btn:hover{background:#FFFBF2;border-color:#C9A25A;}
+  .ro-btn[hidden]{display:none;}
+
+  /* Toolbar */
+  #sbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px calc(-1 * var(--pb-pad)) 0;padding:8px var(--pb-pad);background:var(--pb-bg);transition:box-shadow .15s;}
+  #sbar.stuck{box-shadow:0 1px 0 #DDE1E9,0 6px 14px rgba(30,36,48,.07);}
+  .tb-spacer{flex:1 1 0;}
+  .tb-paste{display:none;height:40px;box-sizing:border-box;border:1px dashed #8C94A6;border-radius:8px;background:#fff;align-items:center;max-width:min(340px,100%);min-width:0;}
+  .tb-paste.on{display:inline-flex;}
+  .tb-paste-main{height:38px;padding:0 6px 0 12px;border:none;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--pb-text);display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0;border-radius:7px 0 0 7px;}
+  .tb-paste-main:hover,.tb-paste-x:hover{background:#F7F8FA;}
+  .tb-paste-main svg{flex-shrink:0;}
+  .tb-paste-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+  .tb-paste-where{display:none;}
+  .tb-paste-x{width:34px;height:38px;border:none;background:none;color:var(--pb-muted);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:0 7px 7px 0;flex-shrink:0;}
+  .tb-paste-x:hover{color:var(--pb-text);}
+  #save-btn .ico-saved{display:none;}
+  #save-btn.is-saved{color:#2E7D32;}
+  #save-btn.is-saved .ico-saved{display:block;}
+  #save-btn.is-saved .save-dot{display:none;}
+  .tb-ro{position:relative;}
+  .tb-ro input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+  .tb-ro:has(input:checked){background:#2A2F3A;border-color:#2A2F3A;color:#fff;}
+  .tb-ro:has(input:focus-visible){outline:2px solid #EE3124;outline-offset:2px;}
 
   /* Empty state */
-  .ec{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 20px;text-align:center;color:var(--c-textm);}
-  .ec svg{opacity:.2;}
-  .ec h3{font-size:16px;font-weight:500;color:var(--c-text2);}
-  .ec p{font-size:13px;max-width:320px;line-height:1.6;}
+  #ec{display:none;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:48px 24px;background:#fff;border:1px dashed var(--pb-input);border-radius:10px;color:var(--pb-label);}
+  #ec h2{margin:0;font-size:20px;font-weight:700;color:var(--pb-text);}
+  #ec p{margin:0;font-size:14px;line-height:1.5;max-width:460px;}
+  .ec-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;}
 
-  /* Drag-to-reorder */
-  .bg{cursor:default;}
-  .bg.dragging{opacity:.45;box-shadow:0 4px 18px rgba(0,0,0,.18);transform:scale(1.01);transition:transform .1s;}
-  .bg.drag-over{outline:2px dashed var(--forti-red);outline-offset:2px;}
-  .drag-handle{display:flex;align-items:center;padding:0 8px 0 0;cursor:grab;color:var(--c-textm);opacity:.55;flex-shrink:0;}
+  /* Sections */
+  #bgc{display:flex;flex-direction:column;gap:14px;container:bomlist / inline-size;}
+  #bgc > *{scroll-margin-top:72px;scroll-margin-bottom:96px;}
+  .bom-group-row{display:flex;align-items:center;gap:6px;padding:4px 0 10px;border-bottom:2px solid var(--pb-text);margin-top:16px;}
+  #bgc > .bom-group-row:first-child{margin-top:0;}
+  .drag-handle{display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--pb-icon);cursor:grab;touch-action:none;border-radius:4px;}
+  .drag-handle:hover{color:var(--pb-label);background:rgba(0,0,0,.04);}
   .drag-handle:active{cursor:grabbing;}
   .drag-handle svg{pointer-events:none;}
-
-  /* Inline label editing */
-  .label-input{font-family:inherit;border:1px solid transparent;border-radius:3px;background:transparent;padding:1px 4px;box-sizing:border-box;}
-  .label-input:hover{border-color:var(--c-border);}
-  .label-input:focus{border-color:#4A90D9;outline:none;background:#fff;}
-  .bgr-label.label-input{font-size:13px;font-weight:700;color:var(--c-text);display:block;width:100%;}
-  input.bgp.label-input{font-size:12px;font-weight:700;color:var(--c-text);width:100%;display:block;}
-  .sr .label-input{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--c-text2);width:100%;display:block;}
-
-  /* BOM Group header rows (user-created section dividers) */
-  .bom-group-row{background:#D8DCE6;border:1px solid #B4BAC8;border-radius:4px;display:flex;align-items:stretch;gap:0;cursor:default;}
-  .bom-group-row.dragging{opacity:.45;box-shadow:0 4px 18px rgba(0,0,0,.18);}
-  .bom-group-row.drag-over{outline:2px dashed var(--forti-red);outline-offset:2px;}
-  .bom-drop-sentinel{min-height:32px;border-radius:4px;transition:outline .1s;}
-  .bom-drop-sentinel.drag-over{outline:2px dashed var(--forti-red);outline-offset:2px;}
-  .bg.group-dragging{opacity:.45;}
-  .bgr-accent{width:4px;background:var(--forti-red);flex-shrink:0;border-radius:3px 0 0 3px;}
-  .bgr-body{flex:1;min-width:0;padding:9px 0;display:flex;align-items:center;gap:8px;}
-  .bom-group-row .drag-handle{padding:0 4px 0 4px;}
-  .bgr-icon{color:var(--forti-red);flex-shrink:0;}
-  .bgr-label{font-size:13px;font-weight:700;color:var(--c-text);flex:1;}
-  .bom-group-row .bgr-label.label-input{padding-left:0;}
-  .bgr-note{font-size:11px;color:var(--c-text2);font-style:italic;}
-  .bgr-actions{display:flex;gap:5px;align-items:center;padding:0 10px;}
-  .bgr-btn{background:none;border:1px solid var(--c-ib);border-radius:2px;color:var(--c-text2);font-size:11px;font-weight:600;padding:3px 8px;cursor:pointer;font-family:inherit;transition:background .12s;display:inline-flex;align-items:center;}
-  .bgr-btn svg{width:11px;height:11px;}
-  .bgr-btn:hover{background:var(--c-sh);color:var(--c-text);}
-  .bgr-btn.del{border-color:#F5C6C2;color:#C0392B;background:#FEF0EE;}
-  .bgr-btn.del:hover{background:#F5C6C2;}
-  .bgr-btn.add{color:var(--forti-red);}
-  .bgr-btn.add:hover{background:#FEF0EE;border-color:#F5C6C2;color:var(--forti-red);}
-  .bgr-price{font-size:11px;font-weight:700;color:var(--forti-red);background:#fff;border:1px solid var(--c-border);border-radius:3px;padding:2px 8px;white-space:nowrap;margin-left:4px;position:relative;cursor:default;}
-  .bgr-price .bgr-price-tooltip{display:none;position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;background:#333;color:#fff;font-size:11px;font-weight:500;letter-spacing:.02em;padding:5px 9px;border-radius:4px;pointer-events:none;z-index:10;}
-  .bgr-price .bgr-price-tooltip::after{content:'';position:absolute;top:100%;right:10px;border:5px solid transparent;border-top-color:#333;}
-  .bgr-price:hover .bgr-price-tooltip{display:block;}
-  .bgr-toggle{background:none;border:none;cursor:pointer;color:var(--forti-red);width:24px;height:24px;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s;flex:0 0 auto;}
-  .bgr-toggle:hover{color:#B8231A;}
-  .bgr-toggle svg{width:16px;height:16px;display:block;}
+  .bom-group-row .drag-handle{width:20px;height:36px;margin-left:-4px;}
+  .bgr-toggle{width:32px;height:32px;border:none;background:none;color:var(--pb-label);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0;transition:transform .15s;}
+  .bgr-toggle:hover{background:rgba(0,0,0,.05);color:var(--pb-text);}
   .bgr-toggle.collapsed{transform:rotate(-90deg);}
-  .bgr-text{flex:1;min-width:0;}
-  .bgr-meta{font-size:11px;color:var(--c-text2);margin-top:1px;}
-  .bgr-count{font-weight:500;}
+  .bgr-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .bgr-meta,.bgr-price-m{font-size:14px;color:var(--pb-muted);overflow-wrap:anywhere;}
+  .bgr-price-m{display:none;}
+  .bgr-price-m strong{font-size:16px;color:var(--pb-text);font-variant-numeric:tabular-nums;}
+  .copied-tag{color:#1A4E82;font-weight:600;}
+  .bgr-warn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#8A5300;margin-top:2px;}
+  .bgr-warn svg{flex-shrink:0;}
+  .bgr-price{display:flex;flex-direction:column;align-items:flex-end;padding-left:12px;flex-shrink:0;}
+  .bgr-total{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .bgr-excl{font-size:13px;color:var(--pb-muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .bgr-add{font-size:14px;padding:6px 6px 6px 14px;white-space:nowrap;flex-shrink:0;}
+  .kebab{width:36px;height:36px;border:none;border-radius:6px;background:none;color:var(--pb-label);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0;}
+  .kebab:hover,.kebab[aria-expanded="true"]{background:rgba(0,0,0,.06);color:var(--pb-text);}
+  .bom-group-row.dragging{opacity:.45;}
+  .bom-group-row.drag-over,.bg.drag-over{outline:2px dashed #EE3124;outline-offset:3px;}
+  .bom-drop-sentinel{min-height:28px;border-radius:8px;transition:outline .1s;}
+  .bom-drop-sentinel.drag-over{outline:2px dashed #EE3124;outline-offset:2px;}
 
-  /* Project Total */
-  #project-total{background:var(--c-white);border:1px solid var(--c-border);border-radius:4px;padding:14px 20px;display:flex;justify-content:flex-end;align-items:center;gap:20px;}
-  #project-total .pt-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--c-text2);position:relative;cursor:default;}
-  #project-total .pt-value{font-size:22px;font-weight:700;color:var(--forti-red);}
-  #project-total .pt-label .pt-tooltip{display:none;position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;background:#333;color:#fff;font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:none;padding:5px 9px;border-radius:4px;pointer-events:none;z-index:10;}
-  #project-total .pt-label .pt-tooltip::after{content:'';position:absolute;top:100%;right:10px;border:5px solid transparent;border-top-color:#333;}
-  #project-total .pt-label:hover .pt-tooltip{display:block;}
+  /* Editable names */
+  #pbv .label-input{font-family:inherit;color:inherit;border:1px solid transparent;border-radius:6px;background:transparent;padding:1px 4px;margin-left:-5px;width:calc(100% + 5px);min-width:0;box-sizing:border-box;text-overflow:ellipsis;display:block;}
+  #pbv .label-input:hover{border-color:var(--pb-line);background:#fff;}
+  #pbv .label-input:focus{outline:none;border-color:#EE3124;background:#fff;box-shadow:var(--pb-ring);}
+  #pbv .label-input::placeholder{color:var(--pb-faint);font-weight:600;}
+  #pbv input.bgr-label{font-size:19px;font-weight:700;line-height:1.3;}
+  #pbv input.bgp{font-size:16px;font-weight:700;line-height:1.35;}
+  #pbv input.bi-head-in{font-size:13px;font-weight:700;color:var(--pb-label);}
+
+  /* Product cards */
+  .bg{background:#fff;border:1px solid var(--pb-line);border-radius:10px;overflow:hidden;container:bom / inline-size;}
+  .bg.dragging{opacity:.45;box-shadow:0 4px 18px rgba(0,0,0,.18);}
+  .bg.group-dragging{opacity:.45;}
+  .bgh{display:flex;align-items:center;gap:8px;padding:12px 10px 10px 4px;}
+  .bgh .drag-handle{width:24px;height:36px;}
+  .bgh-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .bgm{font-size:13px;color:var(--pb-muted);overflow-wrap:anywhere;}
+  .bgh-total{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .bg-edit{font-size:14px;padding:6px 6px 6px 12px;flex-shrink:0;}
+
+  /* Line items: a grid so the columns line up across every product */
+  .bt-head,.bi{--c-grip:28px;--c-qty:76px;--c-type:132px;--c-price:112px;--c-total:120px;--c-act:80px;
+    display:grid;grid-template-columns:var(--c-grip) minmax(0,1fr) var(--c-qty) var(--c-type) var(--c-price) var(--c-total) var(--c-act);}
+  #bgc.no-pricing .bt-head,#bgc.no-pricing .bi{--c-price:0px;--c-total:0px;}
+  #bgc.no-pricing .bi-price,#bgc.no-pricing .bi-total,#bgc.no-pricing .c-price,#bgc.no-pricing .c-total{display:none;}
+  .bt-head{align-items:center;padding:0 0 6px;font-size:13px;color:var(--pb-muted);border-bottom:1px solid var(--pb-line);}
+  .bt-head .c-main{grid-column:2;}
+  .bt-head .c-qty{grid-column:3;text-align:center;}
+  .bt-head .c-type{grid-column:4;padding-left:10px;}
+  .bt-head .c-price{grid-column:5;text-align:right;}
+  .bt-head .c-total{grid-column:6;text-align:right;}
+  .bi{align-items:start;padding:12px 0;border-top:1px solid var(--pb-line2);}
+  .bt-head + .bi{border-top:none;}
+  .bi:hover{background:#FAFBFC;}
+  .bi > .bi-grip{grid-column:1;display:flex;justify-content:center;}
+  .bi > .bi-main{grid-column:2;}
+  .bi > .bi-qty{grid-column:3;}
+  .bi > .bi-type{grid-column:4;}
+  .bi > .bi-price{grid-column:5;}
+  .bi > .bi-total{grid-column:6;}
+  .bi > .bi-act{grid-column:7;}
+  .row-grip{width:28px;height:32px;display:flex;align-items:center;justify-content:center;border:none;background:none;padding:0;margin:0;color:var(--pb-icon);cursor:grab;border-radius:4px;touch-action:none;font-family:inherit;}
+  .row-grip svg{width:10px;height:14px;display:block;pointer-events:none;}
+  .row-grip:hover{color:var(--pb-text);background:rgba(0,0,0,.05);}
+  .row-grip:active{cursor:grabbing;}
+  .bi:hover .row-grip,.bi:hover .bi-ic{color:var(--pb-label);}
+  .bi-main{min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:16px;}
+  .bi .sk{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:#1A4E82;line-height:20px;white-space:normal;overflow-wrap:anywhere;}
+  .bi-desc{font-size:14px;color:var(--pb-label);line-height:1.4;overflow-wrap:anywhere;}
+  .bi-note{font-size:13px;color:var(--pb-text);line-height:1.4;display:flex;gap:6px;align-items:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .bi-note svg{width:13px;height:13px;margin-top:3px;flex-shrink:0;color:var(--pb-muted);}
+  .bi-m{display:none;}
+  .bi-note-ed{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+  .bi.editing-note .bi-note{display:none;}
+  .bi .note-input{width:100%;min-height:64px;box-sizing:border-box;border:1px solid var(--pb-input);border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;color:var(--pb-text);resize:vertical;background:#fff;line-height:1.4;}
+  .bi .note-input:focus{outline:none;border-color:#EE3124;box-shadow:var(--pb-ring);}
+  .bi-note-acts{display:flex;gap:14px;align-items:center;}
+  .bi-qty{display:flex;justify-content:center;}
+  .bi .qty-input{width:60px;height:32px;box-sizing:border-box;border:1px solid var(--pb-input);border-radius:6px;text-align:center;font:inherit;font-size:14px;font-weight:600;color:var(--pb-text);background:#fff;padding:0 4px;-moz-appearance:textfield;}
+  .bi .qty-input::-webkit-inner-spin-button,.bi .qty-input::-webkit-outer-spin-button,.ri-step input::-webkit-inner-spin-button,.ri-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+  .bi .qty-input:hover{border-color:#AEB5C3;}
+  .bi .qty-input:focus{outline:none;border-color:#EE3124;box-shadow:var(--pb-ring);}
+  .bi-type{padding-left:10px;min-width:0;}
+  .type-btn{height:32px;max-width:100%;padding:0 8px 0 10px;border:1px solid #DDE1E9;border-radius:6px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--pb-label);display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;line-height:1;}
+  .type-btn:hover{border-color:#AEB5C3;}
+  .type-btn svg{flex-shrink:0;}
+  .k-opt.type-btn,.k-inc.type-btn,.bi-tag.k-opt,.bi-tag.k-inc{background:#EAF1FB;border-color:#EAF1FB;color:#1A4E82;}
+  .k-mand.type-btn,.bi-tag.k-mand{background:#FCEDEC;border-color:#FCEDEC;color:#A3271D;}
+  .k-excl.type-btn,.bi-tag.k-excl{background:#F0F1F4;border-color:#F0F1F4;color:var(--pb-muted);}
+  .k-attn.type-btn,.bi-tag.k-attn{background:#FFF4E0;border-color:#F0D9A8;color:#8A5300;}
+  .k-none.type-btn{color:var(--pb-faint);font-weight:500;}
+  .bi-price,.bi-total{text-align:right;line-height:32px;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;}
+  .bi-price{color:var(--pb-label);}
+  .bi-total{font-weight:700;color:var(--pb-text);}
+  .bi.k-opt .bi-total,.bi.is-excl .bi-total{color:var(--pb-muted);}
+  .bi.is-excl .bi-total{font-weight:600;}
+  .np{font-size:13px;font-weight:600;color:#8A5300;}
+  .bi-act{display:flex;justify-content:flex-end;padding-right:6px;}
+  .bi-ic{width:32px;height:32px;border:none;border-radius:6px;background:none;color:var(--pb-icon);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;}
+  .bi-ic:hover{background:#F1F3F6;color:var(--pb-text);}
+  .bi-ic.has-note{color:var(--pb-label);}
+  .bi-ic.rm:hover{color:#C0392B;background:#FCEDEC;}
+  .bi-open{display:none;}
+  .bi.bi-head{display:flex;align-items:center;gap:0;padding:12px 6px 2px 0;}
+  .bi.bi-head:hover{background:none;}
+  .bi.bi-head .bi-grip{width:28px;flex-shrink:0;display:flex;justify-content:center;}
+  .bi.bi-head .label-input{flex:1;}
+  .bi.bi-head .bi-ic{width:28px;height:28px;}
+  @media (hover:hover){ .bi.bi-head .bi-ic{opacity:0;} .bi.bi-head:hover .bi-ic,.bi.bi-head .bi-ic:focus-visible{opacity:1;} }
+  .bi.row-dragging{opacity:.4;}
+  .bi.row-drag-over{background:#FEF0EE;box-shadow:inset 3px 0 0 #EE3124;}
+
+  /* Narrower product cards: drop the list-price column */
+  @container bom (max-width:820px){
+    .bt-head,.bi{--c-price:0px;--c-type:124px;--c-total:112px;--c-act:72px;}
+    .bi-price,.c-price{display:none;}
+  }
+  /* Phone-width product cards: stacked rows; tap a row to edit it */
+  @container bom (max-width:639px){
+    .bgh{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;grid-template-areas:"name name kebab" "meta total kebab";column-gap:8px;row-gap:0;padding:6px 4px 10px 16px;align-items:center;}
+    .bgh .drag-handle,.bg-edit{display:none;}
+    .bgh-text{display:contents;}
+    .bgh input.bgp{grid-area:name;}
+    .bgh .bgm{grid-area:meta;}
+    .bgh .bgh-total{grid-area:total;font-size:15px;padding-right:8px;}
+    .bgh .kebab{grid-area:kebab;width:44px;height:44px;align-self:start;}
+    .bt-head{display:none;}
+    .bi{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:"main total open";column-gap:10px;padding:14px 10px 14px 16px;cursor:pointer;border-top:1px solid var(--pb-line2);}
+    .bi > .bi-main{grid-area:main;padding-right:0;gap:4px;}
+    .bi > .bi-total{grid-area:total;line-height:20px;font-size:15px;}
+    .bi > .bi-open{grid-area:open;display:flex;align-self:center;justify-content:center;width:18px;height:44px;margin:-12px 0;padding:0;border:none;background:none;color:#9AA3B5;cursor:pointer;}
+    .bi > .bi-grip,.bi > .bi-qty,.bi > .bi-type,.bi > .bi-price,.bi > .bi-act{display:none;}
+    .bi-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .bi-m{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--pb-muted);font-variant-numeric:tabular-nums;}
+    .bi-tag{padding:2px 8px;border-radius:10px;font-weight:600;border:none;}
+    .np-w{display:none;}
+    .bi.bi-head{padding:10px 12px 4px 16px;border-top:1px solid var(--pb-line2);}
+    .bi.bi-head .bi-grip,.bi.bi-head .bi-ic{display:none;}
+    .bi.bi-head .label-input{font-size:14px;}
+    .bi-note-ed{display:none;}
+  }
+  @container bomlist (max-width:639px){
+    .bom-group-row{gap:4px;padding:6px 0 8px;}
+    .bom-group-row .drag-handle,.bgr-add{display:none;}
+    .bgr-toggle{width:36px;height:44px;justify-content:flex-start;margin-left:-4px;}
+    #pbv input.bgr-label{font-size:18px;}
+    .bom-group-row .bgr-price{display:none;}
+    .bgr-price-m{display:block;margin-top:2px;}
+    .bom-group-row .kebab{width:44px;height:44px;margin-right:-8px;}
+    .bom-group-row{align-items:flex-start;}
+  }
+
+  /* Totals bar */
+  #bom-foot{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #DDE1E9;box-shadow:0 -4px 16px rgba(30,36,48,.06);flex-shrink:0;}
+  #bom-foot[hidden]{display:none;}
+  .bf-inner{max-width:calc(var(--pb-max) + 2 * var(--pb-pad));margin:0 auto;box-sizing:border-box;padding:12px var(--pb-pad);display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:56px;}
+  .bf-counts{flex:1 1 auto;font-size:14px;color:var(--pb-label);}
+  .bf-warn{color:#8A5300;font-weight:600;}
+  .bf-excl{font-size:14px;color:var(--pb-muted);}
+  .bf-excl strong{color:var(--pb-label);font-variant-numeric:tabular-nums;}
+  .bf-total{display:flex;align-items:baseline;gap:10px;margin-left:auto;}
+  .bf-total-lbl{font-size:14px;font-weight:600;}
+  .bf-total strong{font-size:22px;font-variant-numeric:tabular-nums;}
+  .bf-n{display:none;}
+  .bf-noprice{font-size:14px;color:var(--pb-muted);}
+  [hidden].bf-excl,[hidden].bf-total,[hidden].bf-noprice{display:none;}
+  @media (max-width:600px){
+    .bf-inner{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:4px 12px;}
+    #bom-foot.priced .bf-inner{flex-wrap:nowrap;}
+    #bom-foot.priced .bf-counts{display:none;}
+    .bf-total{order:1;flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:0;min-width:0;margin-left:0;}
+    .bf-total-lbl{font-size:13px;font-weight:400;color:var(--pb-muted);}
+    .bf-n{display:inline;}
+    .bf-excl{order:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:13px;line-height:1.35;}
+    .bf-wide{display:none;}
+    .bf-counts{font-size:13px;}
+    .bf-noprice{font-size:13px;}
+  }
+
+  /* Read-only: hide editing controls, keep the numbers */
+  #pbv.bom-readonly #add-btn,#pbv.bom-readonly #paste-btn,
+  #pbv.bom-readonly .bgr-add,#pbv.bom-readonly .bg-edit,#pbv.bom-readonly .drag-handle,
+  #pbv.bom-readonly .row-grip,#pbv.bom-readonly .bi-act,#pbv.bom-readonly .bi-open,
+  #pbv.bom-readonly .bi-head .bi-ic{display:none!important;}
+  #pbv.bom-readonly .bt-head,#pbv.bom-readonly .bi{--c-grip:16px;--c-act:12px;}
+  #pbv.bom-readonly .bgh{padding-left:16px;}
+  #pbv.bom-readonly .qty-input{border-color:transparent;background:transparent;pointer-events:none;}
+  #pbv.bom-readonly .type-btn{pointer-events:none;cursor:default;}
+  #pbv.bom-readonly .type-btn svg{display:none;}
+  #pbv.bom-readonly .label-input{pointer-events:none;}
+  #pbv.bom-readonly .bi{cursor:default;}
+  #pbv.bom-readonly .bi:hover{background:none;}
+
+  /* Phone */
+  @media (max-width:600px){
+    .ph-title{font-size:22px;line-height:1.25;}
+    .ph-br{display:block;flex-basis:100%;height:0;}
+    .ph-term{height:44px;font-size:15px;padding:0 30px 0 12px;}
+    #pi-edit-btn,#pi-expand-btn{min-height:44px;font-size:15px;}
+    .ph-meta{row-gap:4px;}
+    #proj-info-card .lcb{padding:16px;}
+    #proj-info-card input.pi{height:44px;font-size:16px;}
+    #proj-info-card textarea.pi{font-size:16px;}
+    .pf-foot .tb-btn{height:44px;flex:1;}
+    .ro-btn{height:44px;}
+    #sbar{padding-top:8px;padding-bottom:8px;}
+    .tb-btn{height:44px;font-size:15px;}
+    .tb-icon{width:44px;}
+    #add-btn{flex:1 1 auto;}
+    .tb-spacer,#pi-readonly-wrap{display:none;}
+    .tb-paste{order:10;flex:1 1 100%;max-width:none;height:44px;}
+    .tb-paste-main{flex:1;height:42px;font-size:15px;}
+    .tb-paste-where{display:inline;}
+    .tb-paste-x{width:44px;height:42px;}
+    #ec{padding:32px 16px;}
+    .ec-acts .tb-btn{flex:1 1 100%;}
+  }
+  @media (max-width:600px){ .ph-meta-items > .ph-dot:last-child{display:none;} }
+  @media (max-width:374px){ #sbar .tb-btn:not(.tb-icon){padding:0 10px;} }
+  @media (max-width:359px){ #sbar{gap:6px;} #add-btn svg:last-child,#copy-export-btn svg{display:none;} }
+
+  /* Phone: edit-one-line-item sheet */
+  #ri-modal{display:none;position:fixed;inset:0;z-index:650;background:rgba(20,24,32,.5);align-items:flex-end;justify-content:center;}
+  #ri-modal.on{display:flex;}
+  .ri-box{background:#fff;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 32px rgba(0,0,0,.2);color:#2A2F3A;outline:none;}
+  @media (min-width:601px){ #ri-modal{align-items:center;} .ri-box{border-radius:12px;} }
+  .ri-head{display:flex;align-items:center;gap:8px;padding:10px 6px 2px 20px;}
+  .ri-head h3{flex:1;margin:0;font-size:17px;font-weight:700;}
+  .ri-x{width:44px;height:44px;border:none;background:none;border-radius:8px;color:#4A5168;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .ri-body{padding:4px 20px 12px;display:flex;flex-direction:column;gap:6px;}
+  .ri-sku{font-family:'Courier New',monospace;font-size:16px;font-weight:700;color:#1A4E82;overflow-wrap:anywhere;}
+  .ri-desc{font-size:15px;color:#4A5168;line-height:1.4;}
+  .ri-ctx{font-size:13px;color:#6B7589;}
+  .ri-lbl{font-size:14px;font-weight:600;color:#4A5168;margin-top:12px;}
+  .ri-step{display:flex;align-items:stretch;height:48px;width:184px;border:1px solid #C8CDD9;border-radius:8px;overflow:hidden;box-sizing:border-box;}
+  .ri-step button{width:54px;border:none;background:#F4F6F9;font-size:22px;line-height:1;color:#2A2F3A;cursor:pointer;}
+  .ri-step input{flex:1;min-width:0;border:none;border-left:1px solid #E6E9EF;border-right:1px solid #E6E9EF;text-align:center;font:inherit;font-size:17px;font-weight:600;color:#2A2F3A;-moz-appearance:textfield;}
+  .ri-step:focus-within,.ri-field:focus{border-color:#EE3124;box-shadow:0 0 0 3px rgba(238,49,36,.14);outline:none;}
+  .ri-field{height:48px;box-sizing:border-box;border:1px solid #C8CDD9;border-radius:8px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#2A2F3A;width:100%;}
+  textarea.ri-field{height:auto;min-height:72px;padding:10px 12px;resize:vertical;line-height:1.4;}
+  .ri-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #EEF0F4;font-size:15px;color:#4A5168;}
+  .ri-total[hidden]{display:none;}
+  .ri-total strong{font-size:18px;color:#2A2F3A;font-variant-numeric:tabular-nums;}
+  .ri-move{display:flex;gap:8px;margin-top:12px;}
+  .ri-move .tb-btn{flex:1;height:44px;font-size:15px;}
+  .ri-foot{display:flex;align-items:center;gap:12px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #EEF0F4;}
+  .ri-remove{background:none;border:none;color:#C0392B;font:inherit;font-size:15px;font-weight:600;height:44px;padding:0;cursor:pointer;}
+  .ri-foot .tb-primary{margin-left:auto;min-width:120px;height:48px;font-size:15px;}
 
   /* Import modal */
   #imp-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.55);align-items:center;justify-content:center;}
@@ -349,6 +538,10 @@
   /* Toast */
   #toast{position:fixed;bottom:24px;right:24px;z-index:999;background:#2A2F3A;color:#E8EAF0;font-size:12px;padding:10px 16px;border-radius:4px;border-left:3px solid var(--forti-red);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;max-width:340px;}
   #toast.on{opacity:1;transform:translateY(0);}
+  #toast.on.has-act{pointer-events:auto;display:flex;align-items:center;gap:12px;}
+  .toast-act{background:none;border:none;color:#FF8A80;font:inherit;font-weight:700;padding:4px 6px;margin:-4px -6px -4px auto;cursor:pointer;border-radius:4px;}
+  .toast-act:hover{background:rgba(255,255,255,.08);}
+  @media (max-width:600px){ #toast{left:16px;right:16px;max-width:none;} }
 
   /* Hamburger menu button (always visible) */
   #menu-btn{display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:4px 6px;color:var(--forti-text-secondary);flex-shrink:0;border-radius:3px;}
@@ -369,8 +562,12 @@
   }
 
   /* Copy/Export dropdown menu */
-  #copy-menu,#project-menu,#add-menu{display:none;position:fixed;background:#fff;border:1px solid var(--c-border);border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.15);min-width:196px;z-index:600;overflow:hidden;padding:4px 0;}
-  #copy-menu.on,#project-menu.on,#add-menu.on{display:block;}
+  #copy-menu,#project-menu,#add-menu,#act-menu{display:none;position:fixed;background:#fff;border:1px solid #DDE1E9;border-radius:10px;box-shadow:0 12px 32px rgba(30,36,48,.16);min-width:220px;z-index:600;overflow:hidden;padding:6px 0;}
+  #copy-menu.on,#project-menu.on,#add-menu.on,#act-menu.on{display:block;}
+  #act-menu{min-width:250px;max-width:min(330px,calc(100vw - 16px));}
+  .am-title{display:none;}
+  #sheet-backdrop{display:none;position:fixed;inset:0;z-index:590;background:rgba(20,24,32,.5);}
+  .pm-phone{display:none!important;}
 
   /* Add SKU modal */
   #sku-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;}
@@ -384,18 +581,28 @@
     #sku-modal.on{align-items:flex-end;}
     #sku-box{width:100%;height:94vh;height:94dvh;border-radius:12px 12px 0 0;}
   }
-  .dm-section{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--c-textm);padding:6px 12px 2px;}
-  .dm-item{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;color:var(--c-text);cursor:pointer;white-space:nowrap;font-family:inherit;background:none;border:none;width:100%;text-align:left;}
-  .dm-item:hover{background:var(--c-sh);}
-  /* Two-line menu entries (title + what it does) in the Add menu */
-  #add-menu{width:min(290px,calc(100vw - 16px));}
-  .dm-item.dm-rich{align-items:flex-start;white-space:normal;padding:9px 12px;}
-  .dm-item.dm-rich svg{width:15px;height:15px;margin-top:1px;}
-  .dm-text{display:flex;flex-direction:column;gap:2px;min-width:0;}
-  .dm-title{font-size:13px;font-weight:600;color:var(--c-text);}
-  .dm-desc{font-size:11px;color:var(--c-text2);line-height:1.35;}
-  .dm-item svg{width:13px;height:13px;flex-shrink:0;color:var(--c-text2);}
-  .dm-sep{height:1px;background:var(--c-border);margin:3px 0;}
+  .dm-section{font-size:12px;font-weight:600;color:#6B7589;padding:8px 14px 4px;}
+  .dm-item{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 14px;font-size:14px;color:#2A2F3A;cursor:pointer;white-space:nowrap;font-family:inherit;background:none;border:none;width:100%;text-align:left;box-sizing:border-box;}
+  .dm-item:hover:not(:disabled),.dm-item:focus-visible{background:#F4F6F9;outline:none;}
+  .dm-item:focus-visible{box-shadow:inset 3px 0 0 #EE3124;}
+  .dm-item:disabled{color:#B4BAC6;cursor:default;}
+  .dm-item:disabled svg{color:#C8CDD9;}
+  .dm-item svg{width:15px;height:15px;flex-shrink:0;color:#6B7589;}
+  .dm-danger,.dm-danger .dm-title,.dm-danger svg{color:#C0392B;}
+  .dm-danger:disabled,.dm-danger:disabled .dm-title,.dm-danger:disabled svg{color:#D9B6B2;}
+  .dm-check{margin-left:auto;color:#EE3124!important;visibility:hidden;}
+  [aria-checked="true"] > .dm-check{visibility:visible;}
+  /* Two-line menu entries (title + what it does) */
+  #add-menu{width:min(300px,calc(100vw - 16px));}
+  .dm-item.dm-rich{align-items:flex-start;white-space:normal;padding:8px 14px;}
+  .dm-item.dm-rich svg{width:16px;height:16px;margin-top:2px;}
+  .dm-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
+  .dm-title{font-size:14px;font-weight:600;color:#2A2F3A;}
+  .dm-item:not(.dm-rich) .dm-title{font-weight:400;}
+  .dm-item:disabled .dm-title{color:#B4BAC6;}
+  .dm-desc{font-size:12px;color:#6B7589;line-height:1.35;}
+  .dm-sep{height:1px;background:#EEF0F4;margin:5px 0;}
+  #add-menu-paste .dm-paste-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px;}
 
   /* Saved Projects view */
   #spv{flex:1;overflow-y:auto;display:none;flex-direction:column;background:var(--forti-content-bg);padding:20px;gap:14px;}
@@ -435,75 +642,38 @@
   #pricing-drop:hover,#pricing-drop.over{border-color:var(--forti-red);background:#FFF5F4;}
   #pricing-drop p{margin-top:6px;font-size:11px;color:var(--c-textm);}
 
-  /* Kind (type) override popover */
-  .type-btn{display:inline-flex;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:2px 4px;border-radius:2px;font-family:inherit;line-height:1;}
-  .type-btn:hover{background:rgba(0,0,0,.07);}
-  .type-hint{font-size:9px;color:var(--c-textm);opacity:0;transition:opacity .1s;}
-  .type-btn:hover .type-hint{opacity:1;}
-  .type-empty{font-size:11px;color:var(--c-textm);}
-  #kind-popover{display:none;position:fixed;background:#fff;border:1px solid var(--c-border);border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:700;min-width:140px;padding:4px 0;}
+  /* Type picker for a line item */
+  #kind-popover{display:none;position:fixed;background:#fff;border:1px solid #DDE1E9;border-radius:10px;box-shadow:0 12px 32px rgba(30,36,48,.16);z-index:700;min-width:210px;padding:6px 0;}
   #kind-popover.on{display:block;}
-  .kp-item{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--c-text);white-space:nowrap;background:none;border:none;width:100%;text-align:left;font-family:inherit;}
-  .kp-item:hover{background:var(--c-sh);}
-  .kp-item.kp-active{background:#EEF3FF;}
-  .kp-sep{height:1px;background:var(--c-border);margin:3px 0;}
+  .kp-item{display:flex;align-items:center;gap:10px;min-height:36px;padding:6px 14px;cursor:pointer;font-size:14px;color:#2A2F3A;white-space:nowrap;background:none;border:none;width:100%;text-align:left;font-family:inherit;box-sizing:border-box;}
+  .kp-item:hover:not(:disabled),.kp-item:focus-visible{background:#F4F6F9;outline:none;}
+  .kp-item:disabled{color:#B4BAC6;cursor:default;}
+  .kp-check{width:14px;height:14px;flex-shrink:0;color:#EE3124;visibility:hidden;}
+  .kp-item.kp-active{font-weight:600;}
+  .kp-item.kp-active .kp-check{visibility:visible;}
+  .kp-reset .kp-check{display:none;}
+  .kp-reset{padding-left:38px;}
+  .kp-sep{height:1px;background:#EEF0F4;margin:5px 0;}
 
-  /* Print */
-  /* Project Info view/edit toggle */
-  .pi-edit-btn{margin-left:0;background:none;border:1px solid var(--c-ib);border-radius:3px;padding:3px 9px;cursor:pointer;color:var(--c-text2);font-size:11px;font-weight:500;font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:background .12s,border-color .12s;}
-  .pi-edit-btn:hover{background:var(--c-sh);border-color:var(--c-text2);}
-  .pi-edit-btn.active{background:#EEF3FF;border-color:#B8CBF5;color:#3557A5;}
-  .pi-edit-btn svg{width:11px;height:11px;flex-shrink:0;}
-  /* Edit mode shows a check ("Done"); view mode shows a pencil ("Edit") */
-  .pi-edit-btn .ico-edit{display:none;}
-  #proj-info-card.view-mode .pi-edit-btn .ico-edit{display:block;}
-  #proj-info-card.view-mode .pi-edit-btn .ico-done{display:none;}
-  .pi-clear-btn{margin-left:0;background:#FEF0EE;color:#C0392B;border:1px solid #F5C6C2;border-radius:3px;padding:3px 6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;font-family:inherit;white-space:nowrap;transition:background .12s,border-color .12s;}
-  .pi-clear-btn:hover{background:#F5C6C2;}
-  .pi-clear-btn svg{width:13px;height:13px;flex-shrink:0;}
-  #proj-info-card{border-left:3px solid var(--forti-red);box-shadow:0 2px 8px rgba(0,0,0,.07);}
-  #proj-info-card.view-mode #pi-clear-btn{display:none!important;}
-  #pi-view{display:none;padding:0;}
-  #proj-info-card.view-mode .pfg{display:none;}
-  #proj-info-card.view-mode.pi-expanded #pi-view{display:block;}
-  #proj-info-card.view-mode:not(.pi-expanded) .lcb{padding:8px 18px;}
-  .pi-vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:8px 24px;}
-  .pi-vf{display:flex;flex-direction:column;gap:2px;}
-  .pi-vf.full{grid-column:1/-1;}
-  .pi-vl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--c-textm);}
-  .pi-vv{font-size:13px;color:var(--c-text);line-height:1.5;word-break:break-word;}
-  .pi-vv a{color:#1A4E82;text-decoration:none;border-bottom:1px solid #B8CBF5;}
-  .pi-vv a:hover{color:#3557A5;border-bottom-color:#3557A5;}
-  .pi-vv.empty{color:var(--c-textm);font-style:italic;}
-  .pi-vv.pi-cust-val{font-size:17px;font-weight:600;color:var(--c-text);}
-  .pi-vg .pi-vf.cust-row{grid-column:1/-1;margin-bottom:4px;padding-bottom:10px;border-bottom:1px solid var(--c-border);}
-  /* Collapsed summary bar */
-  #pi-summary{display:none;align-items:center;gap:0;overflow:hidden;flex-wrap:wrap;row-gap:6px;}
-  #proj-info-card.view-mode #pi-summary{display:flex;}
-  #proj-info-card.view-mode.pi-expanded #pi-summary{display:none;}
-  .pi-sum-cust{font-size:14px;font-weight:600;color:var(--c-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;}
-  .pi-sum-cust.empty{color:var(--c-textm);font-style:italic;}
-  .pi-sum-divider{width:1px;height:18px;background:var(--c-border);flex-shrink:0;margin:0 12px;}
-  .pi-sum-chip{display:flex;flex-direction:column;gap:1px;flex-shrink:0;}
-  .pi-sum-lbl{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--c-textm);}
-  .pi-sum-val{font-size:12px;color:var(--c-text2);white-space:nowrap;}
-  /* Expand/collapse chevron button */
-  .pi-expand-btn{background:none;border:1px solid var(--c-ib);border-radius:3px;padding:3px 8px;cursor:pointer;color:var(--c-text2);font-size:11px;font-weight:500;font-family:inherit;display:none;align-items:center;gap:4px;transition:background .12s,border-color .12s;flex-shrink:0;}
-  .pi-expand-btn:hover{background:var(--c-sh);border-color:var(--c-text2);}
-  .pi-expand-btn svg{width:9px;height:9px;flex-shrink:0;transition:transform .2s;}
-  #proj-info-card.view-mode .pi-expand-btn{display:inline-flex;}
-  #proj-info-card.view-mode.pi-expanded .pi-expand-btn svg{transform:rotate(180deg);}
+  /* Phone: every menu opens as a sheet from the bottom of the screen */
+  @media (max-width:600px){
+    #copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:85vh;max-height:85dvh;overflow-y:auto;border:none;border-radius:16px 16px 0 0;padding:4px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,.22);}
+    #copy-menu::before,#project-menu::before,#add-menu::before,#act-menu::before,#kind-popover::before{content:'';display:block;width:36px;height:4px;border-radius:2px;background:#D5D9E1;margin:6px auto 4px;}
+    #sheet-backdrop.on{display:block;}
+    .pm-phone{display:flex!important;}
+    .dm-item,.kp-item{min-height:48px;font-size:16px;padding:8px 20px;gap:14px;}
+    .dm-item.dm-rich{padding:10px 20px;}
+    .dm-item svg{width:18px;height:18px;}
+    .dm-title{font-size:16px;}
+    .dm-desc{font-size:13px;}
+    .dm-section{font-size:13px;padding:12px 20px 4px;}
+    .kp-reset{padding-left:48px;}
+    .kp-check{width:16px;height:16px;}
+    .am-title{display:block;font-size:15px;font-weight:700;color:#2A2F3A;padding:6px 20px 10px;border-bottom:1px solid #EEF0F4;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    #add-menu-paste .dm-paste-lbl{max-width:none;}
+  }
 
-  /* Term applied warning (still at default -DD) */
-  #sum-term.term-warn{color:#8A5800;}
-
-  /* Password protection buttons */
-  #pw-lock-btn{background:none;border:1px solid var(--c-ib);border-radius:3px;padding:3px 6px;cursor:pointer;display:none;align-items:center;gap:4px;color:var(--c-text2);font-size:11px;font-weight:500;font-family:inherit;transition:background .12s;}
-  #pw-lock-btn:hover{background:var(--c-sh);}
-  #pw-lock-btn svg{width:11px;height:11px;flex-shrink:0;}
-  #pw-unlock-btn{background:#FFF8EE;color:#8A5800;border:1px solid #F5D9A0;border-radius:3px;padding:3px 10px;cursor:pointer;display:none;align-items:center;gap:5px;font-size:11px;font-weight:500;font-family:inherit;transition:background .12s;}
-  #pw-unlock-btn:hover{background:#F5D9A0;}
-  #pw-unlock-btn svg{width:11px;height:11px;flex-shrink:0;}
+  /* Locked BOM: the encrypted fields stay hidden until it's unlocked */
   #proj-info-card.bom-locked .pi-cust-wrap,
   #proj-info-card.bom-locked .pi-opp-wrap,
   #proj-info-card.bom-locked .pi-notes-wrap{display:none;}
@@ -527,34 +697,11 @@
   .pw-desc{font-size:13px;color:var(--c-text);line-height:1.6;}
   .pw-note{font-size:11px;color:var(--c-text2);line-height:1.5;}
 
-  /* Read Only checkbox (visible only in edit mode) */
-  #pi-readonly-wrap{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--c-ib);border-radius:3px;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s;}
-  #pi-readonly-wrap:hover{background:var(--c-sh);border-color:var(--c-text2);}
-  #pi-readonly-wrap input{cursor:pointer;accent-color:var(--forti-red);margin:0;}
-  #pi-readonly-wrap span{font-size:11px;font-weight:500;color:var(--c-text2);font-family:inherit;}
-  #pi-readonly-wrap svg{width:11px;height:12px;flex-shrink:0;color:var(--c-text2);}
-  #proj-info-card.view-mode #pi-readonly-wrap{display:none!important;}
-
-  /* BOM Read Only state */
-  #pbv.bom-readonly .bg-edit,
-  #pbv.bom-readonly .bg-del,
-  #pbv.bom-readonly .bgr-actions,
-  #pbv.bom-readonly #add-btn,
-  #pbv.bom-readonly #paste-btn,
-  #pbv.bom-readonly #clear-btn{display:none!important;}
-  #pbv.bom-readonly .qty-input,
-  #pbv.bom-readonly .note-input,
-  #pbv.bom-readonly .label-input{pointer-events:none;background:transparent!important;}
-  #pbv.bom-readonly .type-btn{pointer-events:none;cursor:default;}
-  #pbv.bom-readonly .drag-handle{pointer-events:none;cursor:default;opacity:.25;}
-  #pbv.bom-readonly .row-grip{display:none;}
-  #pbv.bom-readonly .col-grip{width:0!important;max-width:0!important;padding:0!important;border-width:0!important;}
-
   /* Project Info Read Only state — lock fields but keep checkbox interactive */
   #proj-info-card.pi-readonly .pfg input,
   #proj-info-card.pi-readonly .pfg select,
   #proj-info-card.pi-readonly .pfg textarea{background:var(--c-sh)!important;color:var(--c-text2)!important;cursor:not-allowed;}
-  #proj-info-card.pi-readonly .pi-clear-btn{display:none!important;}
+  #proj-info-card.pi-readonly #pi-clear-btn{display:none!important;}
 
   /* Welcome screen step list */
   .ws-steps{list-style:none;text-align:left;display:inline-flex;flex-direction:column;gap:8px;margin:0;}
@@ -578,19 +725,26 @@
 
   @media print {
     body{background:#fff;overflow:auto;height:auto;}
-    #top-bar,#sidebar,#ch,.act-row,#toast,#pfw,#copy-menu,#project-menu,#add-menu{display:none!important;}
+    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal{display:none!important;}
     #main{display:block;}
-    #pbv{display:flex!important;overflow:visible;padding:20px;}
-    .bg-del,.bg-edit,.bg-copy,.bgr-actions,.row-grip{display:none!important;}
-    .col-grip{width:0!important;max-width:0!important;padding:0!important;border-width:0!important;}
-    .lc,.bg{break-inside:avoid;}
-    .pi-edit-btn,.pi-clear-btn,.pi-expand-btn,#pi-readonly-wrap,#pw-lock-btn,#pw-unlock-btn,#sbar{display:none!important;}
-    #proj-info-card .pfg{display:none!important;}
-    #proj-info-card #pi-view{display:block!important;}
-    #proj-info-card #pi-summary{display:none!important;}
-    #proj-info-card.view-mode:not(.pi-expanded) .lcb{padding:18px!important;}
-    .pi-vv a{color:#1A4E82;text-decoration:none;border-bottom:1px solid #B8CBF5;}
+    #pbv{display:block!important;overflow:visible;}
+    .pbv-inner{padding:0;max-width:none;gap:16px;}
+    #sbar,#ro-banner,.kebab,.bgr-add,.bg-edit,.drag-handle,.row-grip,.bi-act,.bi-open,.bgr-toggle,.bi-head .bi-ic,
+    #pi-edit-btn,#pi-expand-btn,.ph-term-wrap,#proj-info-card .lcb,.bi-note-ed,.bom-drop-sentinel{display:none!important;}
+    .ph-term-print{display:inline!important;}
+    .ph-notes-text{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;}
+    .bg{break-inside:avoid;border-color:#CCD1DA;}
+    .bom-group-row{break-after:avoid;}
+    .bt-head,.bi{--c-grip:10px!important;--c-act:8px!important;--c-qty:52px!important;--c-type:100px!important;--c-price:96px!important;--c-total:104px!important;}
+    #bgc.no-pricing .bt-head,#bgc.no-pricing .bi{--c-price:0px!important;--c-total:0px!important;}
+    #bgc:not(.no-pricing) .bi-price,#bgc:not(.no-pricing) .c-price{display:block!important;}
+    .qty-input,.label-input{border-color:transparent!important;background:transparent!important;box-shadow:none!important;}
+    .type-btn svg{display:none;}
+    .bi:hover{background:none;}
+    #bom-foot{position:static;box-shadow:none;border-top:2px solid #2A2F3A;break-inside:avoid;}
+    .bf-inner{padding:10px 0;}
   }
+  @media print { .type-btn,.bi-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
 
   /* ── PLUGIN MANAGER (in Saved Projects view) ───────────────────────────── */
   .plugin-dz{padding:14px 18px;border-top:1px solid var(--c-border);}
@@ -722,111 +876,92 @@
 
     <!-- Project BOM view -->
     <div id="pbv">
-      <!-- Project Info -->
-      <div class="lc" id="proj-info-card">
-        <div class="lch">
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="1.5" stroke="#6B7589" stroke-width="1.2"/><path d="M3.5 4.5h6M3.5 6.5h4" stroke="#6B7589" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <h2>Project Information</h2>
-          <div style="flex:1;min-width:0;"></div>
-          <button class="pi-expand-btn" id="pi-expand-btn" onclick="togglePiExpand()" title="Show / hide full project details">
-            <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Details
-          </button>
-          <button class="pi-clear-btn" id="pi-clear-btn" onclick="clearPiFields()" title="Clear the Project Information fields (the BOM items are kept)" aria-label="Clear project information fields">
-            <svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M7.6 2.2l3.2 3.2a1 1 0 0 1 0 1.4L6.6 11H4.2L2.2 9a1 1 0 0 1 0-1.4l5.4-5.4z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><path d="M4.4 5.4l3.2 3.2M6.6 11h4.9" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
-            <span class="lbl-wide">Clear</span>
-          </button>
-          <label id="pi-readonly-wrap" title="Read-only: lock the BOM and project info against edits">
-            <input type="checkbox" id="pi-readonly" onchange="handleReadOnlyChange(this)" aria-label="Read-only: lock the BOM and project info against edits">
-            <svg viewBox="0 0 11 13" fill="none" aria-hidden="true"><rect x="1.5" y="5.5" width="8" height="7" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 5.5V3.5a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="5.5" cy="9" r="1" fill="currentColor"/></svg>
-            <span class="lbl-wide">Read-only</span>
-          </label>
-          <button id="pw-lock-btn" onclick="openPwViewModal()" title="Password protected — click to view or remove the password" aria-label="Manage BOM password protection">
-            <svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><circle cx="4.3" cy="8.7" r="2.6" stroke="currentColor" stroke-width="1.1"/><path d="M6.2 6.8L11.2 1.8M9.4 3.6l1.5 1.5M7.9 5.1l1.1 1.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-          </button>
-          <button id="pw-unlock-btn" onclick="openPwUnlockModal()" title="This BOM is password-protected — click to unlock">
-            <svg viewBox="0 0 11 13" fill="none"><rect x="1.5" y="5.5" width="8" height="7" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 5.5V3.5a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="5.5" cy="9" r="1" fill="currentColor"/></svg>
-            Unlock
-          </button>
-          <button class="pi-edit-btn" id="pi-edit-btn" onclick="togglePiEdit()" title="Done editing — collapse to a one-line summary">
-            <svg class="ico-done" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1.8 5.8l2.4 2.4 5-5.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg class="ico-edit" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M7.5 1.5l2 2L3 10H1V8L7.5 1.5z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
-            <span id="pi-edit-label">Done</span>
-          </button>
-        </div>
-        <div class="lcb">
-          <div class="pfg">
-            <div class="pg full pi-cust-wrap"><label class="pl" for="pi-cust">Customer / Opportunity <span class="r">*</span></label><input type="text" class="pi" id="pi-cust" placeholder="e.g. Acme Corp – Network Refresh 2025"></div>
-            <div class="pg pi-opp-wrap"><label class="pl" for="pi-opp">Opportunity ID</label><input type="text" class="pi" id="pi-opp" placeholder="e.g. OPP-2025-01234"></div>
-            <div class="pg"><label class="pl" for="pi-eng">SE / Engineer</label><input type="text" class="pi" id="pi-eng" placeholder="Your name"></div>
-            <div class="pg"><label class="pl" for="pi-date">Date</label><input type="text" class="pi" id="pi-date"></div>
-            <div class="pg">
-              <label class="pl" for="pi-term">Support / License Term</label>
-              <select class="pi" id="pi-term" onchange="applyTerm()">
-                <option value="DD">Co-term / Date-driven (-DD) — default</option>
-                <option value="12">1 Year (-12)</option>
-                <option value="36">3 Years (-36)</option>
-                <option value="60">5 Years (-60)</option>
+      <div class="pbv-inner">
+      <!-- Project header: name, details line, term, scope. "Edit details" opens the form. -->
+      <div id="proj-info-card" class="view-mode">
+        <div class="ph">
+          <div class="ph-eyebrow">Project BOM</div>
+          <h1 class="ph-title empty" id="ph-title">Untitled project</h1>
+          <div class="ph-meta">
+            <span class="ph-meta-items" id="ph-meta-items"></span>
+            <span class="ph-br" aria-hidden="true"></span>
+            <span class="ph-term-wrap">
+              <select id="pi-term" class="ph-term" onchange="applyTerm()" aria-label="Support and license term for every part number in this BOM">
+                <option value="DD">Co-term (-DD)</option>
+                <option value="12">1-year term (-12)</option>
+                <option value="36">3-year term (-36)</option>
+                <option value="60">5-year term (-60)</option>
               </select>
-              <div style="font-size:10px;color:var(--c-textm);margin-top:3px;">Replaces <code>-DD</code> suffix on all SKUs in this project BOM</div>
-            </div>
-            <div class="pg full pi-notes-wrap"><label class="pl" for="pi-notes">Project Scope / Notes</label><textarea class="pi" id="pi-notes" placeholder="Optional: overall project scope, deployment context, or assumptions…"></textarea></div>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="ph-term-print" id="ph-term-print"></span>
+            <button type="button" class="ph-link" id="pi-edit-btn" onclick="togglePiEdit()" aria-expanded="false" aria-controls="pi-form" title="Edit project details"><span id="pi-edit-label">Edit details</span></button>
           </div>
-          <div id="pi-summary"></div>
-          <div id="pi-view"></div>
+          <div class="ph-notes" id="ph-notes" hidden>
+            <p class="ph-notes-text" id="ph-notes-text"></p>
+            <button type="button" class="ph-link" id="pi-expand-btn" onclick="togglePiExpand()" hidden>Show all</button>
+          </div>
         </div>
+        <div class="lcb" id="pi-form">
+          <div class="pf-title">Project details</div>
+          <div class="pfg">
+            <div class="pg full pi-cust-wrap"><label class="pl" for="pi-cust">Customer / opportunity <span class="r">*</span></label><input type="text" class="pi" id="pi-cust" placeholder="e.g. Acme Corp – Network Refresh 2026"></div>
+            <div class="pg pi-opp-wrap"><label class="pl" for="pi-opp">Opportunity ID</label><input type="text" class="pi" id="pi-opp" placeholder="e.g. OPP-2026-01234"></div>
+            <div class="pg"><label class="pl" for="pi-eng">SE / engineer</label><input type="text" class="pi" id="pi-eng" placeholder="Your name"></div>
+            <div class="pg"><label class="pl" for="pi-date">Date</label><input type="text" class="pi" id="pi-date"></div>
+            <div class="pg full pi-notes-wrap"><label class="pl" for="pi-notes">Project scope / notes</label><textarea class="pi" id="pi-notes" placeholder="Optional: overall project scope, deployment context, or assumptions…"></textarea></div>
+          </div>
+          <div class="pf-foot">
+            <button type="button" class="ph-link" id="pi-clear-btn" onclick="clearPiFields()" title="Clear the project details (the BOM items are kept)">Clear details</button>
+            <button type="button" class="tb-btn tb-primary" onclick="togglePiEdit()">Done</button>
+          </div>
+        </div>
+        <div id="pi-view"></div>
       </div>
 
-      <!-- Actions -->
-      <div class="sbar" id="sbar">
-        <div class="act-row">
-          <button class="btn bp" id="add-btn" onclick="toggleAddMenu(event)"><svg viewBox="0 0 13 13" fill="none"><rect x="1" y="4" width="11" height="5" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M4 6.5h5M6.5 5.5v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>Add<svg viewBox="0 0 10 6" fill="none" style="width:9px;height:9px;margin-left:1px;"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="btn bs" id="paste-btn" onclick="pasteClip()" title="Paste the copied item at the end of the BOM">
-            <svg viewBox="0 0 13 13" fill="none"><path d="M4.5 2H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H7.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><rect x="4.5" y="1" width="3" height="2" rx=".6" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 6.5h3.5M4.5 8.8h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
-            Paste<span class="paste-lbl" id="paste-lbl"></span><span class="paste-x" onclick="event.stopPropagation();clearClip()" title="Clear the copied item">&times;</span>
-          </button>
-          <div class="sbar-right">
-            <button class="btn bs" id="save-btn" onclick="saveProject()" title="Save this project to Saved Projects">
-              <svg class="ico-save" viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="4" y="1" width="5" height="4" rx=".5" stroke="currentColor" stroke-width="1.1"/><rect x="3" y="7" width="7" height="4" rx=".5" stroke="currentColor" stroke-width="1.1"/></svg>
-              <svg class="ico-saved" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 7l3 3 6-6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="save-btn-label">Save</span><span id="save-btn-dot" class="save-dot"></span>
-            </button>
-            <button class="btn bs" id="project-btn" onclick="toggleProjectMenu(event)" title="New, save, open, and .fbom project files"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 3.2a1 1 0 0 1 1-1h2.7l1.3 1.5h4a1 1 0 0 1 1 1v5.6a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>File<svg viewBox="0 0 10 6" fill="none" style="width:9px;height:9px;margin-left:1px;" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="btn bs" id="copy-export-btn" onclick="toggleCopyMenu(event)" title="Download as Excel / CSV / PDF, copy a share link, or copy to the clipboard"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Export<svg viewBox="0 0 10 6" fill="none" style="width:9px;height:9px;margin-left:1px;" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button id="clear-btn" class="btn bd" onclick="clearCart()" title="Clear all items from the Project BOM" aria-label="Clear all BOM items"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 3.5h9M5 3.5V2h3v1.5M5.5 6v4M7.5 6v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M3 3.5l.5 7a1 1 0 0 0 1 .9h4a1 1 0 0 0 1-.9l.5-7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="lbl-wide">Clear BOM</span></button>
-            <button id="pin-btn" onclick="togglePin()" title="Keep this toolbar visible while scrolling" aria-label="Pin toolbar to top"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M4.2 1.5h4.6M5.2 1.5v3.4L3.2 7.6h6.6L7.8 4.9V1.5M6.5 7.6V12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
+      <!-- Read-only notice -->
+      <div class="ro-banner" id="ro-banner" role="status" hidden>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span class="ro-text"><strong>Read-only.</strong> <span id="ro-msg">Editing is turned off for this BOM.</span></span>
+        <button type="button" class="ro-btn" id="pw-unlock-btn" onclick="openPwUnlockModal()" hidden>Unlock…</button>
+        <button type="button" class="ro-btn" id="pw-lock-btn" onclick="openPwViewModal()" title="View or remove the password" hidden>Password…</button>
+        <button type="button" class="ro-btn" id="ro-off-btn" onclick="turnOffReadOnly()">Turn off</button>
+      </div>
+
+      <!-- Toolbar (sticks to the top while scrolling) -->
+      <div id="sbar">
+        <button type="button" class="tb-btn tb-primary" id="add-btn" onclick="toggleAddMenu(event)" aria-haspopup="menu"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tb-paste" id="paste-btn">
+          <button type="button" class="tb-paste-main" id="paste-main" onclick="pasteClip()"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="2.5" width="9" height="11.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M6 2.5h4v2H6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="tb-paste-text">Paste “<span class="paste-lbl" id="paste-lbl"></span>”<span class="tb-paste-where"> at the end</span></span></button>
+          <button type="button" class="tb-paste-x" onclick="clearClip()" aria-label="Clear the copied item" title="Clear the copied item"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         </div>
+        <span class="tb-spacer"></span>
+        <button type="button" class="tb-btn" id="save-btn" onclick="saveProject()" title="Save this project to Saved Projects">
+          <svg class="ico-saved" width="14" height="14" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 7l3 3 6-6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="save-btn-label">Save</span><span id="save-btn-dot" class="save-dot"></span>
+        </button>
+        <button type="button" class="tb-btn" id="copy-export-btn" onclick="toggleCopyMenu(event)" aria-haspopup="menu" title="Download as Excel / CSV / PDF, copy a share link, or copy to the clipboard">Export<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <label class="tb-btn tb-ro" id="pi-readonly-wrap" title="Read-only: lock the BOM and project details against edits">
+          <input type="checkbox" id="pi-readonly" onchange="handleReadOnlyChange(this)">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Read-only
+        </label>
+        <button type="button" class="tb-btn tb-icon" id="project-btn" onclick="toggleProjectMenu(event)" aria-haspopup="menu" aria-label="More: new project, open, .fbom file, clear BOM" title="More: new project, open, .fbom file, clear BOM"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg></button>
       </div>
 
       <!-- Empty state (outside bgc so innerHTML on bgc never destroys it) -->
       <div class="ec" id="ec">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M4 4h8l6 22h20l4-14H14" stroke="#9BA5BA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="40" r="3" fill="#9BA5BA"/><circle cx="36" cy="40" r="3" fill="#9BA5BA"/></svg>
-        <h3>Project BOM is empty</h3>
-        <p>Select a product from the left sidebar, configure it, and click <strong>Add to Project BOM</strong>. You can add multiple products and run the same product page multiple times to build a complete project quote.</p>
-        <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center;">
-          <button class="btn bs" onclick="openImport()" title="Open a FabricBOM project — a .fbom file, or an Excel / CSV file exported from FabricBOM"><svg viewBox="0 0 13 13" fill="none"><path d="M6.5 9V1.5M3.5 4.5l3-3 3 3" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round"/></svg>Open file</button>
-          <button class="btn bp" onclick="openSkuModal()"><svg viewBox="0 0 13 13" fill="none"><rect x="1" y="3" width="11" height="7" rx="1" stroke="#fff" stroke-width="1.1"/><path d="M3.5 6.5h6M6.5 5v3" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg>Add part numbers</button>
-          <a class="demo-bom-link btn bs" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none;align-items:center;gap:6px;"><svg viewBox="0 0 13 13" fill="none" style="width:13px;height:13px;"><path d="M7.5 1.5h4v4M11 2L6 7M5.5 2.5H2a1 1 0 0 0-1 1V11a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V7.5" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="demo-bom-label">Demo BOM</span></a>
+        <h2>Your BOM is empty</h2>
+        <p>Add part numbers straight from the price list, or configure a product step by step. Add as many products as you need and group them into sections.</p>
+        <div class="ec-acts">
+          <button type="button" class="tb-btn tb-primary" onclick="openSkuModal()">Add part numbers</button>
+          <button type="button" class="tb-btn" onclick="configureProduct()">Configure a product</button>
+          <button type="button" class="tb-btn" onclick="openImport()" title="Open a FabricBOM project — a .fbom file, or an Excel / CSV file exported from FabricBOM">Open file</button>
+          <a class="demo-bom-link tb-btn" href="#" target="_blank" rel="noopener" style="display:none;"><span class="demo-bom-label">Open the demo BOM</span></a>
         </div>
       </div>
 
-      <!-- BOM groups container -->
+      <!-- BOM sections and products -->
       <div id="bgc"></div>
-
-      <!-- BOM Summary Stats -->
-      <div class="sbar" id="bom-stats">
-        <div class="si"><div class="sl">Products</div><div class="sv" id="sum-g">0</div></div>
-        <div class="si hi"><div class="sl">Line Items</div><div class="sv" id="sum-l">0</div></div>
-        <div class="si"><div class="sl">Units / Lic.</div><div class="sv" id="sum-q">0</div></div>
-        <div class="si"><div class="sl">Term</div><div class="sv" id="sum-term">-DD</div></div>
-      </div>
-
-      <!-- Project Total (only shown when pricing data is loaded) -->
-      <div id="project-total" style="display:none;">
-        <span class="pt-label">Project Total<span class="pt-tooltip" id="pt-tooltip"></span></span>
-        <span class="pt-value" id="pt-value"></span>
-      </div>
 
       <!-- Watermark -->
       <div class="pbv-watermark">
@@ -835,6 +970,17 @@
           <svg class="pbv-wm-logo" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="4" fill="#EE3124"/><path d="M6 8h16v3H6zM6 12.5h10v3H6zM6 17h16v3H6z" fill="white"/></svg>
           <span>FabricBOM</span>
         </a>
+      </div>
+      </div>
+
+      <!-- Totals bar (sticks to the bottom) -->
+      <div id="bom-foot" hidden>
+        <div class="bf-inner">
+          <span class="bf-counts" id="bf-counts"></span>
+          <span class="bf-excl" id="bf-excl" hidden><span>Without optional<span class="bf-wide"> items</span></span> <strong id="bf-excl-val"></strong></span>
+          <span class="bf-total" id="bf-total" hidden><span class="bf-total-lbl">Project total<span class="bf-n" id="bf-n"></span></span><strong id="bf-total-val"></strong></span>
+          <span class="bf-noprice" id="bf-noprice" hidden>No price list loaded, so prices and totals are hidden</span>
+        </div>
       </div>
     </div>
 
@@ -1111,13 +1257,61 @@
 <!-- Save/Export/Import dropdown menu -->
 <div id="project-menu">
   <div class="dm-section">Project</div>
-  <button class="dm-item" onclick="newProject();closeProjectMenu()"><svg viewBox="0 0 13 13" fill="none"><path d="M7 1H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5L7 1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 1v4h4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.5 6v4M4.5 8h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>New Project</button>
-  <button class="dm-item" onclick="saveProject();closeProjectMenu()"><svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="4" y="1" width="5" height="4" rx=".5" stroke="currentColor" stroke-width="1.1"/><rect x="3" y="7" width="7" height="4" rx=".5" stroke="currentColor" stroke-width="1.1"/></svg>Save Project</button>
-  <button class="dm-item" onclick="closeProjectMenu();showSavedProjects()"><svg viewBox="0 0 13 13" fill="none"><path d="M1.5 3.2a1 1 0 0 1 1-1h2.7l1.3 1.5h4a1 1 0 0 1 1 1v5.6a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>Open Saved Project…</button>
+  <button class="dm-item" onclick="newProject();closeProjectMenu()"><svg viewBox="0 0 13 13" fill="none"><path d="M7 1H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5L7 1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M7 1v4h4" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.5 6v4M4.5 8h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>New project</button>
+  <button class="dm-item" onclick="saveProject();closeProjectMenu()"><svg viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="4" y="1" width="5" height="4" rx=".5" stroke="currentColor" stroke-width="1.1"/><rect x="3" y="7" width="7" height="4" rx=".5" stroke="currentColor" stroke-width="1.1"/></svg>Save project</button>
+  <button class="dm-item" onclick="closeProjectMenu();showSavedProjects()"><svg viewBox="0 0 13 13" fill="none"><path d="M1.5 3.2a1 1 0 0 1 1-1h2.7l1.3 1.5h4a1 1 0 0 1 1 1v5.6a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>Open saved project…</button>
   <div class="dm-sep"></div>
   <div class="dm-section">Project files</div>
   <button class="dm-item" onclick="exportCSV();closeProjectMenu()" title="Download this project as a .fbom file you can reopen later or send to another FabricBOM user"><svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Download .fbom file</button>
   <button class="dm-item" onclick="openImport();closeProjectMenu()"><svg viewBox="0 0 13 13" fill="none"><path d="M6.5 9V1.5M3.5 4.5l3-3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Open file (.fbom, Excel, CSV)…</button>
+  <!-- On a phone the toolbar's Read-only toggle moves in here -->
+  <div class="dm-sep pm-phone"></div>
+  <button class="dm-item dm-rich pm-phone" id="pm-ro" role="menuitemcheckbox" aria-checked="false" onclick="closeProjectMenu();toggleReadOnlyFromMenu()"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="dm-text"><span class="dm-title">Read-only</span><span class="dm-desc">Lock the BOM and project details against edits</span></span><svg class="dm-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="dm-sep"></div>
+  <button class="dm-item dm-danger" id="pm-clear" onclick="closeProjectMenu();clearCart()" title="Remove every product and section from this BOM"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 3.5h9M5 3.5V2h3v1.5M5.5 6v4M7.5 6v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M3 3.5l.5 7a1 1 0 0 0 1 .9h4a1 1 0 0 0 1-.9l.5-7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Clear BOM…</button>
+</div>
+
+<!-- Product / section actions (filled in by openProductMenu / openSectionMenu) -->
+<div id="act-menu" role="menu" aria-label="Actions">
+  <div class="am-title" id="act-menu-title"></div>
+  <div id="act-menu-items"></div>
+</div>
+
+<!-- Dims the page behind menus shown as bottom sheets on a phone -->
+<div id="sheet-backdrop" onclick="closeAllMenus()"></div>
+
+<!-- Phone: edit one line item -->
+<div id="ri-modal" onclick="if(event.target===this)closeRowSheet(true)">
+  <div class="ri-box" role="dialog" aria-modal="true" aria-labelledby="ri-title" tabindex="-1">
+    <div class="ri-head">
+      <h3 id="ri-title">Edit line item</h3>
+      <button type="button" class="ri-x" onclick="closeRowSheet(true)" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="ri-body">
+      <div class="ri-sku" id="ri-sku"></div>
+      <div class="ri-desc" id="ri-desc"></div>
+      <div class="ri-ctx" id="ri-ctx"></div>
+      <label class="ri-lbl" for="ri-qty">Quantity</label>
+      <div class="ri-step">
+        <button type="button" onclick="riStep(-1)" aria-label="Decrease quantity">−</button>
+        <input type="number" id="ri-qty" min="0" inputmode="numeric" oninput="updateRiTotal()">
+        <button type="button" onclick="riStep(1)" aria-label="Increase quantity">+</button>
+      </div>
+      <label class="ri-lbl" for="ri-type">Type</label>
+      <select id="ri-type" class="ri-field" onchange="updateRiTotal()"></select>
+      <label class="ri-lbl" for="ri-note">Note</label>
+      <textarea id="ri-note" class="ri-field" rows="2" placeholder="Add a note for this line item"></textarea>
+      <div class="ri-total" id="ri-total-row"><span id="ri-calc"></span><strong id="ri-total"></strong></div>
+      <div class="ri-move">
+        <button type="button" class="tb-btn" id="ri-up" onclick="riMove(-1)">Move up</button>
+        <button type="button" class="tb-btn" id="ri-down" onclick="riMove(1)">Move down</button>
+      </div>
+    </div>
+    <div class="ri-foot">
+      <button type="button" class="ri-remove" onclick="riRemove()">Remove line item</button>
+      <button type="button" class="tb-btn tb-primary" onclick="closeRowSheet(true)">Done</button>
+    </div>
+  </div>
 </div>
 
 <!-- Import CSV Modal -->
@@ -1170,15 +1364,16 @@
 </div>
 
 <!-- Kind override popover -->
-<div id="kind-popover">
-  <button class="kp-item" data-kind="req" onclick="setKind('req')"><span class="br br-r">Required</span></button>
-  <button class="kp-item" data-kind="mand" onclick="setKind('mand')"><span class="br br-m">Mandatory</span></button>
-  <button class="kp-item" data-kind="opt" onclick="setKind('opt')"><span class="br br-o">Optional</span></button>
-  <button class="kp-item" data-kind="inc" onclick="setKind('inc')"><span class="br br-o">Included</span></button>
-  <button class="kp-item" data-kind="excl" onclick="setKind('excl')"><span class="br br-ex">Excluded</span></button>
-  <button class="kp-item" data-kind="attn" onclick="setKind('attn')"><span class="br br-attn">Attention</span></button>
+<div id="kind-popover" role="menu" aria-label="Type">
+  <div class="am-title">Type</div>
+  <button type="button" class="kp-item" role="menuitemradio" data-kind="req" onclick="setKind('req')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Required</button>
+  <button type="button" class="kp-item" role="menuitemradio" data-kind="mand" onclick="setKind('mand')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mandatory</button>
+  <button type="button" class="kp-item" role="menuitemradio" data-kind="opt" onclick="setKind('opt')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Optional</button>
+  <button type="button" class="kp-item" role="menuitemradio" data-kind="inc" onclick="setKind('inc')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Included</button>
+  <button type="button" class="kp-item" role="menuitemradio" data-kind="excl" onclick="setKind('excl')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Excluded</button>
+  <button type="button" class="kp-item" role="menuitemradio" data-kind="attn" onclick="setKind('attn')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Attention</button>
   <div class="kp-sep"></div>
-  <button class="kp-item" data-kind="" onclick="setKind('')" style="color:var(--c-text2)">Clear override</button>
+  <button type="button" class="kp-item kp-reset" data-kind="" onclick="setKind('')"><svg class="kp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset to original type</button>
 </div>
 
 <!-- BOM Share Import confirmation modal -->
@@ -1896,17 +2091,6 @@ function closeSidebar() {
     document.getElementById('sidebar-overlay').classList.remove('on');
   }
 }
-const PIN_TITLE_ON  = 'Toolbar stays visible while scrolling — click to unpin';
-const PIN_TITLE_OFF = 'Keep this toolbar visible while scrolling';
-function togglePin() {
-  const sbar = document.getElementById('sbar');
-  const btn = document.getElementById('pin-btn');
-  const nowPinned = !sbar.classList.toggle('unpinned');
-  btn.classList.toggle('pinned', nowPinned);
-  btn.title = nowPinned ? PIN_TITLE_ON : PIN_TITLE_OFF;
-  localStorage.setItem('sbar-pinned', nowPinned ? 'true' : 'false');
-}
-
 // ── NAVIGATION ───────────────────────────────────────────────────────────────
 function setActiveNav(el) {
   document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
@@ -2096,8 +2280,10 @@ function removeFromCart(id) {
     }
     if (!confirm(msg)) return;
   }
+  const gone = cart.find(c => c.id === id);
   cart = cart.filter(c=>c.id!==id);
   updateBadges(); renderGroups(); saveCart(); markDirty();
+  if (gone) toast(gone._type === 'group' ? `Removed section “${_clipLabel(gone)}”` : `Removed “${_clipLabel(gone)}”`, { undo: true });
 }
 
 function toggleDetail(btn) {
@@ -2125,6 +2311,7 @@ function toggleGroupCollapse(ev, groupId) {
     btn.classList.toggle('collapsed', willCollapse);
     btn.setAttribute('aria-expanded', String(!willCollapse));
     btn.setAttribute('title', willCollapse ? 'Expand section' : 'Collapse section');
+    btn.setAttribute('aria-label', willCollapse ? 'Expand section' : 'Collapse section');
   }
   saveCart();
 }
@@ -2171,7 +2358,7 @@ function newProject() {
     if (itemN) parts.push(`${itemN} product${itemN !== 1 ? 's' : ''}`);
     if (hasInfo) parts.push('the Project Information fields');
     const what = parts.join(' and ') || 'the current project';
-    if (!confirm(`Start a new BOM?\n\nThis clears ${what}.\n\nAnything unsaved will be lost — use File ▸ Save Project first if you want to keep it.`)) return;
+    if (!confirm(`Start a new BOM?\n\nThis clears ${what}.\n\nAnything unsaved will be lost — use Save first if you want to keep it.`)) return;
   }
   cart=[]; seq=0; collapsedGroups.clear();
   if (location.hash.startsWith('#bom=')) history.replaceState(null, '', location.pathname);
@@ -2191,9 +2378,10 @@ function newProject() {
   savePiData();
   const card = document.getElementById('proj-info-card');
   card.classList.remove('view-mode');
-  document.getElementById('pi-edit-btn').classList.remove('active');
+  card.classList.remove('pi-expanded');
+  document.getElementById('pi-edit-btn').setAttribute('aria-expanded', 'true');
   document.getElementById('pi-edit-btn').title = PI_TITLE_DONE;
-  document.getElementById('pi-edit-label').textContent = 'Done';
+  updatePiSummary();
   updateBadges(); renderGroups(); saveCart(); markSaved();
   showPBV();
   toast('✓ New BOM — project reset');
@@ -2238,8 +2426,8 @@ function copyEntry(id) {
   renderGroups();
   const n = entries.filter(x => !x._type).length;
   toast(kind === 'section'
-    ? `⧉ Copied section “${_bomClip.label}” (${n} product${n !== 1 ? 's' : ''}) — tap Paste to place a copy`
-    : `⧉ Copied “${_bomClip.label}” — tap Paste to place a copy`);
+    ? `Copied section “${_bomClip.label}” (${n} product${n !== 1 ? 's' : ''}) — use Paste to place a copy`
+    : `Copied “${_bomClip.label}” — use Paste to place a copy`);
 }
 
 function clearClip() {
@@ -2254,7 +2442,7 @@ function clearClip() {
 // lands directly after it.
 function pasteClip(targetGroupId) {
   if (isReadOnly()) { toast('This BOM is read-only — unlock it to paste'); return; }
-  if (!_bomClip || !_bomClip.entries.length) { toast('Nothing copied yet — use the ⧉ Copy button on a product or section first'); return; }
+  if (!_bomClip || !_bomClip.entries.length) { toast('Nothing copied yet — choose Copy from a product or section’s ⋯ menu first'); return; }
   const fresh = _cloneEntries(_bomClip.entries).map(e => ({ ...e, id: ++seq }));
 
   let insertAt = cart.length;
@@ -2273,24 +2461,17 @@ function pasteClip(targetGroupId) {
   toast(`✓ Pasted “${_bomClip.label}”${n > 1 ? ` — ${n} products` : ''}`);
 }
 
-// Markup for the "paste into this section" button — rendered only when
-// something has been copied, so the row stays clean the rest of the time.
-function pasteIntoBtn(groupId) {
-  if (!_bomClip || isReadOnly()) return '';
-  const what = _bomClip.kind === 'section' ? 'after this section' : 'into this section';
-  return `<button class="bgr-btn paste" onclick="pasteClip(${groupId})" title="Paste “${h(_bomClip.label)}” ${what}" aria-label="Paste copied item ${what}"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M4.5 2H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H7.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><rect x="4.5" y="1" width="3" height="2" rx=".6" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 6.5h3.5M4.5 8.8h2.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button>`;
-}
-
 function updateClipUI() {
-  const btn = document.getElementById('paste-btn');
-  const lbl = document.getElementById('paste-lbl');
-  const mi  = document.getElementById('add-menu-paste');
-  const sep = document.getElementById('add-menu-paste-sep');
+  const btn  = document.getElementById('paste-btn');
+  const lbl  = document.getElementById('paste-lbl');
+  const main = document.getElementById('paste-main');
+  const mi   = document.getElementById('add-menu-paste');
+  const sep  = document.getElementById('add-menu-paste-sep');
   if (!btn) return;
   if (_bomClip) {
     lbl.textContent = _bomClip.label;
     btn.classList.add('on');
-    btn.title = `Paste a copy of “${_bomClip.label}” at the end of the BOM`;
+    if (main) main.title = `Paste a copy of “${_bomClip.label}” at the end of the BOM`;
     if (mi)  { mi.style.display = ''; mi.querySelector('.dm-paste-lbl').textContent = `Paste “${_bomClip.label}”`; }
     if (sep) sep.style.display = '';
   } else {
@@ -2326,20 +2507,22 @@ let kindPopoverTarget = null;
 
 function openKindPopover(e, entryId, rowIdx) {
   e.stopPropagation();
+  const pop = document.getElementById('kind-popover');
+  const same = kindPopoverTarget && kindPopoverTarget.entryId === entryId && kindPopoverTarget.rowIdx === rowIdx;
+  if (pop.classList.contains('on') && same) { closeKindPopover(); return; }
+  closeAllMenus();
   kindPopoverTarget = {entryId, rowIdx};
   const entry = cart.find(c => c.id === entryId);
   const row = entry && entry.rows[rowIdx];
-  const effectiveKind = row ? (row._kindOverride !== undefined ? row._kindOverride : (row.kind || '')) : '';
-  const pop = document.getElementById('kind-popover');
-  pop.querySelectorAll('.kp-item').forEach(el => el.classList.toggle('kp-active', el.dataset.kind === effectiveKind));
-  const rect = e.currentTarget.getBoundingClientRect();
-  pop.style.top = (rect.bottom + 4) + 'px';
-  pop.style.left = rect.left + 'px';
-  pop.classList.add('on');
-  requestAnimationFrame(() => {
-    const pr = pop.getBoundingClientRect();
-    if (pr.right > window.innerWidth - 8) pop.style.left = (window.innerWidth - pr.width - 8) + 'px';
+  const override = row ? row._kindOverride : undefined;
+  const effectiveKind = row ? (override !== undefined ? override : (row.kind || '')) : '';
+  pop.querySelectorAll('.kp-item').forEach(el => {
+    const k = el.dataset.kind;
+    if (k === '') { el.disabled = override === undefined; return; }
+    el.classList.toggle('kp-active', k === effectiveKind);
+    el.setAttribute('aria-checked', String(k === effectiveKind));
   });
+  placeMenu(pop, e.currentTarget);
 }
 
 function setKind(newKind) {
@@ -2368,8 +2551,25 @@ document.addEventListener('click', e => {
 });
 
 // ── RENDER ───────────────────────────────────────────────────────────────────
+const TERM_TEXT = {DD:'Co-term (-DD)', 12:'1-year term (-12)', 36:'3-year term (-36)', 60:'5-year term (-60)'};
+const BI_ICON = {
+  grip: '<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><circle cx="3" cy="3" r="1.2" fill="currentColor"/><circle cx="7" cy="3" r="1.2" fill="currentColor"/><circle cx="3" cy="7" r="1.2" fill="currentColor"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/><circle cx="3" cy="11" r="1.2" fill="currentColor"/><circle cx="7" cy="11" r="1.2" fill="currentColor"/></svg>',
+  dots: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg>',
+  chev: '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  chevLg: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  note: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  x: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  warn: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5l6 10.5H2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 7v2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.3" r=".8" fill="currentColor"/></svg>',
+  right: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+// Per-row details the phone edit sheet needs (term-applied SKU, price, context), keyed "entryId:rowIdx".
+let _rowInfo = new Map();
+
+function _plural(n, one, many) { return `${n.toLocaleString()} ${n === 1 ? one : (many || one + 's')}`; }
+
 async function renderGroups() {
   updateClipUI();
+  updateTermUI();
   let priceMap = null;
   try {
     const pricingRaw = await getPricingIDB();
@@ -2379,154 +2579,153 @@ async function renderGroups() {
   } catch(e) { /* pricing unavailable */ }
   const hasPricing = priceMap !== null;
   _hasPricingData = hasPricing;
-  const colSpan = hasPricing ? 9 : 7;   // grip + exp + sku + desc + qty + type + notes [+ list + total]
   const c = document.getElementById('bgc');
   const ec = document.getElementById('ec');
+  const foot = document.getElementById('bom-foot');
+  c.classList.toggle('no-pricing', !hasPricing);
+  _rowInfo = new Map();
   if (!cart.length) {
     c.innerHTML = '';
     ec.style.display = 'flex';
-    document.getElementById('bom-stats').style.display = 'none';
-    document.getElementById('project-total').style.display = 'none';
+    foot.hidden = true;
     return;
   }
   ec.style.display = 'none';
-  document.getElementById('bom-stats').style.display = '';
-  let totL=0, totQ=0;
-  let grandTotal=0, grandTotalValid=false, grandTotalExclOpt=0, hasOptional=false;
 
-  // Pre-compute per-group pricing totals and item counts (items between each group header and the next)
-  const groupTotals = {};
-  const groupItemCounts = {};
+  // Pass 1 — per-product figures. Auto-ATTENTION: with a price list loaded, a
+  // part number that has no price is flagged unless the user set a type.
+  const stats = new Map();
+  for (const entry of cart) {
+    if (entry._type === 'group') continue;
+    const st = { lines:0, qty:0, total:0, valid:false, exclOpt:0, hasOpt:false, noPrice:0, rows:[] };
+    rowsWithTerm(entry.rows || []).forEach((r, i) => {
+      if (r.section !== undefined) { st.rows.push({ head:true, r, i }); return; }
+      st.lines++;
+      if (typeof r.qty === 'number') st.qty += r.qty;
+      const raw  = hasPricing ? priceMap.get(r.sku || '') : undefined;
+      const unit = raw ? parseFloat(String(raw).replace(/[^0-9.]/g, '')) : NaN;
+      const base = r._kindOverride !== undefined ? r._kindOverride : r.kind;
+      const autoAttn = hasPricing && !!r.sku && isNaN(unit);
+      const kind = (r._kindOverride === undefined && autoAttn) ? 'attn' : base;
+      const excl = kind === 'excl';
+      const tot  = (!isNaN(unit) && typeof r.qty === 'number') ? unit * r.qty : NaN;
+      if (!excl && !isNaN(tot)) {
+        st.total += tot; st.valid = true;
+        if (kind === 'opt') st.hasOpt = true; else st.exclOpt += tot;
+      }
+      if (autoAttn && !excl) st.noPrice++;
+      st.rows.push({ head:false, r, i, raw, unit, kind, excl, tot, origKind: autoAttn ? 'attn' : r.kind });
+    });
+    stats.set(entry.id, st);
+  }
+  // Pass 2 — section figures (the products after a section header, up to the next one).
+  const secAgg = new Map();
   {
-    let curId = null, curCount = 0;
+    let cur = null;
     for (const entry of cart) {
-      if (entry._type === 'group') {
-        if (curId !== null) groupItemCounts[curId] = curCount;
-        curId = entry.id; curCount = 0;
-      } else if (curId !== null) {
-        curCount++;
-      }
+      if (entry._type === 'group') { cur = { products:0, total:0, valid:false, exclOpt:0, hasOpt:false, noPrice:0 }; secAgg.set(entry.id, cur); continue; }
+      if (!cur) continue;
+      const st = stats.get(entry.id);
+      cur.products++; cur.total += st.total; cur.exclOpt += st.exclOpt; cur.noPrice += st.noPrice;
+      if (st.valid) cur.valid = true;
+      if (st.hasOpt) cur.hasOpt = true;
     }
-    if (curId !== null) groupItemCounts[curId] = curCount;
   }
-  if (hasPricing) {
-    let curGrpId = null, curTotal = 0, curValid = false, curExclOpt = 0, curHasOpt = false;
-    for (const entry of cart) {
-      if (entry._type === 'group') {
-        if (curGrpId !== null) groupTotals[curGrpId] = { total: curTotal, valid: curValid, exclOpt: curExclOpt, hasOpt: curHasOpt };
-        curGrpId = entry.id; curTotal = 0; curValid = false; curExclOpt = 0; curHasOpt = false;
-      } else {
-        for (const r of rowsWithTerm(entry.rows)) {
-          if (r.section !== undefined) continue;
-          const ek = r._kindOverride !== undefined ? r._kindOverride : r.kind;
-          if (ek === 'excl') continue;
-          const lp = priceMap.get(r.sku || '');
-          const lpn = lp ? parseFloat(String(lp).replace(/[^0-9.]/g, '')) : NaN;
-          const tot = (!isNaN(lpn) && typeof r.qty === 'number') ? lpn * r.qty : NaN;
-          if (!isNaN(tot)) { curTotal += tot; curValid = true; }
-          if (!isNaN(tot) && ek !== 'opt') { curExclOpt += tot; }
-          if (!isNaN(tot) && ek === 'opt') { curHasOpt = true; }
-        }
-      }
+
+  const headRow = (entry, x) =>
+    `<div class="bi bi-head" data-ridx="${x.i}"><span class="bi-grip">${gripBtn(entry.id, x.i, x.r.section || 'sub-heading')}</span>` +
+    `<input type="text" class="label-input bi-head-in" value="${h(x.r.section)}" placeholder="Sub-heading" aria-label="Sub-heading" onchange="updateSectionLabel(${entry.id},${x.i},this.value)">` +
+    `<button type="button" class="bi-ic rm" onclick="removeRow(${entry.id},${x.i})" aria-label="Remove sub-heading ${h(x.r.section || '')}" title="Remove sub-heading">${BI_ICON.x}</button></div>`;
+
+  const itemRow = (entry, x, productName, subHeading) => {
+    const { r, i, raw, unit, kind, excl, tot } = x;
+    const key = `${entry.id}:${i}`;
+    _rowInfo.set(key, { sku: r.sku || '', desc: r.desc || '', unit, raw, hasPricing, origKind: x.origKind, productName, subHeading });
+    const kcls = kind && KIND_LABELS[kind] && kind !== 'note' ? ` k-${kind}` : ' k-none';
+    const typeLbl = (kind && kind !== 'note' && KIND_LABELS[kind]) || 'Set type';
+    const name = h(r.sku || 'line item');
+    const priceTxt = !hasPricing ? '' : (!isNaN(unit) ? fmtMoney(unit) : (raw ? h(raw) : '—'));
+    let totalTxt = '';
+    if (hasPricing) {
+      if (excl) totalTxt = fmtMoney(0);
+      else if (!isNaN(tot)) totalTxt = fmtMoney(tot);
+      else if (r.sku && isNaN(unit)) totalTxt = '<span class="np">No price<span class="np-w"> in list</span></span>';
     }
-    if (curGrpId !== null) groupTotals[curGrpId] = { total: curTotal, valid: curValid, exclOpt: curExclOpt, hasOpt: curHasOpt };
-  }
+    const qtyTxt = typeof r.qty === 'number' ? r.qty.toLocaleString() : '—';
+    const mText = hasPricing && !isNaN(unit) ? `${qtyTxt} × ${fmtMoney(unit)}` : `Qty ${qtyTxt}`;
+    const tag = kind && kind !== 'req' && kind !== 'note' && KIND_LABELS[kind] ? `<span class="bi-tag${kcls}">${KIND_LABELS[kind]}</span>` : '';
+    return `<div class="bi${kcls}${excl ? ' is-excl' : ''}" data-ridx="${i}" onclick="rowTap(event,${entry.id},${i})">` +
+      `<span class="bi-grip">${gripBtn(entry.id, i, r.sku || 'line item')}</span>` +
+      `<div class="bi-main"><span class="sk">${h(r.sku || '')}</span>` +
+        (r.desc ? `<span class="bi-desc">${h(r.desc)}</span>` : '') +
+        `<span class="bi-m"><span>${mText}</span>${tag}</span>` +
+        (r.note ? `<span class="bi-note">${BI_ICON.note}<span>${h(r.note)}</span></span>` : '') +
+      `</div>` +
+      `<div class="bi-qty"><input type="number" class="qty-input" value="${r.qty ?? ''}" min="0" inputmode="numeric" aria-label="Quantity for ${name}" onchange="updateQty(${entry.id},${i},this.value)"></div>` +
+      `<div class="bi-type"><button type="button" class="type-btn${kcls}" onclick="openKindPopover(event,${entry.id},${i})" aria-haspopup="menu" aria-label="Type: ${typeLbl}. Change type" title="Change type">${typeLbl}${BI_ICON.chev}</button></div>` +
+      `<div class="bi-price">${priceTxt}</div>` +
+      `<div class="bi-total">${totalTxt}</div>` +
+      `<div class="bi-act">` +
+        `<button type="button" class="bi-ic${r.note ? ' has-note' : ''}" onclick="openNoteEditor(${entry.id},${i})" aria-label="${r.note ? 'Edit note' : 'Add note'} for ${name}" title="${r.note ? 'Edit note' : 'Add note'}">${BI_ICON.note}</button>` +
+        `<button type="button" class="bi-ic rm" onclick="removeRow(${entry.id},${i})" aria-label="Remove ${name}" title="Remove line item">${BI_ICON.x}</button>` +
+      `</div>` +
+      `<button type="button" class="bi-open" aria-label="Edit ${name}">${BI_ICON.right}</button>` +
+    `</div>`;
+  };
 
   c.innerHTML = '';
   for (const entry of cart) {
+    const el = document.createElement('div');
+    el.dataset.id = entry.id;
     if (entry._type === 'group') {
-      const gt = hasPricing && entry.showPricing ? groupTotals[entry.id] : null;
-      const groupPriceHtml = (gt && gt.valid)
-        ? `<span class="bgr-price">${fmtMoney(gt.total)}${gt.hasOpt ? `<span class="bgr-price-tooltip">Excluding Optional — ${fmtMoney(gt.exclOpt)}</span>` : ''}</span>`
-        : '';
-      const isCollapsed = collapsedGroups.has(entry.id);
-      const itemN = groupItemCounts[entry.id] || 0;
-      const el = document.createElement('div');
+      const ag = secAgg.get(entry.id);
+      const collapsed = collapsedGroups.has(entry.id);
+      const showPrice = hasPricing && entry.showPricing && ag.valid;
+      const exclTxt = showPrice && ag.hasOpt ? `${fmtMoney(ag.exclOpt)} without optional` : '';
+      const meta = [entry.note ? h(entry.note) : '', _plural(ag.products, 'product')].filter(Boolean).join(' · ');
+      const copied = _bomClip && _bomClip.srcId === entry.id ? ' · <span class="copied-tag">Copied</span>' : '';
       el.className = 'bom-group-row';
-      el.dataset.id = entry.id;
       el.id = `bgr-section-${entry.id}`;
-      el.innerHTML = `
-        <div class="bgr-accent"></div>
-        <div class="drag-handle" title="Drag to reorder">
-          <svg width="12" height="18" viewBox="0 0 12 18" fill="none"><circle cx="4" cy="4" r="1.3" fill="currentColor"/><circle cx="8" cy="4" r="1.3" fill="currentColor"/><circle cx="4" cy="9" r="1.3" fill="currentColor"/><circle cx="8" cy="9" r="1.3" fill="currentColor"/><circle cx="4" cy="14" r="1.3" fill="currentColor"/><circle cx="8" cy="14" r="1.3" fill="currentColor"/></svg>
-        </div>
-        <div class="bgr-body">
-          <button class="bgr-toggle${isCollapsed?' collapsed':''}" aria-expanded="${!isCollapsed}" aria-controls="bgr-section-${entry.id}" title="${isCollapsed?'Expand section':'Collapse section'}" onclick="toggleGroupCollapse(event,${entry.id})"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <div class="bgr-text">
-            <input type="text" class="label-input bgr-label" value="${h(entry.label)}" onchange="updateEntryLabel(${entry.id},this.value)">
-            <div class="bgr-meta"><span class="bgr-count">Section · ${itemN} product${itemN!==1?'s':''}</span>${entry.note ? ` · <span class="bgr-note">${h(entry.note)}</span>` : ''}</div>
-          </div>
-          ${groupPriceHtml}
-        </div>
-        <div class="bgr-actions">
-          <button class="bgr-btn add" onclick="openSkuModalForGroup(${entry.id})" title="Add part numbers to this section" aria-label="Add part numbers to this section"><svg viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M5.5 1.5v8M1.5 5.5h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
-          <button class="bgr-btn${_bomClip && _bomClip.srcId === entry.id ? ' copied' : ''}" onclick="copyEntry(${entry.id})" title="Copy this section and everything in it" aria-label="Copy section"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="3.5" y="1" width="8" height="9" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="1" y="3" width="8" height="9" rx="1" stroke="currentColor" stroke-width="1.1"/></svg></button>
-          ${pasteIntoBtn(entry.id)}
-          <button class="bgr-btn" onclick="openEditGroup(${entry.id})" title="Edit section" aria-label="Edit section"><svg viewBox="0 0 11 11" fill="none"><path d="M7.5 1.5l2 2L3 10H1V8L7.5 1.5z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button>
-          <button class="bgr-btn del" onclick="removeFromCart(${entry.id})" title="Remove this section (the products under it stay)" aria-label="Remove section">✕</button>
-        </div>`;
-      addDragListeners(el);
-      c.appendChild(el);
+      el.innerHTML =
+        `<span class="drag-handle" title="Drag to reorder this section">${BI_ICON.grip}</span>` +
+        `<button type="button" class="bgr-toggle${collapsed ? ' collapsed' : ''}" aria-expanded="${!collapsed}" aria-label="${collapsed ? 'Expand' : 'Collapse'} section" title="${collapsed ? 'Expand' : 'Collapse'} section" onclick="toggleGroupCollapse(event,${entry.id})">${BI_ICON.chevLg}</button>` +
+        `<div class="bgr-text">` +
+          `<input type="text" class="label-input bgr-label" value="${h(entry.label)}" placeholder="Untitled section" aria-label="Section name" onchange="updateEntryLabel(${entry.id},this.value)">` +
+          `<div class="bgr-meta">${meta}${copied}</div>` +
+          (showPrice ? `<div class="bgr-price-m"><strong>${fmtMoney(ag.total)}</strong>${exclTxt ? ` · ${exclTxt}` : ''}</div>` : '') +
+          (hasPricing && ag.noPrice ? `<div class="bgr-warn">${BI_ICON.warn}<span>${ag.noPrice} item${ag.noPrice !== 1 ? 's have' : ' has'} no price</span></div>` : '') +
+        `</div>` +
+        (showPrice ? `<div class="bgr-price"><span class="bgr-total">${fmtMoney(ag.total)}</span>${exclTxt ? `<span class="bgr-excl">${exclTxt}</span>` : ''}</div>` : '') +
+        `<button type="button" class="ph-link bgr-add" onclick="openSkuModalForGroup(${entry.id})">+ Add part numbers</button>` +
+        `<button type="button" class="kebab" aria-haspopup="menu" aria-label="Actions for section ${h(entry.label || '')}" title="Section actions" onclick="openSectionMenu(event,${entry.id})">${BI_ICON.dots}</button>`;
     } else {
-      let lines=0, qty=0;
-      const displayRows = rowsWithTerm(entry.rows);
-      const rows = displayRows.map((r, i) => {
-        if (r.section!==undefined) return `<tr class="sr" data-ridx="${i}"><td class="col-grip">${gripBtn(entry.id, i, r.section || 'section')}</td><td colspan="${colSpan-1}"><input type="text" class="label-input" value="${h(r.section)}" onchange="updateSectionLabel(${entry.id},${i},this.value)"></td></tr>`;
-        lines++; if (typeof r.qty==='number') qty+=r.qty;
-        const bm={req:'<span class="br br-r">Required</span>',mand:'<span class="br br-m">Mandatory</span>',opt:'<span class="br br-o">Optional</span>',inc:'<span class="br br-o">Included</span>',excl:'<span class="br br-ex">Excluded</span>',attn:'<span class="br br-attn">Attention</span>',note:''};
-        // Compute pricing first so auto-ATTENTION can use it
-        let listPrice, listPriceNum = NaN;
-        if (hasPricing) {
-          listPrice = priceMap.get(r.sku || '');
-          listPriceNum = listPrice ? parseFloat(String(listPrice).replace(/[^0-9.]/g, '')) : NaN;
-        }
-        // Auto-select ATTENTION when pricing is loaded and the SKU has no valid price (unless user set an override)
-        const baseKind = r._kindOverride !== undefined ? r._kindOverride : r.kind;
-        const effectiveKind = (r._kindOverride === undefined && hasPricing && r.sku && isNaN(listPriceNum)) ? 'attn' : baseKind;
-        const isExcluded = effectiveKind === 'excl';
-        let priceCells = '';
-        if (hasPricing) {
-          const totalNum = (!isNaN(listPriceNum) && typeof r.qty === 'number') ? listPriceNum * r.qty : NaN;
-          if (!isExcluded && !isNaN(totalNum)) { grandTotal += totalNum; grandTotalValid = true; }
-          if (!isExcluded && !isNaN(totalNum) && effectiveKind !== 'opt') { grandTotalExclOpt += totalNum; }
-          if (!isExcluded && !isNaN(totalNum) && effectiveKind === 'opt') { hasOptional = true; }
-          const totalDisplay = isExcluded ? fmtMoney(0) : (!isNaN(totalNum) ? fmtMoney(totalNum) : '');
-          const listPriceDisplay = !isNaN(listPriceNum) ? fmtMoney(listPriceNum) : (listPrice ? h(listPrice) : '');
-          priceCells = `<td class="nc" style="text-align:right;white-space:nowrap;">${listPriceDisplay}</td><td class="nc" style="text-align:right;white-space:nowrap;">${totalDisplay}</td>`;
-        }
-        const detailRows = [];
-        if (r.desc) detailRows.push(`<tr><td class="det-k">Description</td><td class="det-v nc">${h(r.desc)}</td></tr>`);
-        if (effectiveKind && bm[effectiveKind]) detailRows.push(`<tr><td class="det-k">Type</td><td class="det-v">${bm[effectiveKind]}</td></tr>`);
-        if (r.note) detailRows.push(`<tr><td class="det-k">Notes</td><td class="det-v nc">${h(r.note)}</td></tr>`);
-        const expCell = detailRows.length ? `<td class="col-exp"><button class="exp-btn" onclick="toggleDetail(this)" title="Show details">+</button></td>` : `<td class="col-exp"></td>`;
-        const detailTr = detailRows.length ? `<tr class="bom-detail"><td colspan="100"><table class="det-tbl"><tbody>${detailRows.join('')}</tbody></table></td></tr>` : '';
-        const evenCls = lines%2===0 ? ' class="bt-even"' : '';
-        const typeCell = `<button class="type-btn" onclick="openKindPopover(event,${entry.id},${i})" title="Click to change type">${bm[effectiveKind]||'<span class=\\"type-empty\\">—</span>'}<span class="type-hint">▾</span></button>`;
-        return `<tr${evenCls} data-ridx="${i}"><td class="col-grip">${gripBtn(entry.id, i, r.sku || 'line item')}</td>${expCell}<td><span class="sk">${h(r.sku||'')}</span></td><td class="nc col-desc"><span class="note-clamp" title="${h(r.desc||'')}">${h(r.desc||'')}</span></td><td class="qc"><input type="number" class="qty-input" value="${r.qty??''}" min="0" onchange="updateQty(${entry.id},${i},this.value)"></td><td class="col-type">${typeCell}</td><td class="nc col-notes"><textarea class="note-input" rows="3" placeholder="Add note…" onchange="updateNote(${entry.id},${i},this.value)" title="${h(r.note||'')}">${h(r.note||'')}</textarea></td>${priceCells}</tr>${detailTr}`;
+      const st = stats.get(entry.id);
+      const productName = (entry.label || '').trim() || entry.product || 'Untitled product';
+      const kindName = (!entry.product || entry.product === 'Custom SKU') ? 'Part numbers' : entry.product;
+      const copied = _bomClip && _bomClip.srcId === entry.id ? ' · <span class="copied-tag">Copied</span>' : '';
+      let sub = '';
+      const rowsHtml = st.rows.map(x => {
+        if (x.head) { sub = x.r.section || ''; return headRow(entry, x); }
+        return itemRow(entry, x, productName, sub);
       }).join('');
-      totL+=lines; totQ+=qty;
-      const el = document.createElement('div');
       el.className = 'bg';
-      el.dataset.id = entry.id;
-      el.innerHTML = `
-        <div class="bgh">
-          <div class="drag-handle" title="Drag to reorder">
-            <svg width="12" height="18" viewBox="0 0 12 18" fill="none"><circle cx="4" cy="4" r="1.3" fill="currentColor"/><circle cx="8" cy="4" r="1.3" fill="currentColor"/><circle cx="4" cy="9" r="1.3" fill="currentColor"/><circle cx="8" cy="9" r="1.3" fill="currentColor"/><circle cx="4" cy="14" r="1.3" fill="currentColor"/><circle cx="8" cy="14" r="1.3" fill="currentColor"/></svg>
-          </div>
-          <div style="flex:1;min-width:0;"><input type="text" class="label-input bgp" value="${h(entry.label)}" onchange="updateEntryLabel(${entry.id},this.value)"><div class="bgm">${lines} line item${lines!==1?'s':''} · ${qty.toLocaleString()} units/licenses</div></div>
-          ${entry.product !== 'Custom SKU' ? `<span class="bg-tag">${h(entry.product)}</span>` : ''}
-          <button class="bg-copy${_bomClip && _bomClip.srcId === entry.id ? ' copied' : ''}" onclick="copyEntry(${entry.id})" title="Copy this product — then paste a duplicate anywhere in the BOM" aria-label="Copy product"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><rect x="3.5" y="1" width="8" height="9" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="1" y="3" width="8" height="9" rx="1" stroke="currentColor" stroke-width="1.1"/></svg></button>
-          <button class="bg-edit" onclick="openSkuModalForEdit(${entry.id})" title="Edit this product's line items" aria-label="Edit line items"><svg viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M7.5 1.5l2 2L3 10H1V8L7.5 1.5z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button>
-          <button class="bg-del" onclick="removeFromCart(${entry.id})" title="Remove this product from the BOM" aria-label="Remove product">✕</button>
-        </div>
-        <div class="bt-wrap"><table class="bt"><thead><tr>
-          <th class="col-grip"></th><th class="col-exp"></th><th style="width:200px;">Part Number</th><th class="col-desc">Description</th>
-          <th style="width:64px;text-align:center;">Qty</th><th class="col-type" style="width:100px;">Type</th><th class="col-notes" style="width:125px;">Notes</th>${hasPricing ? '<th style="width:110px;text-align:right;">List Price</th><th style="width:120px;text-align:right;">Total Price</th>' : ''}
-        </tr></thead><tbody>${rows}</tbody></table></div>`;
-      addDragListeners(el);
-      el.querySelectorAll('tbody tr[data-ridx]').forEach(tr => addRowDragListeners(tr, entry.id));
-      c.appendChild(el);
+      el.innerHTML =
+        `<div class="bgh">` +
+          `<span class="drag-handle" title="Drag to reorder this product">${BI_ICON.grip}</span>` +
+          `<div class="bgh-text">` +
+            `<input type="text" class="label-input bgp" value="${h(entry.label)}" placeholder="${h(entry.product || 'Untitled product')}" aria-label="Product name" onchange="updateEntryLabel(${entry.id},this.value)">` +
+            `<div class="bgm">${h(kindName)} · ${_plural(st.lines, 'line item')} · ${st.qty.toLocaleString()} units/licenses${copied}</div>` +
+          `</div>` +
+          (hasPricing && st.valid ? `<span class="bgh-total"${st.hasOpt ? ` title="${fmtMoney(st.exclOpt)} without optional items"` : ''}>${fmtMoney(st.total)}</span>` : '') +
+          `<button type="button" class="ph-link bg-edit" onclick="openSkuModalForEdit(${entry.id})" title="Edit this product's line items and sub-headings">Edit</button>` +
+          `<button type="button" class="kebab" aria-haspopup="menu" aria-label="Actions for ${h(productName)}" title="Product actions" onclick="openProductMenu(event,${entry.id})">${BI_ICON.dots}</button>` +
+        `</div>` +
+        (st.rows.length ? `<div class="bt-head" aria-hidden="true"><span class="c-main">Part number</span><span class="c-qty">Qty</span><span class="c-type">Type</span><span class="c-price">List price</span><span class="c-total">Total</span></div>` : '') +
+        rowsHtml;
+      el.querySelectorAll('.bi[data-ridx]').forEach(row => addRowDragListeners(row, entry.id));
     }
+    addDragListeners(el);
+    c.appendChild(el);
   }
   // Sentinel must be in the DOM before the collapsed-state loop so the loop can use it as a stop marker.
   if (!isReadOnly()) {
@@ -2548,29 +2747,373 @@ async function renderGroups() {
       n = n.nextElementSibling;
     }
   }
-  const prodCount = cart.filter(e=>!e._type).length;
-  document.getElementById('sum-g').textContent = prodCount;
-  document.getElementById('sum-l').textContent = totL;
-  document.getElementById('sum-q').textContent = totQ.toLocaleString();
-  const term = getCurrentTerm();
-  const termLabel = {DD:'-DD (co-term)',12:'-12 (1 yr)',36:'-36 (3 yr)',60:'-60 (5 yr)'}[term];
-  const sumTermEl = document.getElementById('sum-term');
-  sumTermEl.textContent = termLabel;
-  sumTermEl.classList.toggle('term-warn', term === 'DD');
-  const ptEl = document.getElementById('project-total');
-  if (hasPricing && grandTotalValid) {
-    document.getElementById('pt-value').textContent = fmtMoney(grandTotal);
-    const tooltipEl = document.getElementById('pt-tooltip');
-    if (hasOptional) {
-      tooltipEl.textContent = 'Excluding Optional — ' + fmtMoney(grandTotalExclOpt);
-    } else {
-      tooltipEl.textContent = '';
-    }
-    ptEl.style.display = 'flex';
-  } else {
-    ptEl.style.display = 'none';
+
+  // Totals bar
+  let totL = 0, totQ = 0, gTotal = 0, gValid = false, gExcl = 0, gHasOpt = false;
+  for (const st of stats.values()) {
+    totL += st.lines; totQ += st.qty; gTotal += st.total; gExcl += st.exclOpt;
+    if (st.valid) gValid = true;
+    if (st.hasOpt) gHasOpt = true;
   }
+  const prodCount = stats.size;
+  const term = getCurrentTerm();
+  document.getElementById('bf-counts').innerHTML =
+    `${_plural(prodCount, 'product')} · ${_plural(totL, 'line item')} · ${totQ.toLocaleString()} units/licenses · ` +
+    `<span class="${term === 'DD' ? 'bf-warn' : ''}">${TERM_TEXT[term] || term}</span>`;
+  const priced = hasPricing && gValid;
+  foot.hidden = false;
+  foot.classList.toggle('priced', priced);
+  document.getElementById('bf-total').hidden = !priced;
+  document.getElementById('bf-total-val').textContent = priced ? fmtMoney(gTotal) : '';
+  document.getElementById('bf-n').textContent = ` · ${_plural(totL, 'line item')}`;
+  document.getElementById('bf-excl').hidden = !(priced && gHasOpt);
+  document.getElementById('bf-excl-val').textContent = priced && gHasOpt ? fmtMoney(gExcl) : '';
+  document.getElementById('bf-noprice').hidden = hasPricing;
   if (isReadOnly()) applyReadOnlyToDOM();
+}
+
+// ── LINE ITEM ACTIONS (note editor, remove, phone edit sheet) ────────────────
+function _rowEl(entryId, idx) {
+  return document.querySelector(`#bgc .bg[data-id="${entryId}"] .bi[data-ridx="${idx}"]`);
+}
+function openNoteEditor(entryId, idx) {
+  if (isReadOnly()) return;
+  const entry = cart.find(c => c.id === entryId);
+  const row = _rowEl(entryId, idx);
+  if (!entry || !row || !entry.rows[idx]) return;
+  let ta = row.querySelector('.bi-note-ed textarea');
+  if (!ta) {
+    const note = entry.rows[idx].note || '';
+    const ed = document.createElement('div');
+    ed.className = 'bi-note-ed';
+    ed.innerHTML =
+      `<textarea class="note-input" rows="2" placeholder="Add a note for this line item" aria-label="Note for ${h(entry.rows[idx].sku || 'line item')}" ` +
+        `onchange="updateNote(${entryId},${idx},this.value)" onkeydown="noteKey(event,${entryId},${idx})">${h(note)}</textarea>` +
+      `<div class="bi-note-acts"><button type="button" class="tb-btn tb-sm" onclick="closeNoteEditor(${entryId},${idx})">Done</button>` +
+        (note ? `<button type="button" class="ph-link" onclick="removeNote(${entryId},${idx})">Remove note</button>` : '') + `</div>`;
+    row.querySelector('.bi-main').appendChild(ed);
+    ta = ed.querySelector('textarea');
+  }
+  row.classList.add('editing-note');
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+function closeNoteEditor(entryId, idx) {
+  const row = _rowEl(entryId, idx);
+  const ta = row && row.querySelector('.bi-note-ed textarea');
+  const entry = cart.find(c => c.id === entryId);
+  if (ta && entry && entry.rows[idx] && ta.value.trim() !== (entry.rows[idx].note || '')) updateNote(entryId, idx, ta.value);
+  renderGroups();
+}
+function removeNote(entryId, idx) {
+  updateNote(entryId, idx, '');
+  renderGroups();
+}
+function noteKey(e, entryId, idx) {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); e.target.onchange = null; renderGroups(); }
+  else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); closeNoteEditor(entryId, idx); }
+}
+
+// Removes one line item or sub-heading from a product. Returns true if it did.
+function removeRow(entryId, idx) {
+  if (isReadOnly()) return false;
+  const entry = cart.find(c => c.id === entryId);
+  if (!entry || !entry.rows || !entry.rows[idx]) return false;
+  const r = entry.rows[idx];
+  const what = r.section !== undefined ? `the sub-heading “${r.section || 'Untitled'}”` : `“${r.sku || 'this line item'}”`;
+  if (getSetting('confirmDelete') && !confirm(`Remove ${what} from “${(entry.label || '').trim() || entry.product || 'this product'}”?`)) return false;
+  entry.rows.splice(idx, 1);
+  saveCart(); markDirty(); renderGroups();
+  toast(`Removed ${r.section !== undefined ? 'sub-heading' : (r.sku || 'line item')}`, { undo: true });
+  return true;
+}
+
+// On a phone (stacked rows) a tap on a line item opens its edit sheet.
+function rowTap(e, entryId, idx) {
+  if (isReadOnly()) return;
+  const row = e.currentTarget;
+  const open = row.querySelector('.bi-open');
+  if (!open || getComputedStyle(open).display === 'none') return;
+  const t = e.target;
+  if (t.closest('input,textarea,select,a') || (t.closest('button') && !t.closest('.bi-open'))) return;
+  openRowSheet(entryId, idx);
+}
+
+let _riState = null;   // { entryId, i } while the phone edit sheet is open
+function openRowSheet(entryId, idx) {
+  const entry = cart.find(c => c.id === entryId);
+  const r = entry && entry.rows && entry.rows[idx];
+  if (!r || r.section !== undefined) return;
+  const info = _rowInfo.get(`${entryId}:${idx}`) || {};
+  _riState = { entryId, i: idx };
+  document.getElementById('ri-sku').textContent = info.sku || r.sku || '';
+  document.getElementById('ri-desc').textContent = r.desc || '';
+  const ctx = [info.productName, info.subHeading].filter(Boolean);
+  if (info.hasPricing && !isNaN(info.unit)) ctx.push(`${fmtMoney(info.unit)} each`);
+  document.getElementById('ri-ctx').textContent = ctx.join(' · ');
+  document.getElementById('ri-qty').value = r.qty ?? '';
+  const orig = KIND_LABELS[info.origKind] && info.origKind !== 'note' ? KIND_LABELS[info.origKind] : 'none';
+  const sel = document.getElementById('ri-type');
+  sel.innerHTML = `<option value="">Original type (${orig})</option>` +
+    ['req','mand','opt','inc','excl','attn'].map(k => `<option value="${k}">${KIND_LABELS[k]}</option>`).join('');
+  sel.value = r._kindOverride !== undefined ? r._kindOverride : '';
+  document.getElementById('ri-note').value = r.note || '';
+  _riUpdateMove();
+  updateRiTotal();
+  document.getElementById('ri-modal').classList.add('on');
+  document.querySelector('#ri-modal .ri-box').focus();
+}
+function _riUpdateMove() {
+  if (!_riState) return;
+  const entry = cart.find(c => c.id === _riState.entryId);
+  const n = entry ? entry.rows.length : 0;
+  document.getElementById('ri-up').disabled = _riState.i <= 0;
+  document.getElementById('ri-down').disabled = _riState.i >= n - 1;
+}
+function updateRiTotal() {
+  if (!_riState) return;
+  const info = _rowInfo.get(`${_riState.entryId}:${_riState.i}`) || {};
+  const row = document.getElementById('ri-total-row');
+  if (!info.hasPricing) { row.hidden = true; return; }
+  row.hidden = false;
+  const q = parseInt(document.getElementById('ri-qty').value, 10);
+  const kind = document.getElementById('ri-type').value || info.origKind;
+  if (isNaN(info.unit)) {
+    document.getElementById('ri-calc').textContent = 'No price in the price list';
+    document.getElementById('ri-total').textContent = '';
+    return;
+  }
+  document.getElementById('ri-calc').textContent = kind === 'excl' ? 'Excluded' : `${isNaN(q) ? 0 : q} × ${fmtMoney(info.unit)}`;
+  document.getElementById('ri-total').textContent = fmtMoney(kind === 'excl' || isNaN(q) ? 0 : q * info.unit);
+}
+function riStep(d) {
+  const inp = document.getElementById('ri-qty');
+  const n = parseInt(inp.value, 10);
+  inp.value = Math.max(0, (isNaN(n) ? 0 : n) + d);
+  updateRiTotal();
+}
+// Writes the sheet's fields back to the line item. Returns true if anything changed.
+function applyRowSheet() {
+  if (!_riState) return false;
+  const entry = cart.find(c => c.id === _riState.entryId);
+  const r = entry && entry.rows[_riState.i];
+  if (!r) return false;
+  let changed = false;
+  const qv = document.getElementById('ri-qty').value;
+  const n = parseInt(qv, 10);
+  const q = qv === '' ? undefined : (!isNaN(n) && n >= 0 ? n : r.qty);
+  if (q !== r.qty) { r.qty = q; changed = true; }
+  const tv = document.getElementById('ri-type').value;
+  if (tv === '' && r._kindOverride !== undefined) { delete r._kindOverride; changed = true; }
+  else if (tv !== '' && tv !== r._kindOverride) { r._kindOverride = tv; changed = true; }
+  const nv = document.getElementById('ri-note').value.trim();
+  if (nv !== (r.note || '')) { r.note = nv; changed = true; }
+  if (changed) { saveCart(); markDirty(); }
+  return changed;
+}
+function closeRowSheet(apply) {
+  if (!_riState) return;
+  const changed = apply ? applyRowSheet() : false;
+  document.getElementById('ri-modal').classList.remove('on');
+  _riState = null;
+  if (changed) renderGroups();
+}
+function riMove(d) {
+  if (!_riState) return;
+  applyRowSheet();
+  const entry = cart.find(c => c.id === _riState.entryId);
+  const from = _riState.i, to = from + d;
+  if (!entry || to < 0 || to >= entry.rows.length) return;
+  const [moved] = entry.rows.splice(from, 1);
+  entry.rows.splice(to, 0, moved);
+  saveCart(); markDirty();
+  _riState.i = to;
+  _riUpdateMove();
+  renderGroups();
+  toast(d < 0 ? 'Moved up' : 'Moved down');
+}
+function riRemove() {
+  if (!_riState) return;
+  const { entryId, i } = _riState;
+  if (removeRow(entryId, i)) {
+    document.getElementById('ri-modal').classList.remove('on');
+    _riState = null;
+  }
+}
+
+// ── PRODUCT / SECTION ACTION MENUS ───────────────────────────────────────────
+let _actMenuBtn = null;
+const DM_CHECK = '<svg class="dm-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function showActMenu(e, title, items) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  const menu = document.getElementById('act-menu');
+  if (menu.classList.contains('on') && _actMenuBtn === btn) { closeActMenu(); return; }
+  closeAllMenus();
+  document.getElementById('act-menu-title').textContent = title;
+  const list = document.getElementById('act-menu-items');
+  list.innerHTML = '';
+  for (const it of items) {
+    if (it.sep) { list.insertAdjacentHTML('beforeend', '<div class="dm-sep"></div>'); continue; }
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dm-item' + (it.sub ? ' dm-rich' : '') + (it.danger ? ' dm-danger' : '');
+    if (it.check !== undefined) { b.setAttribute('role', 'menuitemcheckbox'); b.setAttribute('aria-checked', String(!!it.check)); }
+    else b.setAttribute('role', 'menuitem');
+    b.disabled = !!it.disabled;
+    b.innerHTML = `<span class="dm-text"><span class="dm-title">${h(it.label)}</span>${it.sub ? `<span class="dm-desc">${h(it.sub)}</span>` : ''}</span>${it.check !== undefined ? DM_CHECK : ''}`;
+    b.addEventListener('click', ev => { ev.stopPropagation(); closeActMenu(); it.fn(); });
+    list.appendChild(b);
+  }
+  _actMenuBtn = btn;
+  btn.setAttribute('aria-expanded', 'true');
+  placeMenu(menu, btn, 'right');
+  // Opened from the keyboard: move focus into the menu.
+  if (e.detail === 0) { const first = list.querySelector('.dm-item:not(:disabled)'); if (first) first.focus(); }
+}
+function closeActMenu(refocus) {
+  const menu = document.getElementById('act-menu');
+  if (!menu.classList.contains('on')) return;
+  menu.classList.remove('on');
+  if (_actMenuBtn) {
+    _actMenuBtn.setAttribute('aria-expanded', 'false');
+    if (refocus && document.contains(_actMenuBtn)) _actMenuBtn.focus();
+  }
+  _actMenuBtn = null;
+}
+function closeAllMenus() {
+  closeCopyMenu(); closeProjectMenu(); closeAddMenu(); closeKindPopover(); closeActMenu();
+}
+
+function openProductMenu(e, id) {
+  const idx = cart.findIndex(c => c.id === id);
+  const entry = cart[idx];
+  if (!entry) return;
+  const ro = isReadOnly();
+  const items = [];
+  if (!ro) {
+    items.push({ label: 'Rename', fn: () => focusLabel(id) });
+    items.push({ label: 'Edit line items and sub-headings…', fn: () => openSkuModalForEdit(id) });
+  }
+  items.push({ label: 'Copy', sub: 'Then paste a duplicate anywhere in the BOM', fn: () => copyEntry(id) });
+  if (!ro) {
+    items.push({ sep: true });
+    items.push({ label: 'Move up', disabled: idx === 0, fn: () => moveEntry(id, -1) });
+    items.push({ label: 'Move down', disabled: idx >= cart.length - 1, fn: () => moveEntry(id, 1) });
+    items.push({ sep: true });
+    items.push({ label: 'Remove product', danger: true, fn: () => removeFromCart(id) });
+  }
+  showActMenu(e, _clipLabel(entry), items);
+}
+
+function openSectionMenu(e, id) {
+  const idx = cart.findIndex(c => c.id === id);
+  const entry = cart[idx];
+  if (!entry) return;
+  const ro = isReadOnly();
+  const [, end] = _groupBlockRange(idx);
+  const items = [];
+  if (!ro) {
+    items.push({ label: 'Rename section', fn: () => focusLabel(id) });
+    items.push({ label: entry.note ? 'Edit section note…' : 'Add a section note…', fn: () => openEditGroup(id) });
+    items.push({ label: 'Add part numbers here', fn: () => openSkuModalForGroup(id) });
+  }
+  items.push({ label: 'Copy section', sub: 'With the products in it', fn: () => copyEntry(id) });
+  if (!ro && _bomClip) {
+    items.push({ label: `Paste “${_bomClip.label}” here`, sub: _bomClip.kind === 'section' ? 'Lands after this section' : 'Lands at the end of this section', fn: () => pasteClip(id) });
+  }
+  if (!ro && _hasPricingData) {
+    items.push({ label: 'Show subtotal', check: !!entry.showPricing, fn: () => toggleSectionPricing(id) });
+  }
+  if (!ro) {
+    items.push({ sep: true });
+    items.push({ label: 'Move up', disabled: _prevSectionStart(idx) === -1, fn: () => moveSection(id, -1) });
+    items.push({ label: 'Move down', disabled: end >= cart.length, fn: () => moveSection(id, 1) });
+    items.push({ sep: true });
+    items.push({ label: 'Remove section', sub: 'The products under it stay', danger: true, fn: () => removeFromCart(id) });
+  }
+  showActMenu(e, entry.label || 'Section', items);
+}
+
+function focusLabel(id) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  // A product inside a collapsed section has to be shown first.
+  if (!cart[idx]._type) {
+    for (let i = idx - 1; i >= 0; i--) {
+      if (cart[i]._type === 'group') {
+        if (collapsedGroups.has(cart[i].id)) { collapsedGroups.delete(cart[i].id); saveCart(); renderGroups().then(() => focusLabel(id)); return; }
+        break;
+      }
+    }
+  }
+  const inp = document.querySelector(`#bgc > [data-id="${id}"] .label-input`);
+  if (!inp) return;
+  inp.scrollIntoView({ block: 'nearest' });
+  inp.focus();
+  inp.select();
+}
+function _scrollToEntry(id) {
+  const el = document.querySelector(`#bgc > [data-id="${id}"]`);
+  if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+// Moves a product one place up or down. Crossing a section header moves it into that section.
+function moveEntry(id, dir) {
+  if (isReadOnly()) return;
+  const idx = cart.findIndex(c => c.id === id);
+  const to = idx + dir;
+  if (idx === -1 || to < 0 || to >= cart.length) return;
+  [cart[idx], cart[to]] = [cart[to], cart[idx]];
+  for (let i = to - 1; i >= 0; i--) {
+    if (cart[i]._type === 'group') { collapsedGroups.delete(cart[i].id); break; }
+  }
+  saveCart(); markDirty();
+  renderGroups().then(() => _scrollToEntry(id));
+}
+// Index of the section header before the block that starts at headerIdx, or -1.
+function _prevSectionStart(headerIdx) {
+  for (let i = headerIdx - 1; i >= 0; i--) if (cart[i]._type === 'group') return i;
+  return -1;
+}
+// Moves a section, with its products, above the previous section or below the next one.
+function moveSection(id, dir) {
+  if (isReadOnly()) return;
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  const [s, e] = _groupBlockRange(idx);
+  if (dir < 0) {
+    const p = _prevSectionStart(s);
+    if (p === -1) return;
+    const block = cart.splice(s, e - s);
+    cart.splice(p, 0, ...block);
+  } else {
+    if (e >= cart.length) return;
+    const [, ne] = _groupBlockRange(e);
+    const block = cart.splice(s, e - s);
+    cart.splice(ne - (e - s), 0, ...block);
+  }
+  saveCart(); markDirty();
+  renderGroups().then(() => _scrollToEntry(id));
+}
+function toggleSectionPricing(id) {
+  const entry = cart.find(c => c.id === id);
+  if (!entry) return;
+  entry.showPricing = !entry.showPricing;
+  saveCart(); markDirty(); renderGroups();
+}
+
+// Term select: amber while still on co-term (-DD), and a plain-text copy for print.
+function updateTermUI() {
+  const sel = document.getElementById('pi-term');
+  if (!sel) return;
+  const t = sel.value;
+  sel.classList.toggle('term-warn', t === 'DD');
+  sel.title = t === 'DD'
+    ? 'Co-term: part numbers keep the -DD suffix. Choose a term to replace it on every part number in this BOM.'
+    : `Every -DD part number in this BOM uses the -${t} suffix instead`;
+  const p = document.getElementById('ph-term-print');
+  if (p) p.textContent = TERM_TEXT[t] || t;
 }
 
 // ── LINE-ITEM REORDERING ─────────────────────────────────────────────────────
@@ -2580,7 +3123,7 @@ async function renderGroups() {
 let _rowDrag = null;   // { entryId, idx, tr }
 
 function gripBtn(entryId, idx, label) {
-  return `<button class="row-grip" data-grip="${entryId}:${idx}" title="Drag to reorder — or focus and use ↑ / ↓" aria-label="Reorder ${h(String(label))}"><svg viewBox="0 0 9 14" fill="none" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.15" fill="currentColor"/><circle cx="6.5" cy="2.5" r="1.15" fill="currentColor"/><circle cx="2.5" cy="7" r="1.15" fill="currentColor"/><circle cx="6.5" cy="7" r="1.15" fill="currentColor"/><circle cx="2.5" cy="11.5" r="1.15" fill="currentColor"/><circle cx="6.5" cy="11.5" r="1.15" fill="currentColor"/></svg></button>`;
+  return `<button type="button" class="row-grip" data-grip="${entryId}:${idx}" title="Drag to reorder — or focus and use ↑ / ↓" aria-label="Reorder ${h(String(label))}"><svg viewBox="0 0 9 14" fill="none" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.15" fill="currentColor"/><circle cx="6.5" cy="2.5" r="1.15" fill="currentColor"/><circle cx="2.5" cy="7" r="1.15" fill="currentColor"/><circle cx="6.5" cy="7" r="1.15" fill="currentColor"/><circle cx="2.5" cy="11.5" r="1.15" fill="currentColor"/><circle cx="6.5" cy="11.5" r="1.15" fill="currentColor"/></svg></button>`;
 }
 
 // Moves entry.rows[from] to index `to`, then re-renders and (optionally)
@@ -2604,7 +3147,7 @@ function moveRow(entryId, from, to, refocus) {
 }
 
 function _clearRowDragOver() {
-  document.querySelectorAll('#bgc tr.row-drag-over').forEach(n => n.classList.remove('row-drag-over'));
+  document.querySelectorAll('#bgc .row-drag-over').forEach(n => n.classList.remove('row-drag-over'));
 }
 function _finishRowDrag() {
   if (_rowDrag) _rowDrag.tr.classList.remove('row-dragging');
@@ -2681,7 +3224,7 @@ function addRowDragListeners(tr, entryId) {
     e.stopPropagation();
     const t = e.touches[0];
     const under = document.elementFromPoint(t.clientX, t.clientY);
-    const target = under && under.closest ? under.closest('tr[data-ridx]') : null;
+    const target = under && under.closest ? under.closest('.bi[data-ridx]') : null;
     _clearRowDragOver();
     if (target && target.closest('.bg') === tr.closest('.bg') && Number(target.dataset.ridx) !== _rowDrag.idx) {
       target.classList.add('row-drag-over');
@@ -2694,7 +3237,7 @@ function addRowDragListeners(tr, entryId) {
     e.stopPropagation();
     const t = e.changedTouches[0];
     const under = document.elementFromPoint(t.clientX, t.clientY);
-    const target = under && under.closest ? under.closest('tr[data-ridx]') : null;
+    const target = under && under.closest ? under.closest('.bi[data-ridx]') : null;
     const sameGroup = target && target.closest('.bg') === tr.closest('.bg');
     const from = _rowDrag.idx;
     const to = sameGroup ? Number(target.dataset.ridx) : null;
@@ -2944,7 +3487,11 @@ function saveGroupRow() {
 
 // Allow Enter key in group modal inputs
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeGroupModal(); closeImport(); closeBOMShareModal(); closeKindPopover(); closeSkuModal(); }
+  if (e.key === 'Escape') {
+    const actOpen = document.getElementById('act-menu').classList.contains('on');
+    closeGroupModal(); closeImport(); closeBOMShareModal(); closeKindPopover(); closeSkuModal();
+    closeCopyMenu(); closeProjectMenu(); closeAddMenu(); closeActMenu(actOpen); closeRowSheet(true);
+  }
   if (e.key === 'Enter' && document.getElementById('grp-modal').classList.contains('on')) saveGroupRow();
 });
 
@@ -3539,12 +4086,12 @@ async function downloadBOM(fmt) {
 // Open a fixed-position dropdown under its button, nudged so it stays fully on
 // screen — on a phone the right-hand buttons sit near the edge, and a tall menu
 // opened low on the page would otherwise run off the bottom.
-function placeMenu(menu, btn) {
+function placeMenu(menu, btn, align) {
   const rect = btn.getBoundingClientRect();
   menu.style.visibility = 'hidden';
   menu.classList.add('on');
   const w = menu.offsetWidth, hgt = menu.offsetHeight, pad = 8;
-  let left = Math.min(rect.left, window.innerWidth - w - pad);
+  let left = Math.min(align === 'right' ? rect.right - w : rect.left, window.innerWidth - w - pad);
   let top  = rect.bottom + 4;
   if (top + hgt > window.innerHeight - pad && rect.top - hgt - 4 >= pad) top = rect.top - hgt - 4;
   menu.style.left = Math.max(pad, left) + 'px';
@@ -3557,6 +4104,8 @@ function toggleCopyMenu(e) {
   if (menu.classList.contains('on')) { menu.classList.remove('on'); return; }
   closeProjectMenu();
   closeAddMenu();
+  closeActMenu();
+  closeKindPopover();
   placeMenu(menu, e.currentTarget);
 }
 function closeCopyMenu() { document.getElementById('copy-menu').classList.remove('on'); }
@@ -3567,6 +4116,8 @@ function toggleAddMenu(e) {
   if (menu.classList.contains('on')) { menu.classList.remove('on'); return; }
   closeCopyMenu();
   closeProjectMenu();
+  closeActMenu();
+  closeKindPopover();
   document.getElementById('add-menu-sku-desc').textContent = _hasPricingData
     ? 'Search the price list, paste a list, or type them in'
     : 'Paste or type them in — load a price list in Settings to search';
@@ -3661,11 +4212,12 @@ async function toggleProjectMenu(e) {
   if (menu.classList.contains('on')) { menu.classList.remove('on'); return; }
   closeCopyMenu();
   closeAddMenu();
+  closeActMenu();
+  closeKindPopover();
   const btn = e.currentTarget;
-  try {
-    const pricing = await getPricingIDB();
-
-  } catch(_) {}
+  const ro = isReadOnly();
+  document.getElementById('pm-ro').setAttribute('aria-checked', String(ro));
+  document.getElementById('pm-clear').disabled = ro || !cart.length;
   placeMenu(menu, btn);
 }
 function closeProjectMenu() { document.getElementById('project-menu').classList.remove('on'); }
@@ -3676,6 +4228,8 @@ document.addEventListener('click', function(e) {
   if (p && !p.contains(e.target) && e.target.id !== 'project-btn') p.classList.remove('on');
   const a = document.getElementById('add-menu');
   if (a && !a.contains(e.target) && e.target.id !== 'add-btn') a.classList.remove('on');
+  const am = document.getElementById('act-menu');
+  if (am && !am.contains(e.target)) closeActMenu();
 });
 
 function clipboardWrite(text, msg) {
@@ -4964,64 +5518,87 @@ function updatePiView() {
   updatePiSummary();
 }
 
+const PI_LOCK_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+// Fills the project header (name, details line, scope) from the form fields.
 function updatePiSummary() {
   const locked = !!(bomPasswordHash && !bomUnlocked);
-  const cust  = document.getElementById('pi-cust').value.trim();
-  const opp   = locked ? '' : document.getElementById('pi-opp').value.trim();
-  const eng   = document.getElementById('pi-eng').value.trim();
-  const date  = document.getElementById('pi-date').value.trim();
-  const term  = document.getElementById('pi-term').value;
-  const termLabel = PI_TERM_LABELS[term] || term;
-
-  const chip = (lbl, val) => val ? `<div class="pi-sum-divider"></div><div class="pi-sum-chip"><span class="pi-sum-lbl">${lbl}</span><span class="pi-sum-val">${h(val)}</span></div>` : '';
-
-  const lockSvg = `<svg width="10" height="12" viewBox="0 0 11 13" fill="none" style="flex-shrink:0;opacity:.55"><rect x="1.5" y="5.5" width="8" height="7" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 5.5V3.5a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="5.5" cy="9" r="1" fill="currentColor"/></svg>`;
-  let html;
+  const v = id => document.getElementById(id).value.trim();
+  const cust = v('pi-cust'), eng = v('pi-eng'), date = v('pi-date');
+  const opp = locked ? '' : v('pi-opp');
+  const notes = locked ? '' : v('pi-notes');
+  const title = document.getElementById('ph-title');
   if (locked && cust) {
-    html = `<span class="pi-sum-cust empty" style="display:inline-flex;align-items:center;gap:4px;" title="Password required">${lockSvg} Password required</span>`;
+    title.innerHTML = `<span class="ph-lock">${PI_LOCK_SVG}Password required</span>`;
+    title.classList.remove('empty');
   } else {
-    const custDisplay = cust || 'Unnamed Project';
-    html = `<span class="pi-sum-cust${!cust?' empty':''}" title="${h(custDisplay)}">${h(custDisplay)}</span>`;
+    title.textContent = cust || 'Untitled project';
+    title.classList.toggle('empty', !cust);
   }
-  html += chip('Opportunity', opp);
-  html += chip('Engineer', eng);
-  html += chip('Date', date);
-  if (term !== 'DD') html += chip('Term', termLabel);
-
-  document.getElementById('pi-summary').innerHTML = html;
+  const items = [opp, eng, date].filter(Boolean).map(x => `<span>${h(x)}</span>`);
+  const dot = '<span class="ph-dot" aria-hidden="true">·</span>';
+  document.getElementById('ph-meta-items').innerHTML = items.length ? items.join(dot) + dot : '';
+  const wrap = document.getElementById('ph-notes');
+  const text = document.getElementById('ph-notes-text');
+  if (notes) {
+    text.innerHTML = `<strong>Scope:</strong> ${piAutoLink(notes)}`;
+    wrap.hidden = false;
+  } else if (locked && v('pi-notes')) {
+    text.innerHTML = `<strong>Scope:</strong> <span class="ph-lock-sm">${PI_LOCK_SVG}Password required</span>`;
+    wrap.hidden = false;
+  } else {
+    wrap.hidden = true;
+  }
+  const lbl = document.getElementById('pi-edit-label');
+  if (lbl) lbl.textContent = hasPiData() ? 'Edit details' : 'Add details';
+  updateTermUI();
+  requestAnimationFrame(updateNotesClamp);
 }
 
-// Edit mode shows the full form and a "Done" button; view mode shows a one-line
-// summary and an "Edit" button. The icons swap via CSS on .view-mode.
-const PI_TITLE_DONE = 'Done editing — collapse to a one-line summary';
-const PI_TITLE_EDIT = 'Edit project information';
+// "Show all" appears only when the scope text is long enough to be clamped.
+function updateNotesClamp() {
+  const card = document.getElementById('proj-info-card');
+  const text = document.getElementById('ph-notes-text');
+  const btn  = document.getElementById('pi-expand-btn');
+  if (!card || !text || !btn) return;
+  if (card.classList.contains('pi-expanded')) { btn.hidden = false; btn.textContent = 'Show less'; return; }
+  btn.textContent = 'Show all';
+  btn.hidden = document.getElementById('ph-notes').hidden || text.scrollHeight <= text.clientHeight + 1;
+}
+
+const PI_TITLE_DONE = 'Done editing project details';
+const PI_TITLE_EDIT = 'Edit project details';
 
 function togglePiExpand() {
   document.getElementById('proj-info-card').classList.toggle('pi-expanded');
+  updateNotesClamp();
 }
 
+// The header always shows the details; "Edit details" opens the form under it.
 function togglePiEdit() {
-  const card  = document.getElementById('proj-info-card');
-  const btn   = document.getElementById('pi-edit-btn');
-  const label = document.getElementById('pi-edit-label');
-  const isView = card.classList.contains('view-mode');
-  if (isView) {
+  const card = document.getElementById('proj-info-card');
+  const btn  = document.getElementById('pi-edit-btn');
+  if (card.classList.contains('view-mode')) {
     card.classList.remove('view-mode');
-    card.classList.remove('pi-expanded');
-    btn.classList.remove('active');
-    label.textContent = 'Done'; btn.title = PI_TITLE_DONE;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.title = PI_TITLE_DONE;
+    setTimeout(() => {
+      const f = document.getElementById('pi-cust');
+      if (f && !f.disabled && f.offsetParent) f.focus();
+    }, 30);
   } else {
     updatePiView();
     card.classList.add('view-mode');
-    card.classList.remove('pi-expanded');
-    btn.classList.add('active');
-    label.textContent = 'Edit'; btn.title = PI_TITLE_EDIT;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.title = PI_TITLE_EDIT;
+    btn.focus();
   }
+  updatePiSummary();
   updateLockUI();
 }
 
 function clearPiFields() {
-  if (!confirm('Clear all Project Information fields?')) return;
+  if (!confirm('Clear all project details?')) return;
   const _settings = loadSettings();
   document.getElementById('pi-cust').value  = '';
   document.getElementById('pi-opp').value   = '';
@@ -5038,11 +5615,11 @@ function clearPiFields() {
   savePiData();
   const card  = document.getElementById('proj-info-card');
   const btn   = document.getElementById('pi-edit-btn');
-  const label = document.getElementById('pi-edit-label');
   card.classList.remove('view-mode');
   card.classList.remove('pi-expanded');
-  btn.classList.remove('active');
-  label.textContent = 'Done'; btn.title = PI_TITLE_DONE;
+  btn.setAttribute('aria-expanded', 'true');
+  btn.title = PI_TITLE_DONE;
+  updatePiSummary();
 }
 
 function hasPiData() {
@@ -5052,22 +5629,13 @@ function hasPiData() {
 }
 
 function initPiMode() {
-  const card  = document.getElementById('proj-info-card');
-  const btn   = document.getElementById('pi-edit-btn');
-  const label = document.getElementById('pi-edit-label');
-  if (hasPiData()) {
-    updatePiView();
-    card.classList.add('view-mode');
-    card.classList.remove('pi-expanded');
-    btn.classList.add('active');
-    label.textContent = 'Edit'; btn.title = PI_TITLE_EDIT;
-  } else {
-    card.classList.remove('view-mode');
-    card.classList.remove('pi-expanded');
-    btn.classList.remove('active');
-    label.textContent = 'Done'; btn.title = PI_TITLE_DONE;
-  }
+  const card = document.getElementById('proj-info-card');
+  updatePiView();
+  card.classList.add('view-mode');
+  card.classList.remove('pi-expanded');
+  document.getElementById('pi-edit-btn').setAttribute('aria-expanded', 'false');
   if (bomPasswordHash) setLockedState(!bomUnlocked);
+  updatePiSummary();
   updateLockUI();
 }
 
@@ -5153,17 +5721,25 @@ function getVisiblePassword() {
 }
 
 // ── Lock UI and state ─────────────────────────────────────────────────────────
+// The read-only banner: what state the BOM is in and the way out of it.
 function updateLockUI() {
   const card = document.getElementById('proj-info-card');
   const isLocked = card.classList.contains('bom-locked');
   const hasPassword = !!bomPasswordHash;
-  const inEditMode = !card.classList.contains('view-mode');
-
-  const lockBtn = document.getElementById('pw-lock-btn');
-  lockBtn.style.display = (hasPassword && !isLocked && inEditMode) ? 'inline-flex' : 'none';
-
-  const unlockBtn = document.getElementById('pw-unlock-btn');
-  unlockBtn.style.display = isLocked ? 'inline-flex' : 'none';
+  const ro = isReadOnly();
+  const banner = document.getElementById('ro-banner');
+  if (!banner) return;
+  banner.hidden = !(ro || isLocked);
+  document.getElementById('pw-unlock-btn').hidden = !isLocked;
+  document.getElementById('pw-lock-btn').hidden = !(hasPassword && !isLocked);
+  document.getElementById('ro-off-btn').hidden = isLocked || !ro;
+  document.getElementById('ro-msg').textContent = isLocked
+    ? 'This BOM is password protected, so it can’t be changed.'
+    : hasPassword
+      ? 'Editing is turned off and protected by a password, which you’ve entered on this device.'
+      : 'Editing is turned off for this BOM.';
+  const pm = document.getElementById('pm-ro');
+  if (pm) pm.setAttribute('aria-checked', String(ro));
 }
 
 function setLockedState(locked) {
@@ -5364,6 +5940,17 @@ function removePasswordProtectionConfirm() {
 }
 
 // ── RO change handler (intercepts checkbox) ───────────────────────────────────
+function toggleReadOnlyFromMenu() {
+  const cb = document.getElementById('pi-readonly');
+  cb.checked = !cb.checked;
+  handleReadOnlyChange(cb);
+}
+function turnOffReadOnly() {
+  const cb = document.getElementById('pi-readonly');
+  if (!cb.checked) return;
+  cb.checked = false;
+  handleReadOnlyChange(cb);
+}
 function handleReadOnlyChange(cb) {
   if (cb.checked) {
     toggleReadOnly(true);
@@ -5418,6 +6005,7 @@ function toggleReadOnly(checked) {
     card.classList.add('pi-readonly');
     piInputIds.forEach(id => { document.getElementById(id).disabled = true; });
     document.getElementById('pi-term').disabled = true;
+    if (!card.classList.contains('view-mode')) { updatePiView(); card.classList.add('view-mode'); }
     applyReadOnlyToDOM();
   } else {
     pbv.classList.remove('bom-readonly');
@@ -5427,11 +6015,33 @@ function toggleReadOnly(checked) {
     removeReadOnlyFromDOM();
   }
   savePiData();
+  updateLockUI();
+  updatePiSummary();
+  closeAllMenus();
+  renderGroups();
 }
 
 // ── TOAST ────────────────────────────────────────────────────────────────────
 let tt=null;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');if(tt)clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000);}
+function toast(msg, opts){
+  const t = document.getElementById('toast');
+  const undo = !!(opts && opts.undo);
+  t.textContent = msg;
+  t.classList.toggle('has-act', undo);
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-act';
+    b.textContent = 'Undo';
+    b.onclick = () => { t.classList.remove('on'); undoCart(); };
+    t.appendChild(b);
+  }
+  const foot = document.getElementById('bom-foot');
+  t.style.bottom = (foot && !foot.hidden && foot.offsetParent) ? (foot.offsetHeight + 16) + 'px' : '';
+  t.classList.add('on');
+  if (tt) clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove('on'), undo ? 6000 : 3000);
+}
 
 // ── DEMO BOM LINK ────────────────────────────────────────────────────────────
 // The demo URL is fetched at runtime from the canonical deployment so it does
@@ -5473,13 +6083,6 @@ function initDemoLink() {
   renderGroups();
   updateSaveIndicator();
   buildNav();
-  (function(){
-    const pinned = localStorage.getItem('sbar-pinned') !== 'false';
-    const sbar = document.getElementById('sbar');
-    const btn = document.getElementById('pin-btn');
-    if (!pinned) { sbar.classList.add('unpinned'); btn.title = PIN_TITLE_OFF; }
-    else { btn.classList.add('pinned'); btn.title = PIN_TITLE_ON; }
-  })();
   await renderPluginNav();
   renderPluginList();
   initPluginDropZone();
@@ -5489,9 +6092,10 @@ function initDemoLink() {
   if (!_navRestored && cart.length) showPBV();
   _navReady = true;
   ['pi-cust','pi-opp','pi-eng','pi-date','pi-notes'].forEach(id => {
-    document.getElementById(id).addEventListener('input', () => { savePiData(); if (cart.length) markDirty(); });
+    document.getElementById(id).addEventListener('input', () => { savePiData(); updatePiSummary(); if (cart.length) markDirty(); });
   });
   document.getElementById('pi-term').addEventListener('change', () => { savePiData(); if (cart.length) markDirty(); });
+  window.addEventListener('resize', () => updateNotesClamp());
 })();
 
 // ── PROJECT BREADCRUMB (shows customer when Project Information scrolls behind #ch) ──
@@ -5514,6 +6118,26 @@ function updateProjBreadcrumb() {
   }
 }
 document.getElementById('pbv').addEventListener('scroll', updateProjBreadcrumb, {passive:true});
+// The toolbar gets a shadow once it is stuck to the top of the scrolling view.
+function updateSbarStuck() {
+  const sb = document.getElementById('sbar'), pbv = document.getElementById('pbv');
+  if (!sb || !pbv) return;
+  sb.classList.toggle('stuck', pbv.scrollTop > 0 && sb.getBoundingClientRect().top <= pbv.getBoundingClientRect().top + 1);
+}
+document.getElementById('pbv').addEventListener('scroll', updateSbarStuck, {passive:true});
+// Menus shown as bottom sheets on a phone get a backdrop that swallows the tap that closes them.
+(function(){
+  const ids = ['copy-menu','project-menu','add-menu','act-menu','kind-popover'];
+  const bd = document.getElementById('sheet-backdrop');
+  const sync = () => {
+    const open = ids.some(id => document.getElementById(id).classList.contains('on'));
+    bd.classList.toggle('on', open);
+    // On a phone the menu covers the bottom of the screen, where the toast sits.
+    if (open && getComputedStyle(bd).display !== 'none') document.getElementById('toast').classList.remove('on');
+  };
+  const mo = new MutationObserver(sync);
+  ids.forEach(id => mo.observe(document.getElementById(id), { attributes: true, attributeFilter: ['class'] }));
+})();
 document.getElementById('pi-cust').addEventListener('input', updateProjBreadcrumb);
 window.addEventListener('resize', updateProjBreadcrumb);
 updateProjBreadcrumb();
@@ -5525,7 +6149,7 @@ updateProjBreadcrumb();
 });
 
 // Ensure view mode content is populated before printing regardless of current state
-window.addEventListener('beforeprint', updatePiView);
+window.addEventListener('beforeprint', () => { updatePiView(); updatePiSummary(); });
 
 // ── SERVICE WORKER REGISTRATION ───────────────────────────────────────────────
 if ('serviceWorker' in navigator) {
