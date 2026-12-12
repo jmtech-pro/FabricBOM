@@ -761,14 +761,14 @@
           <details class="qa" open>
             <summary>Where do I go to upload my pricing file?</summary>
             <div class="qa-body">
-              <p>Navigate to the <strong>Saved Projects</strong> menu located in the left-hand sidebar. Scroll down just below your list of saved projects, and you will find the <strong>SAVED PRICING</strong> section.</p>
+              <p>Until a price list is loaded, there's an <strong>Upload price list</strong> button on the welcome screen, on an empty Project BOM, under the BOM's total, and in the notifications bell at the top right. You can also open <strong>Settings</strong> in the left-hand sidebar and use the <strong>Pricing</strong> section, which is also where you replace or remove a price list.</p>
             </div>
           </details>
 
           <details class="qa" open>
             <summary>How do I upload the pricing file?</summary>
             <div class="qa-body">
-              <p>Inside the <strong>SAVED PRICING</strong> section, there is a designated upload area (a dashed box with a "+" icon). You can either drag and drop your file directly into this box, or click anywhere inside the box to browse your computer and select your file.</p>
+              <p>Tap <strong>Upload price list</strong> and pick the file, or drag and drop the file onto the <strong>Add a price list</strong> box (on a computer). In <strong>Settings ▸ Pricing</strong> there is also an upload area (a dashed box with a "+" icon) that works the same way.</p>
             </div>
           </details>
 
@@ -783,6 +783,12 @@
             <summary>What happens after I upload the file?</summary>
             <div class="qa-body">
               <p>FabricBOM will automatically read the file to determine the name and effective date of the price list. Once successfully uploaded, the system will begin applying those specific prices to the items in your Project BOMs.</p>
+              <p>It also checks every line of the BOM against the price list, again whenever you change a part number or the license term:</p>
+              <ul>
+                <li><strong>Terms</strong> — a subscription only moves to a term the price list actually has. A part number sold as 1-year only stays <code>-12</code> whatever term you pick, and one that has no version in the chosen term uses the nearest term it does have, with a note under it saying so.</li>
+                <li><strong>Descriptions</strong> — each line shows the price list's description for its part number. Your own text isn't lost: turn off <strong>Settings ▸ Currency &amp; Pricing ▸ Use price list descriptions</strong> to see it again.</li>
+                <li><strong>Unknown part numbers</strong> — a line the price list doesn't have is marked <em>Attention</em>, and the bell at the top right says how many there are; <strong>Show it</strong> takes you to the first one.</li>
+              </ul>
               <a class="media-thumb" href="javascript:void(0)" onclick="openLightbox('screenshots/fabricbom-docs-saving_pricing.gif')" aria-label="View full-size walkthrough">
                 <img src="screenshots/fabricbom-docs-saving_pricing.gif" alt="Walkthrough: uploading and saving a pricing file" loading="lazy">
               </a>

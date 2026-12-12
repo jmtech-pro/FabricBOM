@@ -41,6 +41,9 @@ Designed to be run entirely offline. Install it as a web app on most modern brow
 ### Pricing
 - **Price list upload** — drag-and-drop a Fortinet CSV or XLSX price list to apply pricing across all BOM items; columns are matched by name, so old and new Fortinet layouts both import even as columns are added, dropped, or reordered
 - **Auto-applied pricing** — matched prices appear inline; SKUs with no price match are flagged automatically
+- **Price list check** — every time the BOM is shown, or a part number or the term changes, each line is checked against the price list: subscriptions follow the project term only to a term the price list actually has (a part number sold as -12 only stays -12; one without the chosen term uses the nearest term it does have and says so), and descriptions come from the price list. Your own text is kept, so turning off **Settings ▸ Currency & Pricing ▸ Use price list descriptions** brings it back
+- **Notifications** — the bell in the top bar lights up when something needs attention: no price list yet (with an **Upload price list** button, opened once on a first visit), or part numbers the price list doesn't have (**Show it** jumps to the first one)
+- **Upload from anywhere** — without a price list, the welcome screen and an empty Project BOM show an **Upload price list** box (drop a file on it or tap the button), and the BOM's footer has an upload link
 - **Section totals** — optionally show a price total on each section
 - **Quote scope** — in Pricing & Quotes, quote the entire Project BOM or just one section, so a multi-phase BOM can be priced and exported per phase / site
 - **Discount matrix columns** — add, rename, re-type, and remove extra partner-type and named-account columns directly in the Discount Matrix; no CSV round trip needed, and rates carry over on rename
@@ -58,7 +61,7 @@ Designed to be run entirely offline. Install it as a web app on most modern brow
   - a **CSV** export (or any spreadsheet with a *Part Number* / *SKU* column) is read row by row and replaces the BOM's line items, keeping the current Project Information since CSV files don't include it
   - SKUs exported with a -12 / -36 / -60 term are turned back into -DD so the term selector keeps working
 - Term suffixes (-12 / -36 / -60) are resolved on every SKU in every export
-- **Global license term** — apply 1-year, 3-year, 5-year, or co-term suffixes to all SKUs at export time. Part numbers the loaded price list sells in one term only keep that term, and a row set to keep its own term (As-Is) says so under its description, with a link to switch it to the project term
+- **Global license term** — apply 1-year, 3-year, 5-year, or co-term suffixes to all SKUs. With a price list loaded, a part number only ever moves to a term the price list has: one sold in a single term (such as -12 only) keeps it, and one without the chosen term uses the nearest available term. A row set to keep its own term (As-Is) says so under its description, with a link to switch it to the project term; that choice is saved in share links, backups and exported files
 
 ### Security & Privacy
 - **Read-Only mode** — lock a BOM against accidental edits; toggle with a single checkbox

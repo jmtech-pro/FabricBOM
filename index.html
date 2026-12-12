@@ -47,6 +47,41 @@
   #cart-btn svg{width:15px;height:15px;}
   #cbadge{display:none;background:var(--forti-red);color:#fff;font-size:10px;font-weight:700;border-radius:2px;padding:1px 5px;}
   #cbadge.on{display:inline-block;}
+  /* Notifications: bell in the top bar (lights up with a count) and its panel */
+  #notif-btn{position:relative;width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0;border:1px solid transparent;border-radius:6px;background:none;color:var(--forti-text-secondary);cursor:pointer;transition:background .12s,color .12s;}
+  #notif-btn:hover,#notif-btn[aria-expanded="true"]{background:rgba(255,255,255,.08);color:var(--forti-text-primary);}
+  #notif-btn:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:1px;}
+  #notif-btn svg{width:20px;height:20px;}
+  #notif-btn.has{color:#FFC46B;}
+  #notif-btn.has svg{animation:bell-ring 1.1s ease .4s 1;transform-origin:50% 12%;}
+  #notif-count{position:absolute;top:2px;right:1px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--forti-red);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--forti-dark);}
+  #notif-count[hidden]{display:none;}
+  @keyframes bell-ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){ #notif-btn.has svg{animation:none;} }
+  #notif-panel{position:fixed;top:calc(var(--hh) + 6px);right:12px;width:370px;max-width:calc(100vw - 16px);max-height:calc(100vh - var(--hh) - 20px);overflow-y:auto;background:#fff;border:1px solid #DDE1E9;border-radius:12px;box-shadow:0 14px 36px rgba(20,24,32,.24);z-index:650;color:#2A2F3A;}
+  #notif-panel[hidden]{display:none;}
+  .nt-head{padding:12px 16px;border-bottom:1px solid #EEF0F4;font-size:14px;font-weight:700;}
+  .nt-item{display:flex;gap:12px;padding:14px 16px 16px;}
+  .nt-item + .nt-item{border-top:1px solid #EEF0F4;}
+  .nt-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .nt-ic svg{width:18px;height:18px;}
+  .nt-ic.red{background:#FDECEA;color:#C0392B;}
+  .nt-ic.amber{background:#FFF4E0;color:#8A5300;}
+  .nt-body{min-width:0;flex:1;}
+  .nt-title{font-size:14px;font-weight:700;line-height:1.35;}
+  .nt-body p{margin:4px 0 12px;font-size:13px;line-height:1.45;color:#4A5168;}
+  .nt-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .nt-acts .ph-link{font-size:14px;}
+  .nt-empty{padding:22px 16px;font-size:13px;color:#6B7589;text-align:center;}
+  @media (max-width:600px){
+    #top-bar{padding:0 10px 0 6px;gap:8px;}
+    #top-bar .tb-div,#top-bar .tb-sub{display:none;}
+    #notif-btn{width:44px;height:44px;}
+    #notif-count{top:6px;right:6px;}
+    #notif-panel{left:8px;right:8px;width:auto;max-width:none;}
+    .nt-item{padding:16px;}
+    .nt-acts .tb-btn{height:44px;}
+  }
 
   /* LAYOUT */
   #main{display:flex;flex:1;overflow:hidden;}
@@ -84,9 +119,10 @@
 
   /* Sidebar primary action (New BOM) */
   .nav-action-wrap{padding:12px 12px 2px;}
-  .nav-action{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:4px;border:1px solid var(--forti-border);background:rgba(255,255,255,.05);color:var(--forti-text-secondary);font-size:12px;font-weight:600;font-family:inherit;letter-spacing:.02em;cursor:pointer;transition:background .12s,border-color .12s,color .12s;}
-  .nav-action:hover{background:rgba(238,49,36,.14);border-color:rgba(238,49,36,.55);color:var(--forti-text-primary);}
-  .nav-action:active{background:rgba(238,49,36,.22);}
+  .nav-action{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:4px;border:1.5px solid #EE3124;background:rgba(238,49,36,.08);color:#FF6B5E;font-size:12px;font-weight:600;font-family:inherit;letter-spacing:.02em;cursor:pointer;transition:background .12s,border-color .12s,color .12s;}
+  .nav-action:hover{background:#EE3124;border-color:#EE3124;color:#fff;}
+  .nav-action:active{background:#D42A1E;border-color:#D42A1E;color:#fff;}
+  .nav-action:focus-visible{outline:2px solid #fff;outline-offset:2px;}
   .nav-action svg{width:13px;height:13px;flex-shrink:0;}
 
   /* CONTENT */
@@ -109,6 +145,24 @@
   #ws h2{font-size:18px;font-weight:500;color:#4A5168;}
   #ws p{font-size:13px;max-width:360px;line-height:1.6;}
   #ws .hint{margin-top:8px;font-size:11px;color:#9BA5BA;border:1px dashed #C8CDD9;border-radius:4px;padding:8px 16px;}
+  @media (max-width:600px){ #ws{padding:28px 16px;justify-content:flex-start;overflow-y:auto;} }
+
+  /* "Add a price list" prompt (welcome screen, empty BOM) — also a drop target */
+  .pl-prompt{display:flex;align-items:center;gap:14px;width:100%;max-width:580px;padding:14px 16px;background:#fff;border:1px solid #F2CFCA;border-radius:10px;text-align:left;box-shadow:0 1px 3px rgba(30,36,48,.06);transition:background .12s,border-color .12s,box-shadow .12s;}
+  .pl-prompt[hidden]{display:none;}
+  .pl-prompt.over{background:#FFF5F4;border-color:#EE3124;box-shadow:0 0 0 3px rgba(238,49,36,.15);}
+  .pl-ic{width:40px;height:40px;border-radius:50%;background:#FDECEA;color:#C0392B;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pl-ic svg{width:20px;height:20px;}
+  .pl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .pl-title{font-size:15px;font-weight:700;color:#2A2F3A;}
+  .pl-sub{font-size:13px;line-height:1.45;color:#4A5168;}
+  .pl-tap{display:none;}
+  @media (hover:none) and (pointer:coarse){ .pl-drop{display:none;} .pl-tap{display:inline;} }
+  .pl-btn{flex-shrink:0;height:38px;padding:0 16px;border:none;border-radius:8px;background:#EE3124;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .pl-btn:hover{background:#D42A1E;}
+  .pl-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(238,49,36,.3);}
+  #ec .pl-prompt{background:#FFF8F7;margin:6px 0 2px;}
+  @media (max-width:600px){ .pl-prompt{flex-wrap:wrap;} .pl-btn{width:100%;height:44px;} }
 
   /* PROJECT BOM VIEW */
   #pbv,#stv{flex:1;overflow-y:auto;display:none;flex-direction:column;background:var(--forti-content-bg);padding:20px;gap:14px;}
@@ -381,6 +435,8 @@
   .bi.bi-head .bi-ic{width:28px;height:28px;}
   @media (hover:hover){ .bi.bi-head .bi-ic{opacity:0;} .bi.bi-head:hover .bi-ic,.bi.bi-head .bi-ic:focus-visible{opacity:1;} }
   .bi.row-dragging{opacity:.4;}
+  .bi.bi-flash{animation:bi-flash 1.8s ease;}
+  @keyframes bi-flash{0%,40%{background:#FFF1D6;box-shadow:inset 3px 0 0 #F0A23C;}100%{background:transparent;box-shadow:none;}}
   .bi.row-drag-over{background:#FEF0EE;box-shadow:inset 3px 0 0 #EE3124;}
 
   /* Narrower product cards: drop the list-price column */
@@ -789,12 +845,20 @@
   <div class="tb-div"></div>
   <span class="tb-sub"><!-- Project BOM Generator--></span>
   <div class="spacer"></div>
+  <button type="button" id="notif-btn" onclick="toggleNotif(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="notif-panel" aria-label="Notifications" title="Notifications">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.8a4.6 4.6 0 0 0-4.6 4.6v2.7c0 .7-.2 1.4-.6 2l-1 1.6h12.4l-1-1.6c-.4-.6-.6-1.3-.6-2V7.4A4.6 4.6 0 0 0 10 2.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.1 16.2a2 2 0 0 0 3.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span id="notif-count" hidden></span>
+  </button>
   <button id="cart-btn" onclick="showPBV()" title="Project BOM">
     <svg viewBox="0 0 15 15" fill="none"><path d="M1 1h2l2 7h7l1-5H5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="13" r="1" fill="currentColor"/><circle cx="12" cy="13" r="1" fill="currentColor"/></svg>
     <span id="bom-save-dot" class="save-dot"></span>
     <span id="cbadge" aria-label="Items in BOM">0</span>
   </button>
 </header>
+<div id="notif-panel" role="dialog" aria-label="Notifications" hidden>
+  <div class="nt-head">Notifications</div>
+  <div id="notif-list"></div>
+</div>
 
 <div id="sidebar-overlay" onclick="closeSidebar()"></div>
 <div id="main" role="presentation">
@@ -863,6 +927,14 @@
           <span style="font-size:22px;font-weight:700;letter-spacing:.01em;"><span style="color:var(--forti-red);">Fabric</span><span style="color:#2A2F3A;">BOM</span></span>
         </div>
         <h2>Select a product to begin</h2>
+        <div class="pl-prompt" data-pl-prompt hidden ondragover="plDragOver(event)" ondragleave="plDragLeave(event)" ondrop="plDrop(event)">
+          <span class="pl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M2.8 3.6v5.1l8.4 8.4 5.9-5.9-8.4-8.4H3.6a.8.8 0 0 0-.8.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.6" cy="7.4" r="1.3" fill="currentColor"/></svg></span>
+          <div class="pl-txt">
+            <div class="pl-title">Add a price list</div>
+            <div class="pl-sub">See list prices and totals, check part numbers and descriptions, and search the list when you add parts. <span class="pl-drop">Drop Fortinet’s price list (XLSX or CSV) here.</span><span class="pl-tap">Use Fortinet’s price list (XLSX or CSV).</span> It stays on this device.</div>
+          </div>
+          <button type="button" class="pl-btn" onclick="pickPriceList()">Upload price list</button>
+        </div>
         <ol class="ws-steps">
           <li><span class="sn">1</span>Pick a product from the left sidebar</li>
           <li><span class="sn">2</span>Configure options in the product page</li>
@@ -958,6 +1030,14 @@
       <div class="ec" id="ec">
         <h2>Your BOM is empty</h2>
         <p>Add part numbers straight from the price list, or configure a product step by step. Add as many products as you need and group them into sections.</p>
+        <div class="pl-prompt" data-pl-prompt hidden ondragover="plDragOver(event)" ondragleave="plDragLeave(event)" ondrop="plDrop(event)">
+          <span class="pl-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M2.8 3.6v5.1l8.4 8.4 5.9-5.9-8.4-8.4H3.6a.8.8 0 0 0-.8.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.6" cy="7.4" r="1.3" fill="currentColor"/></svg></span>
+          <div class="pl-txt">
+            <div class="pl-title">Add a price list</div>
+            <div class="pl-sub">See list prices and totals, check part numbers and descriptions, and search the list when you add parts. <span class="pl-drop">Drop Fortinet’s price list (XLSX or CSV) here.</span><span class="pl-tap">Use Fortinet’s price list (XLSX or CSV).</span> It stays on this device.</div>
+          </div>
+          <button type="button" class="pl-btn" onclick="pickPriceList()">Upload price list</button>
+        </div>
         <div class="ec-acts">
           <button type="button" class="tb-btn tb-primary" onclick="openSkuModal()">Add part numbers</button>
           <button type="button" class="tb-btn" onclick="configureProduct()">Configure a product</button>
@@ -985,7 +1065,7 @@
           <span class="bf-counts" id="bf-counts"></span>
           <span class="bf-excl" id="bf-excl" hidden><span>Without optional<span class="bf-wide"> items</span></span> <strong id="bf-excl-val"></strong></span>
           <span class="bf-total" id="bf-total" hidden><span class="bf-total-lbl">Project total<span class="bf-n" id="bf-n"></span></span><strong id="bf-total-val"></strong></span>
-          <span class="bf-noprice" id="bf-noprice" hidden>No price list loaded, so prices and totals are hidden</span>
+          <span class="bf-noprice" id="bf-noprice" hidden>No price list loaded<span class="bf-wide">, so prices and totals are hidden</span> · <button type="button" class="ph-link bf-upload" onclick="pickPriceList()">Upload a price list</button></span>
         </div>
       </div>
     </div>
@@ -1083,6 +1163,10 @@
               <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;padding:6px 0;">
                 <input type="checkbox" id="set-round-prices" style="width:auto;cursor:pointer;accent-color:var(--forti-red);" onchange="onSettingChange('roundPrices', this.checked)">
                 <span>Round prices to nearest dollar (hide cents)</span>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;cursor:pointer;padding:6px 0;">
+                <input type="checkbox" id="set-pl-desc" style="width:auto;cursor:pointer;accent-color:var(--forti-red);margin-top:2px;" onchange="onSettingChange('priceListDescriptions', this.checked)">
+                <span>Use price list descriptions<span style="display:block;font-size:10px;color:var(--c-textm);margin-top:2px;">Line descriptions come from the price list when a part number is in it. Turn off to show your own text again.</span></span>
               </label>
             </div>
           </div>
@@ -1807,7 +1891,8 @@ const SETTINGS_DEFAULTS = {
   defaultGroupSubtotals: false,
   confirmDelete: true,                // confirm before deleting line items / groups
   undoDepth: 10,                      // 1 | 5 | 10 | 25 | 'unlimited'
-  readOnlyOnOpen: false               // force Read-Only when opening a saved/imported/shared project
+  readOnlyOnOpen: false,              // force Read-Only when opening a saved/imported/shared project
+  priceListDescriptions: true         // show the price list's description for part numbers it has
 };
 function loadSettings() {
   try { return { ...SETTINGS_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
@@ -2159,11 +2244,13 @@ function renderSettingsForm() {
   if (cfd)   cfd.checked    = !!s.confirmDelete;
   if (ud)    ud.value       = String(s.undoDepth);
   if (roo)   roo.checked    = !!s.readOnlyOnOpen;
+  const pld = document.getElementById('set-pl-desc');
+  if (pld)   pld.checked    = s.priceListDescriptions !== false;
 }
 
 function onSettingChange(key, value) {
   setSetting(key, value);
-  if (key === 'roundPrices') renderGroups();
+  if (key === 'roundPrices' || key === 'priceListDescriptions') renderGroups();
   if (key === 'undoDepth') {
     const cap = _undoCap();
     while (_undoStack.length > cap) _undoStack.shift();
@@ -2563,16 +2650,19 @@ const TERM_WORD = {DD:'co-term', 12:'1-year term', 24:'2-year term', 36:'3-year 
 // Why a row didn't change with the project term, shown under its description:
 // the price list only sells it in one term, or it was set to keep its own.
 // The second gets a link to make it follow the project term instead.
-function _termNote(entryId, idx, stored, shown, pt) {
-  const st = skuTermOf(stored), dt = skuTermOf(shown);
-  if (!st || !dt || dt === pt) return '';
-  const fixed = fixedTermOf(stored);
-  if (fixed && dt === fixed) {
-    return `<span class="bi-term" title="The price list has this part number in one term only, so it stays as it is whatever the project term is">Only available as a ${TERM_WORD[fixed] || '-' + fixed}</span>`;
+function _termNote(entryId, idx, stored, x, pt) {
+  const dt = skuTermOf(x.sku), st = skuTermOf(stored);
+  if (!dt || dt === pt) return '';
+  const word = t => TERM_WORD[t] || '-' + t;
+  if (x._term === 'single') {
+    return `<span class="bi-term" title="The price list has this part number in one term only, so it stays as it is whatever the project term is">Only available as a ${word(dt)}</span>`;
   }
-  if (st === 'DD') return '';
+  if (x._term === 'nearest') {
+    return `<span class="bi-term" title="The price list doesn't have this part number as a ${word(pt)}, so it uses the nearest term it does have">No ${word(pt)} in the price list · using ${word(dt)}</span>`;
+  }
+  if (x._term !== 'kept' && x._term !== 'own') return '';
   const can = !_termIdx || pt === 'DD' || priceListHasTerm(stored, pt);
-  return `<span class="bi-term" title="This part number keeps its own term when the project term changes">Keeps its own ${TERM_WORD[st] || '-' + st}` +
+  return `<span class="bi-term" title="This part number keeps its own term when the project term changes">Keeps its own ${word(st)}` +
     (can ? `<span class="bi-term-sep" aria-hidden="true">·</span><button type="button" class="bi-term-fix" onclick="useProjectTerm(event,${entryId},${idx})">Use ${TERM_WORD[pt] || 'project term'}</button>` : '') +
     `</span>`;
 }
@@ -2595,15 +2685,7 @@ async function renderGroups() {
   updateClipUI();
   updateTermUI();
   const term = getCurrentTerm();
-  let priceMap = null;
-  try {
-    const pricingRaw = await getPricingIDB();
-    if (pricingRaw && pricingRaw.data && pricingRaw.data.rows && pricingRaw.data.rows.length) {
-      priceMap = new Map(pricingRaw.data.rows.map(r => [r['SKU'], r['Price']]));
-    }
-    _buildTermIdx(priceMap ? pricingRaw.data.rows : null);
-  } catch(e) { /* pricing unavailable */ _buildTermIdx(null); }
-  const hasPricing = priceMap !== null;
+  const hasPricing = await loadPriceIndex();
   _hasPricingData = hasPricing;
   const c = document.getElementById('bgc');
   const ec = document.getElementById('ec');
@@ -2614,6 +2696,8 @@ async function renderGroups() {
     c.innerHTML = '';
     ec.style.display = 'flex';
     foot.hidden = true;
+    _bomCheck = { noPrice: 0, first: null };
+    updateNotifications();
     return;
   }
   ec.style.display = 'none';
@@ -2628,7 +2712,7 @@ async function renderGroups() {
       if (r.section !== undefined) { st.rows.push({ head:true, r, i }); return; }
       st.lines++;
       if (typeof r.qty === 'number') st.qty += r.qty;
-      const raw  = hasPricing ? priceMap.get(r.sku || '') : undefined;
+      const raw  = hasPricing ? plPrice(r.sku) : undefined;
       const unit = raw ? parseFloat(String(raw).replace(/[^0-9.]/g, '')) : NaN;
       const base = r._kindOverride !== undefined ? r._kindOverride : r.kind;
       const autoAttn = hasPricing && !!r.sku && isNaN(unit);
@@ -2640,7 +2724,7 @@ async function renderGroups() {
         if (kind === 'opt') st.hasOpt = true; else st.exclOpt += tot;
       }
       if (autoAttn && !excl) st.noPrice++;
-      st.rows.push({ head:false, r, i, raw, unit, kind, excl, tot, origKind: autoAttn ? 'attn' : r.kind });
+      st.rows.push({ head:false, r, i, raw, unit, kind, excl, tot, origKind: autoAttn ? 'attn' : r.kind, np: autoAttn && !excl });
     });
     stats.set(entry.id, st);
   }
@@ -2680,7 +2764,7 @@ async function renderGroups() {
     const qtyTxt = typeof r.qty === 'number' ? r.qty.toLocaleString() : '—';
     const mText = hasPricing && !isNaN(unit) ? `${qtyTxt} × ${fmtMoney(unit)}` : `Qty ${qtyTxt}`;
     const tag = kind && kind !== 'req' && kind !== 'note' && KIND_LABELS[kind] ? `<span class="bi-tag${kcls}">${KIND_LABELS[kind]}</span>` : '';
-    const termNote = _termNote(entry.id, i, entry.rows[i] && entry.rows[i].sku, r.sku, term);
+    const termNote = _termNote(entry.id, i, entry.rows[i] && entry.rows[i].sku, r, term);
     return `<div class="bi${kcls}${excl ? ' is-excl' : ''}" data-ridx="${i}" onclick="rowTap(event,${entry.id},${i})">` +
       `<span class="bi-grip">${gripBtn(entry.id, i, r.sku || 'line item')}</span>` +
       `<div class="bi-main"><span class="sk">${h(r.sku || '')}</span>` +
@@ -2797,6 +2881,15 @@ async function renderGroups() {
   document.getElementById('bf-excl-val').textContent = priced && gHasOpt ? fmtMoney(gExcl) : '';
   document.getElementById('bf-noprice').hidden = hasPricing;
   if (isReadOnly()) applyReadOnlyToDOM();
+  // For the notification bell: part numbers the price list doesn't have.
+  let npCount = 0, npFirst = null;
+  for (const entry of cart) {
+    const st = stats.get(entry.id);
+    if (!st) continue;
+    for (const x of st.rows) if (x.np) { npCount++; if (!npFirst) npFirst = { id: entry.id, i: x.i, sku: x.r.sku }; }
+  }
+  _bomCheck = { noPrice: npCount, first: npFirst };
+  updateNotifications();
 }
 
 // ── LINE ITEM ACTIONS (note editor, remove, phone edit sheet) ────────────────
@@ -2874,7 +2967,7 @@ function openRowSheet(entryId, idx) {
   const info = _rowInfo.get(`${entryId}:${idx}`) || {};
   _riState = { entryId, i: idx };
   document.getElementById('ri-sku').textContent = info.sku || r.sku || '';
-  document.getElementById('ri-desc').textContent = r.desc || '';
+  document.getElementById('ri-desc').textContent = info.desc || r.desc || '';
   const ctx = [info.productName, info.subHeading].filter(Boolean);
   if (info.hasPricing && !isNaN(info.unit)) ctx.push(`${fmtMoney(info.unit)} each`);
   document.getElementById('ri-ctx').textContent = ctx.join(' · ');
@@ -3532,83 +3625,261 @@ function getCurrentTerm() {
   return document.getElementById('pi-term').value; // 'DD', '12', '36', or '60'
 }
 
-// Which terms the loaded price list has each part number in, keyed by its -DD
-// form: 'FC-10-X-02-DD' → Set {'12','36','60'}. Built by renderGroups; null
-// without a price list. A part number the list has in just one term (some are
-// only sold as -12) keeps that term whatever the project term is.
+// ── PRICE LIST INDEX ─────────────────────────────────────────────────────────
+// Built from the price list in IndexedDB by loadPriceIndex() — renderGroups and
+// the exports call it — and rebuilt only when a different price list is loaded.
+//   _plBySku : 'FC-10-X-02-36' → { price, desc }       (upper-case part number)
+//   _termIdx : 'FC-10-X-02-DD' → Set {'12','36','60'}  (its term versions)
 const SKU_TERM_RE = /-(12|24|36|48|60|DD)$/i;
-let _termIdx = null, _termIdxSig = '';
+const TERM_ORDER = ['12', '24', '36', '48', '60'];
+let _plBySku = null, _termIdx = null, _plSig = '';
 function _termKey(sku) { return String(sku || '').trim().toUpperCase().replace(SKU_TERM_RE, '-DD'); }
 function skuTermOf(sku) { const m = SKU_TERM_RE.exec(String(sku || '').trim()); return m ? m[1].toUpperCase() : ''; }
-function _buildTermIdx(rows) {
-  if (!rows || !rows.length) { _termIdx = null; _termIdxSig = ''; return; }
-  const sig = `${rows.length}|${rows[0] && rows[0].SKU}|${rows[rows.length - 1] && rows[rows.length - 1].SKU}`;
-  if (sig === _termIdxSig) return;
-  _termIdxSig = sig;
-  const idx = new Map();
+function _withTerm(sku, t) { return String(sku).trim().replace(SKU_TERM_RE, '-' + t); }
+function _stripYears(desc) { return String(desc || '').replace(/\s*\b\d+\s*-?\s*[Yy](?:ea)?rs?\b\.?/g, '').replace(/\s{2,}/g, ' ').trim(); }
+async function loadPriceIndex() {
+  let rec = null;
+  try { rec = await getPricingIDB(); } catch(_) { /* pricing unavailable */ }
+  const d = rec && rec.data;
+  const rows = d && Array.isArray(d.rows) ? d.rows : null;
+  if (!rows || !rows.length) { _plBySku = null; _termIdx = null; _plSig = ''; return false; }
+  const sig = `${d.name || ''}|${d.effectiveDate || ''}|${d.uploadedAt || ''}|${rows.length}`;
+  if (sig === _plSig && _plBySku) return true;
+  const by = new Map(), idx = new Map();
   for (const r of rows) {
-    const t = skuTermOf(r.SKU);
+    const sku = String(r.SKU || '').trim().toUpperCase();
+    if (!sku) continue;
+    if (!by.has(sku)) by.set(sku, { price: r.Price, desc: String(r['Description #1'] || '').trim() });
+    const t = skuTermOf(sku);
     if (!t) continue;
-    const k = _termKey(r.SKU);
-    let s = idx.get(k);
-    if (!s) idx.set(k, s = new Set());
-    s.add(t);
+    const k = _termKey(sku);
+    let set = idx.get(k);
+    if (!set) idx.set(k, set = new Set());
+    set.add(t);
   }
-  // Only trust "sold in one term" from a full price list. A partial one (say,
+  // Only trust the term versions of a full price list. A partial one (say,
   // only the 3-year part numbers) would otherwise pin everything to one term.
   let multi = 0;
-  for (const s of idx.values()) if (s.size > 1) multi++;
+  for (const set of idx.values()) if (set.size > 1) multi++;
+  _plBySku = by;
   _termIdx = idx.size && multi * 2 >= idx.size ? idx : null;
+  _plSig = sig;
+  return true;
 }
+// List price of a part number (raw text from the price list), or undefined.
+function plPrice(sku) { const hit = _plBySku && _plBySku.get(String(sku || '').trim().toUpperCase()); return hit ? hit.price : undefined; }
 // The one term the price list sells this part number in, or '' when it has
-// several (or none, or there's no price list).
+// several (or none, or there's no full price list).
 function fixedTermOf(sku) {
   if (!_termIdx || !skuTermOf(sku)) return '';
-  const s = _termIdx.get(_termKey(sku));
-  if (!s || s.size !== 1) return '';
-  const [t] = s;
-  return t === 'DD' ? '' : t;
+  const set = _termIdx.get(_termKey(sku));
+  return set && set.size === 1 ? [...set][0] : '';
 }
 // Does the price list have this part number in the given term?
 function priceListHasTerm(sku, term) {
-  const s = _termIdx && _termIdx.get(_termKey(sku));
-  return !!(s && s.has(String(term)));
+  const set = _termIdx && _termIdx.get(_termKey(sku));
+  return !!(set && set.has(String(term)));
+}
+
+// What a BOM row shows and exports, checked against the price list each time
+// the BOM is drawn (so after every part-number or term change):
+//  · a part number sold in several terms takes the project's term (a saved
+//    -12 too, unless the row was set to keep its own). It never becomes a term
+//    the price list doesn't have: then it takes the nearest one it does have.
+//  · one sold in a single term (e.g. only -12) keeps it.
+//  · the description is the price list's, unless that's turned off in Settings.
+// Without a full price list, -DD takes the project term and anything else
+// stays as saved. _term says what happened: follows / single / nearest / kept / own.
+function effectiveRow(r, term, useDesc) {
+  if (!r || r.section !== undefined || !r.sku) return r;
+  const stored = String(r.sku).trim();
+  const st = skuTermOf(stored);
+  let sku = stored, state = '';
+  if (st) {
+    const vs = _termIdx && _termIdx.get(_termKey(stored));
+    if (!vs) {
+      if (st === 'DD') { if (term !== 'DD') sku = _withTerm(stored, term); }
+      else if (st !== term) state = 'own';
+    } else if (vs.size === 1) {
+      sku = _withTerm(stored, [...vs][0]); state = 'single';
+    } else if (r.keepTerm && st !== 'DD') {
+      state = 'kept';
+    } else if (term === 'DD' || vs.has(term)) {
+      sku = _withTerm(stored, term); state = 'follows';
+    } else {
+      const avail = TERM_ORDER.filter(t => vs.has(t));
+      const lower = avail.filter(t => +t <= +term);
+      sku = _withTerm(stored, lower.length ? lower[lower.length - 1] : avail[0]); state = 'nearest';
+    }
+  }
+  let desc = r.desc;
+  if (useDesc && _plBySku) {
+    const hit = _plBySku.get(sku.toUpperCase());
+    if (hit && hit.desc) desc = hit.desc;
+    else if (/-DD$/i.test(sku) && _termIdx) {
+      // Co-term: a term version's description, without its "3 Year".
+      const vs = _termIdx.get(_termKey(sku));
+      const any = vs && TERM_ORDER.map(t => vs.has(t) && _plBySku.get(_withTerm(sku, t).toUpperCase())).find(x => x && x.desc);
+      if (any) desc = _stripYears(any.desc);
+    }
+  }
+  return { ...r, sku, desc, _term: state };
 }
 
 function applyTermToSku(sku, term) {
-  if (!sku || !/-DD$/i.test(String(sku))) return sku;
-  const fixed = fixedTermOf(sku);
-  if (fixed) return String(sku).replace(/-DD$/i, `-${fixed}`);
-  if (term === 'DD') return sku;
-  return String(sku).replace(/-DD$/i, `-${term}`);
+  const r = effectiveRow({ sku }, term, false);
+  return r ? r.sku : sku;
 }
 
 function applyTerm() {
   renderGroups(); // re-render with new term applied
 }
 
-// Wrap rows with term substitution applied (row indices are preserved)
+// Rows as the BOM shows and exports them (row indices are preserved).
 function rowsWithTerm(rows) {
   const term = getCurrentTerm();
-  if (term === 'DD' && !_termIdx) return rows;
-  return rows.map(r => {
-    if (r.section !== undefined) return r;
-    return { ...r, sku: applyTermToSku(r.sku, term) };
-  });
+  const useDesc = getSetting('priceListDescriptions') !== false;
+  return (rows || []).map(r => effectiveRow(r, term, useDesc));
 }
 
-// A row that keeps its own term (e.g. -12 in a 3-year BOM): switch it to -DD so
-// it follows the project term. A "N Year(s)" in the description goes too.
+// A row that keeps its own term (e.g. -12 in a 3-year BOM): make it follow the
+// project term. A "N Year(s)" in its saved description goes too.
 function useProjectTerm(ev, entryId, idx) {
   if (ev) ev.stopPropagation();
   if (isReadOnly()) return;
   const entry = cart.find(e => e.id === entryId);
   const r = entry && entry.rows && entry.rows[idx];
   if (!r || !r.sku || !skuTermOf(r.sku)) return;
-  r.sku = String(r.sku).trim().replace(SKU_TERM_RE, '-DD');
-  if (r.desc) r.desc = r.desc.replace(/\b\d+\s+[Yy]ears?\s+/g, '');
+  r.sku = _withTerm(r.sku, 'DD');
+  delete r.keepTerm;
+  if (r.desc) r.desc = _stripYears(r.desc);
   saveCart(); markDirty(); renderGroups();
   toast(`${r.sku} now follows the project term`, { undo: true });
+}
+
+// Files bring rows in with the term written out. One whose term isn't the
+// file's was set to keep its own — unless the price list shows the file's
+// term wasn't available for it (then it was only the nearest one).
+function _keepTermOnImport(sku, fileTerm, prev) {
+  if (prev) return !!prev.keepTerm;
+  const t = skuTermOf(sku);
+  if (!t || t === 'DD' || t === fileTerm) return false;
+  const vs = _termIdx && _termIdx.get(_termKey(sku));
+  if (!vs) return true;
+  if (vs.size === 1) return false;
+  return fileTerm === 'DD' || vs.has(fileTerm);
+}
+
+// ── NOTIFICATIONS ────────────────────────────────────────────────────────────
+// The bell in the top bar lights up (with a count) when something needs the
+// user: no price list yet, or BOM part numbers the price list doesn't have.
+// renderGroups keeps _bomCheck current and calls updateNotifications().
+var _bomCheck = { noPrice: 0, first: null };
+var _notifStarted = false;
+const NT_ICON = {
+  tag: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.8 3.6v5.1l8.4 8.4 5.9-5.9-8.4-8.4H3.6a.8.8 0 0 0-.8.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.6" cy="7.4" r="1.3" fill="currentColor"/></svg>',
+  warn: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2l7.4 13H2.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14" r=".9" fill="currentColor"/></svg>',
+};
+function _notifItems() {
+  const out = [];
+  if (!_plBySku) {
+    out.push({ ic: 'red', icon: NT_ICON.tag, title: 'Add a price list',
+      text: 'FabricBOM needs Fortinet’s price list to show prices and totals, check part numbers and descriptions, and search it when you add parts. It stays on this device.',
+      acts: `<button type="button" class="tb-btn tb-primary tb-sm" onclick="closeNotif();pickPriceList()">Upload price list</button>` +
+            `<button type="button" class="ph-link" onclick="closeNotif();showSettings()">Open Settings</button>` });
+  } else if (_bomCheck.noPrice) {
+    const n = _bomCheck.noPrice;
+    out.push({ ic: 'amber', icon: NT_ICON.warn,
+      title: `${n} part number${n === 1 ? ' isn’t' : 's aren’t'} in the price list`,
+      text: `${n === 1 ? 'It has' : 'They have'} no price, so the totals leave ${n === 1 ? 'it' : 'them'} out. Check for a typo or an older part number${_bomCheck.first ? `, starting with ${h(_bomCheck.first.sku)}` : ''}.`,
+      acts: `<button type="button" class="tb-btn tb-sm" onclick="closeNotif();goToNoPrice()">Show ${n === 1 ? 'it' : 'the first one'}</button>` });
+  }
+  return out;
+}
+function updateNotifications() {
+  const btn = document.getElementById('notif-btn');
+  if (!btn) return;
+  const items = _notifItems();
+  const n = items.length;
+  btn.classList.toggle('has', n > 0);
+  const cnt = document.getElementById('notif-count');
+  cnt.hidden = !n;
+  cnt.textContent = n;
+  btn.setAttribute('aria-label', n ? `Notifications: ${n} new` : 'Notifications');
+  btn.title = n ? `Notifications (${n})` : 'Notifications';
+  document.getElementById('notif-list').innerHTML = n
+    ? items.map(it => `<div class="nt-item"><span class="nt-ic ${it.ic}">${it.icon}</span><div class="nt-body"><div class="nt-title">${it.title}</div><p>${it.text}</p><div class="nt-acts">${it.acts}</div></div></div>`).join('')
+    : '<div class="nt-empty">You’re all set. Nothing needs your attention.</div>';
+  document.querySelectorAll('[data-pl-prompt]').forEach(el => { el.hidden = !!_plBySku; });
+  // First check after the app opens: without a price list, open the panel once
+  // per browser session so a new user sees what to do first.
+  if (!_notifStarted) {
+    _notifStarted = true;
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('fabricbom_notif_seen'); sessionStorage.setItem('fabricbom_notif_seen', '1'); } catch(_) {}
+    if (!_plBySku && !seen) setTimeout(() => { if (!_plBySku) openNotif(); }, 700);
+  }
+}
+function toggleNotif(e) {
+  if (e) e.stopPropagation();
+  if (document.getElementById('notif-panel').hidden) openNotif(); else closeNotif(true);
+}
+function openNotif() {
+  closeAllMenus();
+  document.getElementById('notif-panel').hidden = false;
+  document.getElementById('notif-btn').setAttribute('aria-expanded', 'true');
+}
+function closeNotif(refocus) {
+  const panel = document.getElementById('notif-panel');
+  if (!panel || panel.hidden) return;
+  panel.hidden = true;
+  const btn = document.getElementById('notif-btn');
+  btn.setAttribute('aria-expanded', 'false');
+  if (refocus) btn.focus();
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#notif-panel') && !e.target.closest('#notif-btn')) closeNotif();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.getElementById('notif-panel').hidden) closeNotif(true);
+});
+
+// Jump to the first line item the price list doesn't have (opening its section).
+function goToNoPrice() {
+  const f = _bomCheck.first;
+  if (!f) return;
+  showPBV();
+  const idx = cart.findIndex(c => c.id === f.id);
+  for (let k = idx - 1; k >= 0; k--) {
+    if (cart[k]._type !== 'group') continue;
+    if (collapsedGroups.has(cart[k].id)) toggleGroupCollapse({ stopPropagation() {} }, cart[k].id);
+    break;
+  }
+  const el = _rowEl(f.id, f.i);
+  if (!el) return;
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  el.classList.remove('bi-flash'); void el.offsetWidth; el.classList.add('bi-flash');
+}
+
+// Upload a price list from anywhere (bell, prompts, BOM footer).
+function pickPriceList() { document.getElementById('pricing-file').click(); }
+function plDragOver(e) { e.preventDefault(); e.stopPropagation(); e.currentTarget.classList.add('over'); }
+function plDragLeave(e) { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove('over'); }
+function plDrop(e) {
+  e.preventDefault(); e.stopPropagation();
+  e.currentTarget.classList.remove('over');
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (f) handlePricingFile(f);
+}
+// A price list was added, replaced or removed: redraw what depends on it.
+async function onPricingChanged() {
+  renderPricingSection();
+  await renderGroups();
+  try {
+    await buildNav();
+    const q = document.getElementById('nav-search-input');
+    if (q && q.value) filterNav(q.value);
+  } catch(_) { /* nav rebuild is best effort */ }
 }
 
 // ── SAVED PROJECTS ────────────────────────────────────────────────────────────
@@ -3869,7 +4140,7 @@ function serializeBOM() {
     const rows = entry.rows.map(r =>
       r.section !== undefined
         ? { s: r.section }
-        : [r.sku || '', r.desc || '', r.qty ?? null, r.kind || '', r.note || '', r._kindOverride || '']
+        : [r.sku || '', r.desc || '', r.qty ?? null, r.kind || '', r.note || '', r._kindOverride || '', ...(r.keepTerm ? [1] : [])]
     );
     return { p: entry.product, l: entry.label, r: rows };
   });
@@ -3895,7 +4166,7 @@ function deserializeBOM(json) {
     }
     const rows = (item.r || []).map(r =>
       Array.isArray(r)
-        ? { sku: r[0]||'', desc: r[1]||'', qty: r[2] ?? undefined, kind: r[3]||'', note: r[4]||'', ...(r[5] ? {_kindOverride: r[5]} : {}) }
+        ? { sku: r[0]||'', desc: r[1]||'', qty: r[2] ?? undefined, kind: r[3]||'', note: r[4]||'', ...(r[5] ? {_kindOverride: r[5]} : {}), ...(r[6] ? {keepTerm: true} : {}) }
         : { section: r.s }
     );
     return { product: item.p || item.l || '', label: item.l || '', rows };
@@ -3974,7 +4245,7 @@ function backupProjects() {
         const rows = (entry.rows || []).map(r =>
           r.section !== undefined
             ? { s: r.section }
-            : [r.sku || '', r.desc || '', r.qty ?? null, r.kind || '', r.note || '', r._kindOverride || '']
+            : [r.sku || '', r.desc || '', r.qty ?? null, r.kind || '', r.note || '', r._kindOverride || '', ...(r.keepTerm ? [1] : [])]
         );
         return { p: entry.product, l: entry.label, r: rows };
       });
@@ -4016,7 +4287,7 @@ function exportCSV() {
     ['FabricBOM Project Export'],
     metaFields,
     [],
-    ['Product Group','Part Number','Description','Qty','Type','Notes'],
+    ['Product Group','Part Number','Description','Qty','Type','Notes','Term'],
   ];
   for (const entry of cart) {
     if (entry._type === 'group') {
@@ -4026,7 +4297,7 @@ function exportCSV() {
     rows.push([entry.label,'','','','','']);
     for (const r of rowsWithTerm(entry.rows)) {
       if (r.section!==undefined) rows.push(['',`--- ${r.section} ---`,'','','','']);
-      else rows.push(['',r.sku||'',r.desc||'',r.qty??'',(r._kindOverride !== undefined ? r._kindOverride : r.kind)||'',r.note||'']);
+      else rows.push(['',r.sku||'',r.desc||'',r.qty??'',(r._kindOverride !== undefined ? r._kindOverride : r.kind)||'',r.note||'',r.keepTerm ? 'keep' : '']);
     }
     rows.push([]);
   }
@@ -4046,11 +4317,7 @@ function exportCSV() {
 const KIND_LABELS = { req:'Required', mand:'Mandatory', opt:'Optional', inc:'Included', excl:'Excluded', attn:'Attention', note:'Note' };
 
 async function buildBOMTable() {
-  let priceMap = null;
-  try {
-    const pr = await getPricingIDB();
-    if (pr && pr.data && pr.data.rows && pr.data.rows.length) priceMap = new Map(pr.data.rows.map(r => [r['SKU'], r['Price']]));
-  } catch(_) { /* pricing unavailable */ }
+  const priceMap = (await loadPriceIndex()) ? { get: plPrice } : null;
   const header = ['Section','Heading','Sub-heading','Part Number','Description','Qty','Type','Notes'];
   if (priceMap) header.push('List Price','Extended');
   const rows = [];
@@ -4622,6 +4889,7 @@ function parseSpreadsheetImport(wb, fileKind) {
     const qn = qs === '' ? NaN : Number(qs);
     const row = { sku, desc, qty: isNaN(qn) ? undefined : qn, kind: '', note };
     const prev = pRows.get(label + '\u0001' + sku);
+    if (_keepTermOnImport(sku, term, prev)) row.keepTerm = true;
     const prevEff = prev ? (prev._kindOverride !== undefined ? prev._kindOverride : prev.kind) : undefined;
     if (prev && (t === 'attention' || _normCell(KIND_LABELS[prevEff]) === t)) {
       // Type unchanged (or an automatic "Attention" from a missing price):
@@ -4722,6 +4990,7 @@ function parseCSV(text) {
   // Parse all items in order (product groups and group headers interleaved)
   const items = [];
   let currentEntry = null;
+  const hasTermCol = !!(lines[3] && String(lines[3][6] || '').trim() === 'Term');
   for (let i=4; i<lines.length; i++) {
     const row = lines[i];
     if (!row || row.every(c=>!c.trim())) { currentEntry=null; continue; }
@@ -4746,7 +5015,9 @@ function parseCSV(text) {
       const qn = qty !== '' ? (isNaN(Number(qty)) ? qty : Number(qty)) : undefined;
       // Normalize SKU back to -DD so term substitution works after import
       const normSku = meta.term !== 'DD' ? sku.replace(new RegExp(`-${meta.term}$`, 'i'), '-DD') : sku;
-      currentEntry.rows.push({ sku: normSku, desc, qty:qn, kind, note });
+      // Rows set to keep their own term: the Term column says so; older files are inferred.
+      const keep = hasTermCol ? String(row[6] || '').trim() === 'keep' : _keepTermOnImport(normSku, meta.term);
+      currentEntry.rows.push({ sku: normSku, desc, qty:qn, kind, note, ...(keep ? { keepTerm: true } : {}) });
     }
   }
   const prodCount = items.filter(i=>!i._type).length;
@@ -5167,7 +5438,7 @@ async function clearScope(scope) {
     if (scope === 'pricing') {
       if (!confirm('Delete the saved pricelist? Saved projects will not be affected.')) return;
       await deletePricingIDB();
-      renderPricingSection();
+      onPricingChanged();
       toast('✓ Pricelist cleared');
     } else if (scope === 'saved') {
       if (!confirm('Delete ALL saved projects (including version history)?\n\nThis cannot be undone.')) return;
@@ -5498,6 +5769,7 @@ function pricingFileChosen(inp) { if(inp.files[0]) handlePricingFile(inp.files[0
 function handlePricingFile(file) {
   const el = document.getElementById('pricing-content');
   if (el) el.innerHTML = `<div style="padding:20px;text-align:center;font-size:13px;color:var(--c-text2);">Processing pricing data…</div>`;
+  toast('Reading the price list…');
   const isXlsx = /\.xlsx$/i.test(file.name);
   const reader = new FileReader();
   reader.onload = async ev => {
@@ -5514,8 +5786,8 @@ function handlePricingFile(file) {
     };
     try {
       await savePricingIDB(record);
-      toast(`✓ Pricing saved: "${parsed.name}"`);
-      renderPricingSection();
+      toast(`✓ Price list saved: "${parsed.name}" (${parsed.rows.length.toLocaleString()} part numbers)`);
+      onPricingChanged();
     } catch(e) {
       toast('⚠ Could not save pricing data: ' + e.message);
       renderPricingSection();
@@ -5534,7 +5806,7 @@ async function deletePricing() {
   try {
     await deletePricingIDB();
     toast('✓ Pricing data deleted');
-    renderPricingSection();
+    onPricingChanged();
   } catch(e) {
     toast('⚠ Could not delete pricing data: ' + e.message);
   }

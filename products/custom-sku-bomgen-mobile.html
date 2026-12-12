@@ -1108,7 +1108,13 @@ function generateBOM() {
     if (!sku)  { showErr(`sku-${id}`,  `err-sku-${id}`);  rowValid = false; }
     if (!desc) { showErr(`desc-${id}`, `err-desc-${id}`); rowValid = false; }
     if (!qty || qty < 1) { showErr(`qty-${id}`, ''); rowValid = false; }
-    if (rowValid) { rows.push({ sku, desc, qty, kind, note }); return; }
+    if (rowValid) {
+      // As-Is on a part number sold in several terms: the BOM keeps its term.
+      const ps = _rowPricingItems.get(+id);
+      const keep = !!(ps && !ps.normalized && _psTermOf(sku) && _psTermChoice(sku));
+      rows.push(keep ? { sku, desc, qty, kind, note, keepTerm: true } : { sku, desc, qty, kind, note });
+      return;
+    }
     valid = false;
     // A one-line row hides its fields — open it so the problem shows.
     if (card.classList.contains('is-compact') && (!sku || !desc)) _setCompact(+id, false);
@@ -1191,7 +1197,7 @@ function loadForEdit(data) {
       addSectionRow({ label: r.section });
     } else {
       const id = addSkuRow({ sku: r.sku, desc: r.desc, qty: r.qty, kind: r._kindOverride !== undefined ? r._kindOverride : (r.kind || 'req'), note: r.note || '' });
-      skuIds.push(id);
+      skuIds.push({ id, keep: !!r.keepTerm });
       // Complete rows open as one line each; anything missing stays open.
       if (r.sku && r.desc) _setCompact(id, true);
     }
@@ -1202,12 +1208,12 @@ function loadForEdit(data) {
   _prepReady.then(() => _restoreTermToggles(skuIds));
 }
 
-// Rows being edited show the term switch as they were saved: -DD when the row
-// follows the project term, As-Is when it keeps its own. Their text is left
-// alone until the user flips the switch.
-function _restoreTermToggles(ids) {
+// Rows being edited show the term switch as they were saved: As-Is when the
+// row was set to keep its own term, else -DD (the project's term). Their
+// description and notes are left alone until the user flips the switch.
+function _restoreTermToggles(list) {
   if (!_psIndex) return;
-  for (const id of ids) {
+  for (const { id, keep } of list) {
     const el = document.getElementById(`sku-${id}`);
     const sku = (el?.value || '').trim().toUpperCase();
     if (!sku) continue;
@@ -1220,8 +1226,9 @@ function _restoreTermToggles(ids) {
       continue;
     }
     const exact = g.variants.find(v => String(v.row.SKU || '').trim().toUpperCase() === sku);
-    const normalized = !exact;
+    const normalized = !(keep && exact);
     _rowPricingItems.set(id, { item: rowToAcItem((exact || _psPick(g)).row), normalized });
+    if (normalized && el.value.toUpperCase() !== g.nkey) { el.value = g.nkey; _syncRowTitle(id); }
     _showNormToggle(id, sku, true);
     _updateNormToggle(id, normalized);
   }
