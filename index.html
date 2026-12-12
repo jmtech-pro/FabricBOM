@@ -335,6 +335,11 @@
   .bi-main{min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:16px;}
   .bi .sk{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:#1A4E82;line-height:20px;white-space:normal;overflow-wrap:anywhere;}
   .bi-desc{font-size:14px;color:var(--pb-label);line-height:1.4;overflow-wrap:anywhere;}
+  .bi-term{font-size:13px;color:var(--pb-muted);line-height:1.4;}
+  .bi-term-sep{margin:0 6px;color:var(--pb-input);}
+  .bi-term-fix{border:none;background:none;padding:6px 0;margin:-6px 0;font:inherit;font-weight:600;color:var(--pb-link);cursor:pointer;}
+  .bi-term-fix:hover{text-decoration:underline;}
+  #pbv.bom-readonly .bi-term-sep,#pbv.bom-readonly .bi-term-fix{display:none;}
   .bi-note{font-size:13px;color:var(--pb-text);line-height:1.4;display:flex;gap:6px;align-items:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;}
   .bi-note svg{width:13px;height:13px;margin-top:3px;flex-shrink:0;color:var(--pb-muted);}
   .bi-m{display:none;}
@@ -732,6 +737,7 @@
     #sbar,#ro-banner,.kebab,.bgr-add,.bg-edit,.drag-handle,.row-grip,.bi-act,.bi-open,.bgr-toggle,.bi-head .bi-ic,
     #pi-edit-btn,#pi-expand-btn,.ph-term-wrap,#proj-info-card .lcb,.bi-note-ed,.bom-drop-sentinel{display:none!important;}
     .ph-term-print{display:inline!important;}
+    .bi-term{display:none!important;}
     .ph-notes-text{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;}
     .bg{break-inside:avoid;border-color:#CCD1DA;}
     .bom-group-row{break-after:avoid;}
@@ -2552,6 +2558,24 @@ document.addEventListener('click', e => {
 
 // ── RENDER ───────────────────────────────────────────────────────────────────
 const TERM_TEXT = {DD:'Co-term (-DD)', 12:'1-year term (-12)', 36:'3-year term (-36)', 60:'5-year term (-60)'};
+const TERM_WORD = {DD:'co-term', 12:'1-year term', 24:'2-year term', 36:'3-year term', 48:'4-year term', 60:'5-year term'};
+
+// Why a row didn't change with the project term, shown under its description:
+// the price list only sells it in one term, or it was set to keep its own.
+// The second gets a link to make it follow the project term instead.
+function _termNote(entryId, idx, stored, shown, pt) {
+  const st = skuTermOf(stored), dt = skuTermOf(shown);
+  if (!st || !dt || dt === pt) return '';
+  const fixed = fixedTermOf(stored);
+  if (fixed && dt === fixed) {
+    return `<span class="bi-term" title="The price list has this part number in one term only, so it stays as it is whatever the project term is">Only available as a ${TERM_WORD[fixed] || '-' + fixed}</span>`;
+  }
+  if (st === 'DD') return '';
+  const can = !_termIdx || pt === 'DD' || priceListHasTerm(stored, pt);
+  return `<span class="bi-term" title="This part number keeps its own term when the project term changes">Keeps its own ${TERM_WORD[st] || '-' + st}` +
+    (can ? `<span class="bi-term-sep" aria-hidden="true">·</span><button type="button" class="bi-term-fix" onclick="useProjectTerm(event,${entryId},${idx})">Use ${TERM_WORD[pt] || 'project term'}</button>` : '') +
+    `</span>`;
+}
 const BI_ICON = {
   grip: '<svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><circle cx="3" cy="3" r="1.2" fill="currentColor"/><circle cx="7" cy="3" r="1.2" fill="currentColor"/><circle cx="3" cy="7" r="1.2" fill="currentColor"/><circle cx="7" cy="7" r="1.2" fill="currentColor"/><circle cx="3" cy="11" r="1.2" fill="currentColor"/><circle cx="7" cy="11" r="1.2" fill="currentColor"/></svg>',
   dots: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg>',
@@ -2570,13 +2594,15 @@ function _plural(n, one, many) { return `${n.toLocaleString()} ${n === 1 ? one :
 async function renderGroups() {
   updateClipUI();
   updateTermUI();
+  const term = getCurrentTerm();
   let priceMap = null;
   try {
     const pricingRaw = await getPricingIDB();
     if (pricingRaw && pricingRaw.data && pricingRaw.data.rows && pricingRaw.data.rows.length) {
       priceMap = new Map(pricingRaw.data.rows.map(r => [r['SKU'], r['Price']]));
     }
-  } catch(e) { /* pricing unavailable */ }
+    _buildTermIdx(priceMap ? pricingRaw.data.rows : null);
+  } catch(e) { /* pricing unavailable */ _buildTermIdx(null); }
   const hasPricing = priceMap !== null;
   _hasPricingData = hasPricing;
   const c = document.getElementById('bgc');
@@ -2654,10 +2680,12 @@ async function renderGroups() {
     const qtyTxt = typeof r.qty === 'number' ? r.qty.toLocaleString() : '—';
     const mText = hasPricing && !isNaN(unit) ? `${qtyTxt} × ${fmtMoney(unit)}` : `Qty ${qtyTxt}`;
     const tag = kind && kind !== 'req' && kind !== 'note' && KIND_LABELS[kind] ? `<span class="bi-tag${kcls}">${KIND_LABELS[kind]}</span>` : '';
+    const termNote = _termNote(entry.id, i, entry.rows[i] && entry.rows[i].sku, r.sku, term);
     return `<div class="bi${kcls}${excl ? ' is-excl' : ''}" data-ridx="${i}" onclick="rowTap(event,${entry.id},${i})">` +
       `<span class="bi-grip">${gripBtn(entry.id, i, r.sku || 'line item')}</span>` +
       `<div class="bi-main"><span class="sk">${h(r.sku || '')}</span>` +
         (r.desc ? `<span class="bi-desc">${h(r.desc)}</span>` : '') +
+        termNote +
         `<span class="bi-m"><span>${mText}</span>${tag}</span>` +
         (r.note ? `<span class="bi-note">${BI_ICON.note}<span>${h(r.note)}</span></span>` : '') +
       `</div>` +
@@ -2756,7 +2784,6 @@ async function renderGroups() {
     if (st.hasOpt) gHasOpt = true;
   }
   const prodCount = stats.size;
-  const term = getCurrentTerm();
   document.getElementById('bf-counts').innerHTML =
     `${_plural(prodCount, 'product')} · ${_plural(totL, 'line item')} · ${totQ.toLocaleString()} units/licenses · ` +
     `<span class="${term === 'DD' ? 'bf-warn' : ''}">${TERM_TEXT[term] || term}</span>`;
@@ -3109,9 +3136,10 @@ function updateTermUI() {
   if (!sel) return;
   const t = sel.value;
   sel.classList.toggle('term-warn', t === 'DD');
-  sel.title = t === 'DD'
+  sel.title = (t === 'DD'
     ? 'Co-term: part numbers keep the -DD suffix. Choose a term to replace it on every part number in this BOM.'
-    : `Every -DD part number in this BOM uses the -${t} suffix instead`;
+    : `Part numbers ending in -DD use -${t} instead.`) +
+    ' Part numbers the price list sells in one term only, and ones set to keep their own term, stay as they are.';
   const p = document.getElementById('ph-term-print');
   if (p) p.textContent = TERM_TEXT[t] || t;
 }
@@ -3504,9 +3532,54 @@ function getCurrentTerm() {
   return document.getElementById('pi-term').value; // 'DD', '12', '36', or '60'
 }
 
+// Which terms the loaded price list has each part number in, keyed by its -DD
+// form: 'FC-10-X-02-DD' → Set {'12','36','60'}. Built by renderGroups; null
+// without a price list. A part number the list has in just one term (some are
+// only sold as -12) keeps that term whatever the project term is.
+const SKU_TERM_RE = /-(12|24|36|48|60|DD)$/i;
+let _termIdx = null, _termIdxSig = '';
+function _termKey(sku) { return String(sku || '').trim().toUpperCase().replace(SKU_TERM_RE, '-DD'); }
+function skuTermOf(sku) { const m = SKU_TERM_RE.exec(String(sku || '').trim()); return m ? m[1].toUpperCase() : ''; }
+function _buildTermIdx(rows) {
+  if (!rows || !rows.length) { _termIdx = null; _termIdxSig = ''; return; }
+  const sig = `${rows.length}|${rows[0] && rows[0].SKU}|${rows[rows.length - 1] && rows[rows.length - 1].SKU}`;
+  if (sig === _termIdxSig) return;
+  _termIdxSig = sig;
+  const idx = new Map();
+  for (const r of rows) {
+    const t = skuTermOf(r.SKU);
+    if (!t) continue;
+    const k = _termKey(r.SKU);
+    let s = idx.get(k);
+    if (!s) idx.set(k, s = new Set());
+    s.add(t);
+  }
+  // Only trust "sold in one term" from a full price list. A partial one (say,
+  // only the 3-year part numbers) would otherwise pin everything to one term.
+  let multi = 0;
+  for (const s of idx.values()) if (s.size > 1) multi++;
+  _termIdx = idx.size && multi * 2 >= idx.size ? idx : null;
+}
+// The one term the price list sells this part number in, or '' when it has
+// several (or none, or there's no price list).
+function fixedTermOf(sku) {
+  if (!_termIdx || !skuTermOf(sku)) return '';
+  const s = _termIdx.get(_termKey(sku));
+  if (!s || s.size !== 1) return '';
+  const [t] = s;
+  return t === 'DD' ? '' : t;
+}
+// Does the price list have this part number in the given term?
+function priceListHasTerm(sku, term) {
+  const s = _termIdx && _termIdx.get(_termKey(sku));
+  return !!(s && s.has(String(term)));
+}
+
 function applyTermToSku(sku, term) {
-  if (!sku || term === 'DD') return sku;
-  // Replace trailing -DD (case-insensitive, word-boundary aware)
+  if (!sku || !/-DD$/i.test(String(sku))) return sku;
+  const fixed = fixedTermOf(sku);
+  if (fixed) return String(sku).replace(/-DD$/i, `-${fixed}`);
+  if (term === 'DD') return sku;
   return String(sku).replace(/-DD$/i, `-${term}`);
 }
 
@@ -3514,14 +3587,28 @@ function applyTerm() {
   renderGroups(); // re-render with new term applied
 }
 
-// Wrap rows with term substitution applied
+// Wrap rows with term substitution applied (row indices are preserved)
 function rowsWithTerm(rows) {
   const term = getCurrentTerm();
-  if (term === 'DD') return rows;
+  if (term === 'DD' && !_termIdx) return rows;
   return rows.map(r => {
     if (r.section !== undefined) return r;
     return { ...r, sku: applyTermToSku(r.sku, term) };
   });
+}
+
+// A row that keeps its own term (e.g. -12 in a 3-year BOM): switch it to -DD so
+// it follows the project term. A "N Year(s)" in the description goes too.
+function useProjectTerm(ev, entryId, idx) {
+  if (ev) ev.stopPropagation();
+  if (isReadOnly()) return;
+  const entry = cart.find(e => e.id === entryId);
+  const r = entry && entry.rows && entry.rows[idx];
+  if (!r || !r.sku || !skuTermOf(r.sku)) return;
+  r.sku = String(r.sku).trim().replace(SKU_TERM_RE, '-DD');
+  if (r.desc) r.desc = r.desc.replace(/\b\d+\s+[Yy]ears?\s+/g, '');
+  saveCart(); markDirty(); renderGroups();
+  toast(`${r.sku} now follows the project term`, { undo: true });
 }
 
 // ── SAVED PROJECTS ────────────────────────────────────────────────────────────

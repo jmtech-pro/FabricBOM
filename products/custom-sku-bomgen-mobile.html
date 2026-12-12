@@ -367,6 +367,8 @@ input.sku-input::placeholder { font-family: 'Segoe UI', 'Helvetica Neue', Arial,
   cursor: pointer; font-size: 11px; font-weight: 700; color: var(--forti-text-secondary);
 }
 .norm-toggle-btn.nt-active { background: var(--forti-info-bg); color: var(--forti-info-text); border-color: var(--forti-info-border); }
+.norm-toggle.is-fixed .norm-toggle-btn { display: none; }
+.norm-toggle.is-fixed .norm-toggle-label { font-weight: 500; }
 
 /* One-line (compact) row */
 .sku-row-card.is-compact {
@@ -1169,8 +1171,9 @@ function resetForm(skipSeed) {
   _pasteReset();
   updateRowCountBadge();
   window.scrollTo(0, 0);
-  _prepareMode(!skipSeed);
+  _prepReady = _prepareMode(!skipSeed);
 }
+let _prepReady = Promise.resolve();
 
 // ─────────────────────────────────────────────
 //  loadForEdit — called by parent window to pre-populate for editing
@@ -1181,12 +1184,14 @@ function loadForEdit(data) {
   document.getElementById('f-group-name').value = label || '';
   _isEditing = true;
 
+  const skuIds = [];
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     if (r.section !== undefined) {
       addSectionRow({ label: r.section });
     } else {
       const id = addSkuRow({ sku: r.sku, desc: r.desc, qty: r.qty, kind: r._kindOverride !== undefined ? r._kindOverride : (r.kind || 'req'), note: r.note || '' });
+      skuIds.push(id);
       // Complete rows open as one line each; anything missing stays open.
       if (r.sku && r.desc) _setCompact(id, true);
     }
@@ -1194,6 +1199,32 @@ function loadForEdit(data) {
 
   document.getElementById('page-title').textContent = 'Edit part numbers';
   updateRowCountBadge();
+  _prepReady.then(() => _restoreTermToggles(skuIds));
+}
+
+// Rows being edited show the term switch as they were saved: -DD when the row
+// follows the project term, As-Is when it keeps its own. Their text is left
+// alone until the user flips the switch.
+function _restoreTermToggles(ids) {
+  if (!_psIndex) return;
+  for (const id of ids) {
+    const el = document.getElementById(`sku-${id}`);
+    const sku = (el?.value || '').trim().toUpperCase();
+    if (!sku) continue;
+    const g = _psBySku.get(sku) || _psByNKey.get(sku);
+    if (!g) continue;
+    if (!g.choice) {
+      // Sold in one term only. An older BOM may have saved it as -DD.
+      if (el.value.toUpperCase() !== g.key) { el.value = g.key; _syncRowTitle(id); }
+      _showNormToggle(id, g.key, false);
+      continue;
+    }
+    const exact = g.variants.find(v => String(v.row.SKU || '').trim().toUpperCase() === sku);
+    const normalized = !exact;
+    _rowPricingItems.set(id, { item: rowToAcItem((exact || _psPick(g)).row), normalized });
+    _showNormToggle(id, sku, true);
+    _updateNormToggle(id, normalized);
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -1397,23 +1428,34 @@ function normalizeDesc(desc)    { return desc.replace(/\b\d+\s+[Yy]ears?\s+/g, '
 // ─────────────────────────────────────────────
 const _rowPricingItems = new Map();
 
+// A part number from the price list becomes -DD (so the BOM applies the
+// project's term) only when the price list has it in more than one term.
+// One sold in a single term (e.g. only -12) keeps its own suffix.
 function fillRowFromPricing(id, item) {
-  _rowPricingItems.set(id, { item, normalized: true });
-  applyPricingToRow(id);
-  _showNormToggle(id);
+  const choice = _psTermChoice(item.sku);
+  _rowPricingItems.set(id, { item, normalized: choice });
+  applyPricingToRow(id, true);
+  _showNormToggle(id, item.sku, choice);
+  _updateNormToggle(id, choice);
   clearRowErr(id);
 }
 
-function applyPricingToRow(id) {
+// Fill the row from the price list. On a later -DD / As-Is switch, the
+// description and notes change only if they still read as the price list
+// had them, so text the user typed is kept.
+function applyPricingToRow(id, fresh) {
   const state = _rowPricingItems.get(id);
   if (!state) return;
   const { item, normalized } = state;
   const skuEl = document.getElementById(`sku-${id}`);
   if (skuEl)   skuEl.value = normalized ? normalizeSkuTerm(item.sku).toUpperCase() : item.sku.toUpperCase();
-  const descEl = document.getElementById(`desc-${id}`);
-  if (descEl)  descEl.value = normalized ? normalizeDesc(item.desc1) : item.desc1;
-  const notesEl = document.getElementById(`notes-${id}`);
-  if (notesEl) notesEl.value = normalized ? normalizeDesc(item.desc2) : item.desc2;
+  const fill = (el, text) => {
+    if (!el) return;
+    const cur = el.value.trim();
+    if (fresh || !cur || cur === text.trim() || cur === normalizeDesc(text).trim()) el.value = normalized ? normalizeDesc(text) : text;
+  };
+  fill(document.getElementById(`desc-${id}`), item.desc1);
+  fill(document.getElementById(`notes-${id}`), item.desc2);
   _syncRowTitle(id);
 }
 
@@ -1426,10 +1468,17 @@ function setRowNormalized(id, normalized) {
   clearRowErr(id);
 }
 
-function _showNormToggle(id) {
+// The -DD / As-Is switch shows only when there's a choice to make. A part
+// number sold in one term says so instead; one with no term shows nothing.
+function _showNormToggle(id, sku, choice) {
   const el = document.getElementById(`norm-toggle-${id}`);
-  if (el) el.style.display = 'flex';
-  _updateNormToggle(id, true);
+  if (!el) return;
+  const t = _psTermOf(sku);
+  el.classList.toggle('is-fixed', !choice);
+  el.style.display = (choice || t) ? 'flex' : 'none';
+  const lbl = el.querySelector('.norm-toggle-label');
+  if (lbl) lbl.textContent = choice ? 'Term:' : `Term: ${_TERM_WORDS[t] || t} only`;
+  el.title = choice ? '' : 'The price list has this part number in one term only, so it keeps it whatever the project term is';
 }
 
 function _updateNormToggle(id, normalized) {
@@ -1576,6 +1625,9 @@ function collectTerms(n, out=[]) {
 function _psTermOf(sku) { const m = /-(12|24|36|48|60)$/i.exec(sku || ''); return m ? m[1] : ''; }
 
 // One entry per part number after term normalization, with every term version kept.
+// `nkey` is the -DD form; `key` is what gets added: the -DD form when the price
+// list has the part number in more than one term (`choice`), else its own SKU.
+let _psByNKey = null, _psBySku = null;
 function _psBuildIndex(rows) {
   const byKey = new Map();
   for (const r of rows) {
@@ -1584,14 +1636,37 @@ function _psBuildIndex(rows) {
     const key = normalizeSkuTerm(sku).toUpperCase();
     let g = byKey.get(key);
     if (!g) {
-      g = { key, desc: normalizeDesc(r['Description #1'] || ''), family: r['Product Family Group'] || '',
+      g = { key, nkey: key, desc: r['Description #1'] || '', family: r['Product Family Group'] || '',
             type: r['Product Type'] || '', text: key.toLowerCase(), variants: [] };
       byKey.set(key, g);
     }
     g.variants.push({ row: r, term: _psTermOf(sku) });
     g.text += '\0' + PS_FIELDS.map(f => String(r[f] || '').toLowerCase()).join('\0');
   }
-  return [...byKey.values()];
+  const out = [...byKey.values()];
+  // Only trust "sold in one term" from a full price list (at least half its
+  // subscriptions come in several terms). With a partial list, every part
+  // number with a term suffix becomes -DD, as before.
+  const termed = out.filter(g => g.variants.some(v => v.term));
+  const full = termed.filter(g => new Set(g.variants.map(v => v.term)).size > 1).length * 2 >= termed.length;
+  _psBySku = new Map();
+  for (const g of out) {
+    const terms = new Set(g.variants.map(v => v.term));
+    g.choice = full ? terms.size > 1 : [...terms].some(Boolean);
+    if (g.choice) g.desc = normalizeDesc(g.desc);
+    else g.key = String(g.variants[0].row.SKU || '').trim().toUpperCase();
+    for (const v of g.variants) _psBySku.set(String(v.row.SKU || '').trim().toUpperCase(), g);
+  }
+  _psByNKey = new Map(out.map(g => [g.nkey, g]));
+  return out;
+}
+
+// Does the price list have this part number in more than one term? (No index
+// yet: assume yes, the old behaviour.)
+function _psTermChoice(sku) {
+  if (!_psByNKey) return true;
+  const g = _psByNKey.get(normalizeSkuTerm(String(sku || '')).toUpperCase());
+  return g ? g.choice : true;
 }
 
 function _psFillSelect(sel, values, allLabel) {
@@ -1801,7 +1876,7 @@ async function _prepareMode(seed) {
   document.getElementById('find-head').classList.toggle('no-pricing', !has);
   _renderEmptyText(has);
   if (!has) {
-    _psIndex = null; _psSig = '';
+    _psIndex = null; _psSig = ''; _psByNKey = null; _psBySku = null;
     document.getElementById('ps-results').innerHTML = '';
     document.getElementById('ps-more').style.display = 'none';
     _setPasteLabel();
@@ -1947,7 +2022,7 @@ function _pasteAdd() {
     return;
   }
   // The same part number twice (or as -12 and -36 of one subscription) becomes one row.
-  const byKey = _psIndex ? new Map(_psIndex.map(g => [g.key, g])) : null;
+  const byKey = _psIndex ? _psByNKey : null;
   const merged = new Map();
   for (const it of items) {
     const g  = byKey ? byKey.get(normalizeSkuTerm(it.sku).toUpperCase()) : null;
@@ -1972,7 +2047,7 @@ function _pasteAdd() {
   if (!byKey && found.some(m => !m.desc)) msg += ' Fill in any missing descriptions before adding to the BOM.';
   // Term suffixes became -DD; say so when they don't match the project's term.
   const projTerm = _psProjectTerm();
-  const pasted = new Set(found.filter(m => m.g).flatMap(m => [...m.terms]).filter(Boolean));
+  const pasted = new Set(found.filter(m => m.g && m.g.choice).flatMap(m => [...m.terms]).filter(Boolean));
   if (pasted.size && [...pasted].some(t => t !== projTerm)) {
     msg += ` Term suffixes (${[...pasted].map(t => '-' + t).join(', ')}) became -DD, so the project's term (${_TERM_WORDS[projTerm] || projTerm}) applies; pick As-Is on a row to keep its own.`;
   }
@@ -2032,7 +2107,7 @@ function _pasteReset() {
 // ─────────────────────────────────────────────
 //  Init
 // ─────────────────────────────────────────────
-_prepareMode(true);
+_prepReady = _prepareMode(true);
 </script>
 </body>
 </html>
