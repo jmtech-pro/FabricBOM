@@ -108,7 +108,8 @@
   #main{display:flex;flex:1;overflow:hidden;}
 
   /* SIDEBAR */
-  #sidebar{width:240px;background:var(--forti-sidebar);border-right:1px solid var(--forti-border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;overflow-x:hidden;overflow-anchor:none;transition:width .25s ease,border .25s ease;}
+  /* The sidebar's dark background needs brighter grays than the rest of the app to stay readable */
+  #sidebar{--forti-text-secondary:#B3BBCB;--forti-text-muted:#9199AD;width:240px;background:var(--forti-sidebar);border-right:1px solid var(--forti-border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;overflow-x:hidden;overflow-anchor:none;transition:width .25s ease,border .25s ease;}
   #sidebar::-webkit-scrollbar{width:4px;}
   #sidebar::-webkit-scrollbar-thumb{background:var(--forti-border);border-radius:2px;}
   #sidebar > *{flex-shrink:0;}
@@ -119,7 +120,7 @@
   .ni.active{background:var(--forti-sidebar-active);border-left-color:var(--forti-red);}
   .ni.proj{border-left-color:transparent;}
   .ni.proj.live{border-left-color:#F7941D;}
-  .ni-icon{width:18px;height:18px;flex-shrink:0;opacity:.7;object-fit:contain;}
+  .ni-icon{width:18px;height:18px;flex-shrink:0;opacity:.85;object-fit:contain;}
   .ni.active .ni-icon,.ni.proj .ni-icon{opacity:1;}
   .ni-label{font-size:13px;color:var(--forti-text-secondary);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ni.active .ni-label,.ni.proj .ni-label{color:var(--forti-text-primary);font-weight:500;}
@@ -246,7 +247,7 @@
   .ng.closed .ng-chev{transform:rotate(-90deg);}
   .ng.closed .ng-b{display:none;}
   .ng-b{padding-bottom:8px;}
-  .ng-b .nsl{padding:10px 16px 4px;font-size:9.5px;color:#4E5669;}
+  .ng-b .nsl{padding:10px 16px 4px;font-size:9.5px;color:#848DA2;}
   #sidebar.searching .ng.closed .ng-b{display:block;}
   #sidebar.searching .ng.closed .ng-chev{transform:none;}
   #sidebar.searching .ng.nomatch{display:none;}
