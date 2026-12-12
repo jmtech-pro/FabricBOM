@@ -38,13 +38,14 @@ FabricBOM is a single-page hub (`index.html`) that loads per-product configurato
 
 - All SKUs use a `-DD` placeholder for the term suffix; the hub substitutes `-12` / `-36` / `-60` based on `#pi-term`, in the BOM view and every export. With a full price list loaded, a SKU only moves to a term the price list has: a part number sold in one term keeps it, one without the chosen term uses the nearest available term, and explicit-suffix rows follow the term too unless marked to keep their own (As-Is, saved as `keepTerm`). Without a price list, explicit suffixes are left alone
 - With a price list loaded, line descriptions shown and exported come from the price list (setting `priceListDescriptions`, default on); the stored description is not changed
-- The bell (`#notif-btn`) in the top bar lists notifications: no price list loaded, or BOM part numbers missing from the price list. A promo link (`NOTIF_PROMO` in index.html) is pinned to the bottom of its panel; it lights the bell with a dot until dismissed, and a new promo id lights it again
+- Several price lists can be loaded. The newest by effective date (from the file, else the file name, else the upload date) is stored in full under the IndexedDB key `pricing` and used everywhere; earlier lists are kept as compact history (`pricing_hist_index`, `pricing_hist:<id>`: sorted part numbers, prices, descriptions). The part number card shows a price history chart under *All details*, the "What changed" dialog (`#plc`, `openPlChanges()`) lists prices up / down, new and removed part numbers, and a BOM line dropped from the newest list says which list removed it and its last price
+- The bell (`#notif-btn`) in the top bar lists notifications: no price list loaded, BOM part numbers missing from the price list, a price list in use that took effect over 90 days ago (snoozable for a week), and what changed in a newly added price list. A promo link (`NOTIF_PROMO` in index.html) is pinned to the bottom of its panel; it lights the bell with a dot until dismissed, and a new promo id lights it again
 - Item classification kinds: `req` (Required), `mand` (Mandatory), `opt` (Optional), `inc` (Included), `excl` (Excluded), `attn` (Attention — auto-flagged when a SKU has no price match)
 - Saved projects, version history, and uploaded price lists live in IndexedDB; nothing is ever sent to a server
 - The `.fbom` export format is the canonical save/share file — round-trips a full project including metadata, sections, products, line items, and notes
 
 ## What this app is not
 
-- Not a real-time pricing source — prices come from a user-uploaded Fortinet CSV/XLSX price list
+- Not a real-time pricing source — prices come from user-uploaded Fortinet CSV/XLSX price lists
 - Not officially endorsed by Fortinet — always validate against official ordering guides
 - Not a multi-user system — there is no backend, no accounts, no sync; sharing happens via `.fbom` files or URL

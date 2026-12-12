@@ -762,14 +762,14 @@
           <details class="qa" open>
             <summary>Where do I go to upload my pricing file?</summary>
             <div class="qa-body">
-              <p>Until a price list is loaded, there's an <strong>Upload price list</strong> button on the welcome screen, on an empty BOM, under the BOM's total, and in the notifications bell at the top right. In the sidebar, <strong>Part numbers &amp; pricing</strong> shows <strong>Add a price list</strong> until one is loaded, and <strong>Price list</strong> afterwards, which opens the <strong>Pricing</strong> section of <strong>Settings</strong>, where you replace or remove it.</p>
+              <p>Until a price list is loaded, there's an <strong>Upload price list</strong> button on the welcome screen, on an empty BOM, under the BOM's total, and in the notifications bell at the top right. In the sidebar, <strong>Part numbers &amp; pricing</strong> shows <strong>Add a price list</strong> until one is loaded, and <strong>Price list</strong> afterwards, which opens the <strong>Pricing</strong> section of <strong>Settings</strong>, where you add newer (or older) price lists and delete ones you no longer need.</p>
             </div>
           </details>
 
           <details class="qa" open>
             <summary>How do I upload the pricing file?</summary>
             <div class="qa-body">
-              <p>Tap <strong>Upload price list</strong> and pick the file, or drag and drop the file onto the <strong>Add a price list</strong> box (on a computer). In <strong>Settings ▸ Pricing</strong> there is also an upload area (a dashed box with a "+" icon) that works the same way.</p>
+              <p>Tap <strong>Upload price list</strong> and pick the file, or drag and drop the file onto the <strong>Add a price list</strong> box (on a computer). In <strong>Settings ▸ Pricing</strong> there is also an upload area (<strong>+ Add a price list</strong> once you have one) that works the same way. You can pick or drop several files at once.</p>
             </div>
           </details>
 
@@ -797,6 +797,47 @@
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="5" stroke="currentColor" stroke-width="1"/><path d="M5.5 3.5v3M5.5 8v.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
                 Click to view full size
               </div>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>Can I keep more than one price list?</summary>
+            <div class="qa-body">
+              <p>Yes. Each price list you upload is kept, and FabricBOM always uses the <strong>newest</strong> one for the BOM, Search price list and Pricing &amp; Quotes. "Newest" goes by the effective date in the file, or in the file name, or failing both the day you uploaded it. Uploading an older list adds it to your price history without changing the one in use.</p>
+              <ul>
+                <li><strong>Earlier price lists</strong> keep only the part number, price and description, so they take little space. They're listed under the one in use in <strong>Settings ▸ Pricing</strong>, each with a <strong>Delete</strong> button.</li>
+                <li>Uploading the <strong>same list again</strong> replaces it rather than adding a copy.</li>
+                <li>If a new file looks like a <strong>different region or currency</strong> (a different name after the "|", few part numbers in common, or prices far apart), FabricBOM asks first. Choosing OK replaces all your price lists with it, so prices in different currencies are never compared.</li>
+                <li>Deleting the list in use switches to the next newest. Only part numbers, prices and descriptions were kept for that one, so a note asks you to upload its file again if you need the other columns.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How do I see how a part number's price changed?</summary>
+            <div class="qa-body">
+              <p>Open its card from Search price list or the sidebar search. With two or more price lists loaded, a line under the descriptions shows the change since the previous list, such as <em>▲ 4.0% since the Mar 2, 2026 list</em>. Tap it, or open <strong>All details</strong>, for the price history chart:</p>
+              <ul>
+                <li>One point per price list. Hover or tap a point for its price and the percentage change from then to today; on a keyboard, the arrow keys move between points.</li>
+                <li>The line is smoothed, but it never goes above or below the real prices.</li>
+                <li>A dashed <em>New</em> marker shows where the part number first appeared. That means first among the price lists you've loaded, so add older lists to look further back.</li>
+                <li>For a subscription, tap 1 yr, 3 yr or 5 yr above the chart to see that term.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How do I see everything that changed in a new price list?</summary>
+            <div class="qa-body">
+              <p>After you add a newer price list, the bell shows <strong>What changed in the … price list</strong> with the counts, and <strong>Settings ▸ Pricing</strong> has a <strong>What changed since …</strong> button. Both open a list with four tabs: <strong>Prices up</strong> (largest change first), <strong>Prices down</strong>, <strong>New</strong> and <strong>Removed</strong>. Type in the box to filter, and tap a part number to open its card.</p>
+              <p>If a BOM line's part number was dropped from the newest list, the line says so, for example <em>Removed in the Nov 2, 2026 price list · last price $1,295.00</em>.</p>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>Why does FabricBOM say my price list is over 90 days old?</summary>
+            <div class="qa-body">
+              <p>Fortinet publishes new price lists regularly. Once the list in use took effect more than 90 days ago, the bell and <strong>Settings ▸ Pricing</strong> suggest getting a newer one, and the sidebar marks it <em>90+ days old</em>. Upload the new list and the notice goes away; <strong>Remind me next week</strong> hides it for seven days.</p>
             </div>
           </details>
 
