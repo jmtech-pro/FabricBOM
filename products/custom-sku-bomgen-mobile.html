@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Custom SKU — FortiBOM</title>
+<title>Add part numbers — FabricBOM</title>
 <style>
 :root {
   --forti-red:            #EE3124;
@@ -13,544 +13,413 @@
   --forti-text:           #2A2F3A;
   --forti-text-secondary: #6B7589;
   --forti-text-muted:     #9BA5BA;
-  --forti-section-header: #F7F9FC;
   --forti-input-border:   #C8CDD9;
-  --forti-table-head:     #EEF1F6;
-  --forti-table-stripe:   #F7F9FC;
   --forti-info-bg:        #EEF3FF;
   --forti-info-border:    #B8CBF5;
   --forti-info-text:      #3557A5;
   --forti-warn-bg:        #FFF8EE;
   --forti-warn-border:    #F5D9A0;
   --forti-warn-text:      #8A5800;
+  --label:                #4A5168;   /* field labels: darker than secondary text */
+  --link:                 #C0392B;   /* text buttons: 5.4:1 on white */
+  --link-hover:           #962D22;
+  --line:                 #E6E9EF;   /* hairlines between results */
+  --row-bg:               #F4F6F9;   /* list rows and the paste panel */
+  --green:                #2E7D32;
+  --search-border:        #9AA3B5;   /* strong enough to read as "type here" */
   --radius:               6px;
-  --page-pad:             16px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 body {
   font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   color: var(--forti-text);
-  background: var(--forti-bg);
-  /* bottom pad ensures content clears the sticky action bar */
-  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  background: var(--forti-white);
+  /* bottom pad keeps content clear of the fixed action bar */
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
-/* ── Popover mode ── */
-/* When embedded in an iframe, body gets .popover-mode via JS */
-body.popover-mode {
-  background: var(--forti-white);
-  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+.vh {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
-/* In the dialog the optional group name doesn't deserve a whole card — collapse
-   it to a single compact row so the space goes to the SKU rows instead. */
-body.popover-mode #group-card .card-header { display: none; }
-body.popover-mode #group-card .card-body { padding: 10px 14px; }
-body.popover-mode .page-header {
-  border-bottom: 1px solid var(--forti-border);
-  background: var(--forti-white);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  padding: 10px var(--page-pad);
-  margin-bottom: 0;
+button:focus-visible, select:focus-visible, .link:focus-visible {
+  outline: 2px solid var(--forti-red); outline-offset: 2px;
 }
-body.popover-mode .page-header .page-title { font-size: 14px; }
-body.popover-mode .page-header .page-subtitle { display: none; }
-body.popover-mode .page-icon { width: 32px; height: 32px; }
-body.popover-mode .page-icon svg { width: 18px; height: 18px; }
-body.popover-mode .info-callout { display: none; }
-body.popover-mode .content-wrap { padding-top: 12px; }
-/* Close button shown only in popover */
-.popover-close {
-  display: none;
-  margin-left: auto;
-  background: none;
-  border: none;
-  font-size: 20px;
-  color: var(--forti-text-muted);
-  cursor: pointer;
-  padding: 4px 6px;
-  border-radius: 4px;
-  line-height: 1;
-}
-.popover-close:hover { background: var(--forti-bg); color: var(--forti-text); }
-body.popover-mode .popover-close { display: flex; align-items: center; }
 
-/* ── Page Header ── */
+/* ── Header ── */
 .page-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: var(--page-pad);
-  margin-bottom: 4px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--forti-border);
+  background: var(--forti-white);
 }
+body.popover-mode .page-header { position: sticky; top: 0; z-index: 50; }
 .page-icon {
-  width: 40px; height: 40px;
+  width: 32px; height: 32px;
   background: var(--forti-red);
   border-radius: var(--radius);
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-.page-icon svg { width: 22px; height: 22px; fill: white; }
-.page-title { font-size: 17px; font-weight: 700; color: var(--forti-text); line-height: 1.2; }
-.page-subtitle { font-size: 11px; color: var(--forti-text-muted); margin-top: 2px; }
+.page-icon svg { width: 18px; height: 18px; }
+.page-title { font-size: 16px; font-weight: 700; line-height: 1.2; flex: 1; min-width: 0; }
+.popover-close {
+  display: none;
+  width: 44px; height: 44px;
+  border: none; background: none; border-radius: var(--radius);
+  color: var(--forti-text-secondary);
+  align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+}
+.popover-close svg { width: 18px; height: 18px; }
+.popover-close:hover { background: var(--row-bg); color: var(--forti-text); }
+body.popover-mode .popover-close { display: flex; }
 
-/* ── Content wrap ── */
+/* ── Content ── */
 .content-wrap {
-  padding: 0 var(--page-pad);
+  padding: 24px 24px 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 26px;
   max-width: 1120px;
   margin: 0 auto;
   width: 100%;
 }
 
-/* ── Info callout ── */
+/* Standalone page only — the dialog doesn't need the explanation. */
 .info-callout {
   background: var(--forti-info-bg);
   border: 1px solid var(--forti-info-border);
   color: var(--forti-info-text);
   border-radius: var(--radius);
   padding: 10px 13px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
-  display: flex;
-  gap: 8px;
 }
-.info-callout code {
-  background: rgba(53,87,165,.1);
-  padding: 1px 4px;
-  border-radius: 3px;
-  font-family: 'Courier New', monospace;
-  font-size: 11px;
-}
+.info-callout code { font-family: 'Courier New', monospace; font-size: 12px; }
+body.popover-mode .info-callout { display: none; }
 
-/* ── Cards ── */
-.card {
-  background: var(--forti-white);
-  border: 1px solid var(--forti-border);
+/* Text buttons, styled as links */
+.link {
+  background: none; border: none; padding: 0;
+  font: inherit; font-weight: 600; color: var(--link);
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.link:hover { color: var(--link-hover); text-decoration: underline; }
+.link.inline { display: inline; }
+.link svg { flex-shrink: 0; }
+
+/* ── Buttons ── */
+.btn {
+  height: 40px;
+  padding: 0 20px;
   border-radius: var(--radius);
-  overflow: hidden;
-}
-.card-header {
-  background: var(--forti-section-header);
-  border-bottom: 1px solid var(--forti-border);
-  padding: 9px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.card-header-title {
-  font-size: 11px;
+  border: none;
+  font: inherit;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--forti-text-secondary);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  flex-shrink: 0;
 }
-.card-body { padding: 14px; }
+.btn:hover { filter: brightness(.92); }
+.btn-success { background: var(--green); color: white; }
+.btn-secondary { background: white; color: var(--label); border: 1px solid var(--forti-input-border); }
+.btn-sm { height: 34px; padding: 0 12px; font-size: 13px; }
 
-/* ── Form fields ── */
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
+/* ── Find: search the price list, or paste a list ── */
+.find { display: flex; flex-direction: column; gap: 10px; }
+.find-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "field paste" "meta meta";
+  column-gap: 18px;
+  row-gap: 10px;
+  align-items: center;
 }
-.field + .field { margin-top: 12px; }
-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--forti-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: .05em;
+.find-head:not(.has-meta) { grid-template-areas: "field paste"; }
+.find-head:not(.has-meta) .find-meta { display: none; }
+.ps-field, .ps-nopricing { grid-area: field; }
+.ps-field {
+  display: flex; align-items: center; gap: 12px;
+  height: 54px; padding: 0 16px;
+  border: 2px solid var(--search-border); border-radius: 8px;
+  background: white; cursor: text;
+  transition: border-color .15s, box-shadow .15s;
 }
-label .req { color: var(--forti-red); margin-left: 2px; }
-label .hint {
-  font-size: 10px;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--forti-text-muted);
-  margin-left: 4px;
+.ps-field:focus-within { border-color: var(--forti-red); box-shadow: 0 0 0 4px rgba(238,49,36,.12); }
+.ps-field svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--forti-text); }
+#ps-input {
+  flex: 1; min-width: 0; height: 100%;
+  border: none; outline: none; background: transparent; padding: 0;
+  font: inherit; font-size: 17px; color: var(--forti-text);
+  -webkit-appearance: none; appearance: none;
 }
-input[type=text], input[type=number], select, textarea {
+#ps-input::placeholder { color: var(--forti-text-secondary); opacity: 1; }
+.ps-nopricing { font-size: 14px; color: var(--forti-text-secondary); line-height: 1.5; }
+.paste-link { grid-area: paste; font-size: 14px; white-space: nowrap; min-height: 44px; }
+.paste-link svg { width: 16px; height: 16px; }
+.paste-link[aria-expanded="true"] { color: var(--forti-text); font-weight: 700; }
+.paste-link[aria-expanded="true"]:hover { color: var(--forti-text); text-decoration: none; }
+.find-meta {
+  grid-area: meta;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--forti-text-secondary);
+  min-width: 0;
+}
+.find-meta .link { font-size: 13px; gap: 4px; }
+.find-meta .link svg { width: 10px; height: 10px; transition: transform .15s; }
+#ps-filter-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ps-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 560px; }
+.ps-filters select { height: 40px; padding-top: 0; padding-bottom: 0; min-width: 0; }
+
+/* Results: a plain list, one line per part number */
+.ps-results { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.ps-results:empty { display: none; }
+.ps-item { display: flex; align-items: center; gap: 16px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.ps-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ps-sku {
+  font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; color: #1A4E82;
+  letter-spacing: .02em; overflow-wrap: anywhere;
+}
+/* One price, or one per term. Each term price stays whole; the line wraps between them. */
+.ps-prices { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+.ps-p { white-space: nowrap; color: var(--forti-text); }
+.ps-p b { font-weight: 700; }
+.ps-p small { font-size: 11px; color: var(--forti-text-secondary); margin-right: 4px; }
+.ps-p.is-cur { background: var(--forti-info-bg); border: 1px solid var(--forti-info-border); border-radius: 3px; padding: 0 5px; }
+.ps-p.is-cur small { color: var(--forti-info-text); }
+.ps-desc { font-size: 13px; color: var(--forti-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-results mark { background: #FFF2B3; color: inherit; border-radius: 2px; padding: 0 1px; }
+.ps-add {
+  flex-shrink: 0; min-width: 96px; height: 40px; padding: 0 12px;
+  border-radius: var(--radius); border: 1px solid var(--green); background: white; color: var(--green);
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.ps-add:hover { background: #F1F8F1; }
+.ps-item.is-added .ps-add { background: var(--green); color: white; }
+.ps-empty { font-size: 14px; color: var(--forti-text-secondary); padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.ps-more {
+  align-self: center; height: 36px; padding: 0 16px; border-radius: var(--radius);
+  border: 1px solid var(--forti-input-border); background: white; color: var(--label);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+
+.find.is-pasting .ps-filters, .find.is-pasting .ps-results, .find.is-pasting .ps-more { display: none !important; }
+
+/* Paste panel — takes the place of the results while it's open */
+.paste-panel { display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--row-bg); border-radius: 8px; }
+.paste-head { display: flex; flex-direction: column; gap: 3px; }
+.paste-head label { font-size: 15px; font-weight: 700; color: var(--forti-text); }
+.paste-hint { font-size: 13px; color: var(--forti-text-secondary); }
+/* 16px keeps iOS from zooming in when the box is focused */
+#paste-text {
+  height: 132px; min-height: 96px; padding: 10px 12px;
+  border: 2px solid var(--search-border); border-radius: 8px; background: white;
+  font-family: 'Courier New', monospace; font-size: 16px; line-height: 1.6; color: var(--forti-text);
+  resize: vertical;
+}
+#paste-text:focus { outline: none; border-color: var(--forti-red); box-shadow: 0 0 0 4px rgba(238,49,36,.12); }
+#paste-text::placeholder { color: var(--forti-text-secondary); opacity: .8; }
+.paste-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.paste-actions .link { font-size: 14px; min-height: 40px; }
+.paste-result:empty { display: none; }
+.paste-ok, .paste-warn { font-size: 13px; line-height: 1.5; border-radius: 4px; padding: 8px 10px; }
+.paste-ok   { color: #1A6B3A; background: #F0FFF6; border: 1px solid #9BD6B8; }
+.paste-warn { color: var(--forti-warn-text); background: var(--forti-warn-bg); border: 1px solid var(--forti-warn-border); margin-top: 6px; }
+.paste-warn code { font-family: 'Courier New', monospace; font-size: 12px; overflow-wrap: anywhere; }
+.paste-warn .btn { margin-top: 6px; }
+
+/* ── Your list ── */
+.list { display: flex; flex-direction: column; gap: 12px; }
+.list-head { display: flex; align-items: baseline; gap: 10px; }
+.list-head h2 { font-size: 15px; font-weight: 700; flex: 1; }
+.list-count { color: var(--forti-text-secondary); font-weight: 600; }
+.list-head .link { font-size: 13px; }
+.heading-field { display: flex; align-items: center; gap: 12px; }
+.heading-field label { font-size: 13px; font-weight: 600; color: var(--label); white-space: nowrap; }
+.heading-field .opt { font-weight: 400; color: var(--forti-text-secondary); }
+#f-group-name { flex: 1; height: 40px; padding-top: 0; padding-bottom: 0; }
+.list-empty { font-size: 14px; color: var(--forti-text-secondary); line-height: 1.5; }
+.list-links { display: flex; flex-wrap: wrap; column-gap: 22px; font-size: 13px; }
+.list-links .link { min-height: 32px; }
+.lbl-short { display: none; }
+#err-no-rows { display: none; font-size: 13px; color: var(--link); font-weight: 600; }
+
+/* ── Form controls ── */
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label { font-size: 12px; font-weight: 600; color: var(--label); }
+.field > label .req { color: var(--forti-red); margin-left: 2px; }
+input[type=text], select, textarea {
   background: white;
   border: 1px solid var(--forti-input-border);
-  border-radius: 4px;
-  padding: 9px 11px;
+  border-radius: var(--radius);
+  padding: 8px 10px;
   font-size: 14px;
   font-family: inherit;
   width: 100%;
   color: var(--forti-text);
   transition: border-color .15s, box-shadow .15s;
   -webkit-appearance: none;
+  appearance: none;
 }
-input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
+input[type=text]:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--forti-red);
-  box-shadow: 0 0 0 3px rgba(238,49,36,.1);
+  box-shadow: 0 0 0 3px rgba(238,49,36,.12);
 }
-input.invalid, select.invalid, textarea.invalid {
-  border-color: var(--forti-red);
-  background: #fff8f8;
+input[type=text]::placeholder, textarea::placeholder { color: var(--forti-text-secondary); opacity: .75; }
+select {
+  padding-right: 28px; cursor: pointer;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234A5168' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
 }
-.field-err {
-  display: none;
-  font-size: 11px;
-  color: var(--forti-red);
-  font-weight: 600;
-}
-textarea { resize: vertical; min-height: 68px; }
-#f-group-name::placeholder {
-  color: var(--forti-text-muted);
-  opacity: 0.55;
-}
-.hint-text {
-  font-size: 11px;
-  color: var(--forti-text-muted);
-}
-
-/* ── SKU monospace ── */
+input.invalid, select.invalid, textarea.invalid { border-color: var(--forti-red); background-color: #fff8f8; }
+.field-err { display: none; font-size: 12px; color: var(--link); font-weight: 600; }
+textarea { resize: vertical; }
 input.sku-input {
   font-family: 'Courier New', monospace;
-  font-size: 13px;
-  color: var(--forti-text);
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: .04em;
 }
+input.sku-input::placeholder { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; text-transform: none; letter-spacing: 0; }
 
-/* ── Qty row (inline pair) ── */
-.qty-row {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 10px;
-  align-items: start;
-}
-
-/* ── Type button group ── */
-.type-group {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-}
-@media (max-width: 380px) {
-  .type-group { grid-template-columns: repeat(3, 1fr); }
-}
-.type-btn {
-  padding: 6px 4px;
-  border-radius: 4px;
-  border: 1px solid var(--forti-border);
-  background: white;
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  cursor: pointer;
-  transition: all .12s;
-  color: var(--forti-text-secondary);
-  text-align: center;
-}
-.type-btn:hover { border-color: #aaa; }
-.type-btn.selected-req  { background:#FEF0EE; color:#C0392B; border-color:#F5C6C2; }
-.type-btn.selected-mand { background:#FFF8EE; color:#8A5800; border-color:#F5D9A0; }
-.type-btn.selected-opt  { background:#EEF3FF; color:#3557A5; border-color:#B8CBF5; }
-.type-btn.selected-inc  { background:#EEF3FF; color:#3557A5; border-color:#B8CBF5; }
-.type-btn.selected-note { background:var(--forti-bg); color:var(--forti-text-secondary); border-color:#C8CDD9; }
-
-/* ── SKU entry cards (mobile rows) ── */
-#sku-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+/* ── List rows ──
+   Every part number is one row. Parts picked from the price list (or pasted)
+   collapse to a single line — part number, quantity, type — with "More" for
+   the rest. Typed-in rows show the full form: part number, description, qty,
+   type and notes. Both are the same elements laid out by the grid below. */
+#sku-rows { display: flex; flex-direction: column; gap: 8px; }
+#sku-rows:empty { display: none; }
 
 .sku-row-card {
-  border: 1px solid var(--forti-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: white;
+  background: var(--row-bg);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) minmax(0, 1.6fr) auto 36px;
+  grid-template-areas:
+    "handle sku   desc  qt    x"
+    "handle notes notes notes .";
+  gap: 10px 12px;
+  padding: 12px 8px 12px 4px;
+  align-items: start;
   transition: opacity .2s;
 }
-.sku-row-card.dragging { opacity: .45; }
+.rc-handle {
+  grid-area: handle; align-self: stretch;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--forti-text-muted); font-size: 16px; line-height: 1;
+  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.rc-handle:active { cursor: grabbing; }
+.rc-title { grid-area: title; display: none; min-width: 0; }
+.f-sku   { grid-area: sku; }
+.f-desc  { grid-area: desc; }
+.f-notes { grid-area: notes; }
+.f-desc textarea { min-height: 62px; }
+.f-notes textarea { min-height: 38px; height: 38px; }
+.rc-qt { grid-area: qt; display: flex; align-items: flex-end; gap: 10px; }
+.rc-x {
+  grid-area: x; justify-self: end;
+  width: 36px; height: 36px; border: none; background: none; border-radius: var(--radius);
+  color: var(--forti-text-secondary); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rc-x svg { width: 14px; height: 14px; }
+.rc-x:hover { background: var(--line); color: var(--link); }
 
-.sku-row-card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  background: var(--forti-table-head);
-  border-bottom: 1px solid var(--forti-border);
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
+/* Quantity stepper */
+.qty-step {
+  display: flex; align-items: stretch; height: 38px;
+  border: 1px solid var(--forti-input-border); border-radius: var(--radius);
+  background: white; overflow: hidden;
 }
-.sku-row-card-header:active { cursor: grabbing; }
+.qty-step button {
+  width: 34px; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 18px; line-height: 1; color: var(--label);
+}
+.qty-step button:hover { background: var(--row-bg); }
+.qty-step input[type=text] {
+  width: 40px; height: auto; padding: 0; border: none; border-radius: 0;
+  border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  text-align: center; font-weight: 700;
+}
+.qty-step input[type=text]:focus { box-shadow: inset 0 0 0 2px var(--forti-red); }
+.qty-step input.invalid { background-color: #fff8f8; box-shadow: inset 0 0 0 2px var(--forti-red); }
+.kind-sel { width: auto; height: 38px; padding-top: 0; padding-bottom: 0; font-size: 13px; }
+.rc-more { display: none; font-size: 13px; height: 38px; }
+.can-compact .rc-more { display: inline-flex; }
 
-.drag-handle {
-  color: var(--forti-text-muted);
-  font-size: 18px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-.sku-row-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--forti-red);
-  color: white;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 10px;
-  letter-spacing: .04em;
-}
-.sku-row-card-header-spacer { flex: 1; }
-.remove-btn {
-  background: none;
-  border: 1px solid #F5C6C2;
-  border-radius: 4px;
-  color: #C0392B;
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1;
-  padding: 5px 8px;
-  transition: background .12s;
-  flex-shrink: 0;
-}
-.remove-btn:hover { background: #FEF0EE; }
-
-.sku-row-card-body {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-/* ── Section header row card ── */
-.section-row-card {
-  border: 1px solid #C5CAD9;
-  border-top: 2px solid #C5CAD9;
-  border-radius: var(--radius);
-  background: #EAECF3;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-.section-row-card:active { cursor: grabbing; }
-.section-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--forti-text-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.section-label-input {
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  color: var(--forti-text-secondary);
-  flex: 1;
-  background: #EAECF3;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  padding: 5px 8px;
-  cursor: text;
-}
-.section-label-input:focus {
-  outline: none;
-  border-color: var(--forti-red);
-  box-shadow: 0 0 0 2px rgba(238,49,36,.1);
-  background: white;
-}
-
-/* ── Normalize toggle ── */
-.norm-toggle {
-  display: none;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: nowrap;
-  margin-top: 4px;
-}
-.norm-toggle-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--forti-text-muted);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  white-space: nowrap;
-}
+/* -DD / As-Is toggle under a part number from the price list */
+.norm-toggle { display: none; align-items: center; gap: 4px; margin-top: 4px; }
+.norm-toggle-label { font-size: 11px; font-weight: 600; color: var(--forti-text-secondary); white-space: nowrap; }
 .norm-toggle-btn {
-  padding: 3px 8px;
-  border-radius: 3px;
-  border: 1px solid var(--forti-border);
-  background: white;
-  cursor: pointer;
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--forti-text-muted);
-  letter-spacing: .04em;
-  transition: all .1s;
+  padding: 3px 8px; border-radius: 4px; border: 1px solid var(--forti-border); background: white;
+  cursor: pointer; font-size: 11px; font-weight: 700; color: var(--forti-text-secondary);
 }
-.norm-toggle-btn.nt-active {
-  background: var(--forti-info-bg);
-  color: var(--forti-info-text);
-  border-color: var(--forti-info-border);
-}
+.norm-toggle-btn.nt-active { background: var(--forti-info-bg); color: var(--forti-info-text); border-color: var(--forti-info-border); }
 
-/* ── Add row buttons ── */
-.add-row-btns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.add-row-btn {
-  display: flex;
+/* One-line (compact) row */
+.sku-row-card.is-compact {
+  grid-template-columns: 18px minmax(0, 1fr) auto 36px;
+  grid-template-areas: "handle title qt x";
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 11px 12px;
-  border-radius: var(--radius);
-  border: 1.5px dashed var(--forti-input-border);
-  background: white;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--forti-text-secondary);
-  cursor: pointer;
-  transition: all .12s;
+  padding: 8px 8px 8px 4px;
 }
-.add-row-btn:hover, .add-row-btn:active {
-  border-color: var(--forti-red);
-  color: var(--forti-red);
-  background: #FEF8F8;
-}
+.is-compact .f-sku, .is-compact .f-desc, .is-compact .f-notes { display: none; }
+.is-compact .rc-title { display: flex; align-items: baseline; gap: 12px; }
+.is-compact .rc-qt { align-items: center; }
+.is-compact .rc-qt .field > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rc-sku { font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; color: #1A4E82; white-space: nowrap; letter-spacing: .02em; }
+.rc-desc { font-size: 13px; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
-/* ── Sticky action bar ── */
+/* Sub-heading row */
+.section-row-card {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px 6px 4px;
+  background: white; border: 1px solid var(--forti-border); border-left: 3px solid var(--search-border);
+  border-radius: 8px;
+}
+.section-row-card .rc-handle { width: 18px; flex-shrink: 0; align-self: stretch; }
+.section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--forti-text-secondary); white-space: nowrap; flex-shrink: 0;
+}
+input[type=text].section-label-input {
+  flex: 1; min-width: 0; height: 36px; padding: 0 8px;
+  font-weight: 700; border-color: transparent; background: transparent;
+}
+input[type=text].section-label-input:hover { border-color: var(--forti-input-border); }
+input[type=text].section-label-input:focus { border-color: var(--forti-red); background: white; }
+
+.sku-row-card.drag-over, .section-row-card.drag-over { outline: 2px solid var(--forti-red); outline-offset: 1px; }
+
+/* ── Action bar ── */
 .sticky-actions {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: 0; left: 0; right: 0;
   z-index: 100;
   background: white;
   border-top: 1px solid var(--forti-border);
-  padding: 10px var(--page-pad) calc(10px + env(safe-area-inset-bottom));
-  box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
 }
 .sticky-inner {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  max-width: 1120px;
-  margin: 0 auto;
-  width: 100%;
+  display: flex; justify-content: flex-end; align-items: center;
+  max-width: 1120px; margin: 0 auto; width: 100%;
 }
-.btn {
-  padding: 10px 16px;
-  border-radius: var(--radius);
-  border: none;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: filter .12s, opacity .12s;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.btn:hover { filter: brightness(.92); }
-.btn-primary { background: var(--forti-red); color: white; }
-.btn-success { background: #2E7D32; color: white; }
-.btn-secondary {
-  background: white;
-  color: var(--forti-text-secondary);
-  border: 1px solid var(--forti-border);
-}
-.btn-sm { padding: 6px 12px; font-size: 11px; }
+#add-to-bom-btn { height: 44px; padding: 0 22px; font-size: 15px; }
+#add-to-bom-btn:disabled { background: var(--line); color: #7A8396; cursor: not-allowed; filter: none; }
 
-/* On narrow screens, hide "Preview BOM" text label, show icon only */
-@media (max-width: 360px) {
-  .btn-preview-label { display: none; }
-}
-
-#smsg {
-  font-size: 12px;
-  font-weight: 700;
-  color: #2E7D32;
-  display: none;
-  min-width: 0;
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#smsg.error { color: var(--forti-red); }
-
-/* Reset at far right */
-.action-spacer { flex: 1; }
-
-/* ── BOM Preview ── */
-#bom-section { display: none; }
-
-.bom-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.bom-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 480px; }
-.bom-table thead th {
-  background: var(--forti-table-head);
-  border: 1px solid var(--forti-border);
-  padding: 7px 11px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  color: var(--forti-text-secondary);
-  text-align: left;
-  white-space: nowrap;
-}
-.bom-table tbody td {
-  border: 1px solid var(--forti-border);
-  padding: 7px 11px;
-  vertical-align: top;
-}
-.bom-table tbody tr:nth-child(even) td { background: var(--forti-table-stripe); }
-.bom-table .section-row td {
-  background: #EAECF3 !important;
-  font-weight: 700;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--forti-text-secondary);
-  padding: 5px 11px;
-  border-top: 2px solid #C5CAD9;
-}
-.sku-cell {
-  font-family: 'Courier New', monospace;
-  font-size: 11px;
-  color: #1A4E82;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.badge {
-  font-size: 9px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .05em; border-radius: 2px; padding: 1px 4px;
-  display: inline-block; white-space: nowrap;
-}
-.badge-req  { background:#FEF0EE; color:#C0392B; border:1px solid #F5C6C2; }
-.badge-mand { background:#FFF8EE; color:#8A5800; border:1px solid #F5D9A0; }
-.badge-opt  { background:#EEF3FF; color:#3557A5; border:1px solid #B8CBF5; }
-.badge-inc  { background:#EEF3FF; color:#3557A5; border:1px solid #B8CBF5; }
-.qty-cell { text-align:center; font-weight:600; white-space:nowrap; }
-
-/* ── Autocomplete ── */
+/* ── Autocomplete (typed-in rows) ── */
 .ac-dropdown {
   position: fixed;
   z-index: 9999;
@@ -563,340 +432,209 @@ input.sku-input {
   display: none;
   min-width: 280px;
 }
-.ac-item {
-  padding: 9px 12px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--forti-border);
-}
+.ac-item { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid var(--forti-border); }
 .ac-item:last-child { border-bottom: none; }
 .ac-item:hover, .ac-item.ac-item-active { background: var(--forti-info-bg); }
 .ac-item-sku {
   font-family: 'Courier New', monospace;
-  font-size: 11px; font-weight: 700; color: #1A4E82;
+  font-size: 12px; font-weight: 700; color: #1A4E82;
   letter-spacing: .03em; text-transform: uppercase;
 }
-.ac-item-desc {
-  font-size: 11px; color: var(--forti-text-secondary);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.ac-item-desc { font-size: 12px; color: var(--forti-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ── Price-list search ── */
-.ps-body { display: flex; flex-direction: column; gap: 10px; }
-.ps-field { position: relative; }
-.ps-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--forti-text-muted); pointer-events: none; }
-#ps-input {
-  width: 100%; font-size: 16px;   /* 16px keeps iOS from zooming in on focus */
-  padding: 11px 12px 11px 36px; border: 1px solid var(--forti-input-border); border-radius: var(--radius);
-  font-family: inherit; color: var(--forti-text); background: white; -webkit-appearance: none;
+/* ── Phones ── */
+@media (max-width: 600px) {
+  .page-header { padding: 6px 6px 6px 16px; gap: 10px; }
+  .page-icon { width: 28px; height: 28px; }
+  .page-icon svg { width: 16px; height: 16px; }
+  .page-title { font-size: 17px; }
+  .popover-close svg { width: 20px; height: 20px; }
+  .content-wrap { padding: 16px 16px 12px; gap: 22px; }
+
+  .find { gap: 6px; }
+  .find-head { grid-template-areas: "field field" "meta paste"; column-gap: 12px; row-gap: 2px; }
+  .find-head:not(.has-meta) { grid-template-areas: "field field" "paste paste"; }
+  .find-head:not(.has-meta) .paste-link { justify-self: start; font-size: 15px; }
+  .find-head.has-meta .paste-link { justify-self: end; }
+  .find-head.no-pricing { row-gap: 4px; }
+  .ps-field { height: 52px; padding: 0 14px; gap: 10px; }
+  #ps-input { font-size: 16px; }
+  .find-meta { font-size: 14px; min-height: 40px; }
+  .find-meta .link { font-size: 14px; }
+  .ps-filters select { height: 44px; }
+
+  .ps-item { gap: 10px; padding: 10px 2px; }
+  .ps-main { gap: 2px; }
+  .ps-sku { font-size: 13px; }
+  .ps-prices { font-size: 12px; column-gap: 8px; }
+  .ps-desc { font-size: 12px; line-height: 1.4; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ps-add { min-width: 84px; height: 44px; border-radius: 8px; }
+  .paste-panel { padding: 14px; }
+
+  .list-head h2 { font-size: 16px; }
+  .list-head .link { font-size: 14px; }
+  .heading-field { flex-direction: column; align-items: stretch; gap: 5px; }
+  #f-group-name { flex: none; height: 44px; border-radius: 8px; }
+  .list-empty { font-size: 15px; }
+  .list-links { column-gap: 20px; font-size: 14px; }
+  .list-links .link { min-height: 40px; }
+  .lbl-long { display: none; }
+  .lbl-short { display: inline; }
+
+  /* 16px text keeps iOS from zooming in on a focused field */
+  input[type=text], select, textarea { font-size: 16px; }
+  input.sku-input { font-size: 15px; }
+  .f-desc textarea { min-height: 84px; }
+
+  .sku-row-card {
+    grid-template-columns: 16px minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "handle sku   x"
+      "handle desc  desc"
+      "handle qt    qt"
+      "handle notes notes";
+    gap: 10px 8px;
+    padding: 10px 6px 12px 4px;
+  }
+  .sku-row-card.is-compact {
+    grid-template-columns: 16px minmax(0, 1fr) 44px;
+    grid-template-areas: "handle title x" "handle qt qt";
+    row-gap: 4px;
+    padding: 4px 4px 10px 4px;
+  }
+  .is-compact .rc-title { flex-direction: column; align-items: stretch; gap: 0; padding-top: 6px; }
+  .is-compact .rc-x { align-self: start; }
+  .rc-x { width: 44px; height: 44px; }
+  .rc-x svg { width: 16px; height: 16px; }
+  .qty-step { height: 46px; border-radius: 8px; }   /* 44px buttons inside the border */
+  .qty-step button { width: 44px; font-size: 20px; }
+  .kind-sel { height: 46px; font-size: 15px; border-radius: 8px; }
+  .rc-more { font-size: 14px; height: 46px; }
+  .section-row-card { padding: 4px 4px 4px 4px; }
+  .section-row-card .rc-handle { width: 16px; }
+  input[type=text].section-label-input { height: 40px; }
+  .section-row-card .rc-x { width: 40px; height: 40px; }
+
+  .sticky-actions { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  #add-to-bom-btn { width: 100%; height: 50px; font-size: 16px; border-radius: 8px; }
 }
-#ps-input:focus { outline: none; border-color: var(--forti-red); box-shadow: 0 0 0 3px rgba(238,49,36,.1); }
-.ps-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ps-filters select { font-size: 13px; padding: 8px 10px; min-width: 0; }
-.ps-status { font-size: 12px; color: var(--forti-text-secondary); line-height: 1.45; }
-.ps-status code { font-size: 11px; background: var(--forti-bg); border-radius: 3px; padding: 0 4px; }
-.ps-results { display: flex; flex-direction: column; gap: 8px; }
-.ps-results:empty { display: none; }
-.ps-card {
-  display: flex; align-items: center; gap: 10px;
-  border: 1px solid var(--forti-border); border-radius: var(--radius);
-  padding: 10px 10px 10px 12px; background: white;
+/* Smallest phones: keep a row's quantity, type and More on one line */
+@media (max-width: 360px) {
+  .qty-step button { width: 38px; }
+  .qty-step input[type=text] { width: 36px; }
+  .rc-qt { gap: 8px; }
+  .kind-sel { padding-left: 8px; padding-right: 24px; background-position: right 8px center; }
 }
-.ps-card.is-added { border-color: #A5D6A7; background: #F4FBF4; }
-.ps-main { flex: 1; min-width: 0; }
-.ps-top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 1px; }
-.ps-sku {
-  font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700; color: #1A4E82;
-  letter-spacing: .02em; overflow-wrap: anywhere;
-}
-/* Price line under the part number: one price, or one per term. Each term
-   price stays whole and the line wraps between them on a narrow phone. */
-.ps-prices { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: 13px; }
-.ps-p { white-space: nowrap; color: var(--forti-text); }
-.ps-p b { font-weight: 700; }
-.ps-p small { font-size: 10px; font-weight: 600; color: var(--forti-text-muted); margin-right: 4px; }
-.ps-p.is-cur { background: var(--forti-info-bg); border: 1px solid var(--forti-info-border); border-radius: 3px; padding: 0 5px; }
-.ps-p.is-cur small { color: var(--forti-info-text); }
-.ps-desc {
-  font-size: 12px; color: var(--forti-text-secondary); line-height: 1.4; margin-top: 2px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-}
-.ps-meta { font-size: 10px; color: var(--forti-text-muted); margin-top: 3px; text-transform: uppercase; letter-spacing: .04em; }
-.ps-results mark { background: #FFF2B3; color: inherit; border-radius: 2px; padding: 0 1px; }
-.ps-add {
-  flex-shrink: 0; min-width: 76px; min-height: 40px; padding: 8px 12px;
-  border-radius: var(--radius); border: 1px solid #2E7D32; background: white; color: #2E7D32;
-  font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
-}
-.ps-add:hover { background: #F1F8F1; }
-.ps-card.is-added .ps-add { background: #2E7D32; color: white; }
-/* Small phones: keep a full part number on one line beside the button */
 @media (max-width: 400px) {
   .ps-sku { font-size: 12px; letter-spacing: 0; }
-  .ps-add { min-width: 64px; padding: 8px 10px; }
-  .ps-prices { font-size: 12px; column-gap: 7px; }
+  .ps-add { min-width: 72px; padding: 0 8px; }
+  .ps-prices { column-gap: 7px; }
   .ps-p small { margin-right: 2px; }
   .ps-p.is-cur { padding: 0 3px; }
-}
-.ps-more {
-  align-self: center; padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--forti-border);
-  background: white; color: var(--forti-text-secondary); font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer;
-}
-.ps-nopricing {
-  font-size: 12px; color: var(--forti-text-secondary); background: var(--forti-white);
-  border: 1px dashed var(--forti-input-border); border-radius: var(--radius); padding: 9px 12px; line-height: 1.5;
-}
-/* ── Paste a list ── */
-.paste-card {
-  background: var(--forti-white); border: 1px dashed var(--forti-input-border); border-radius: var(--radius);
-}
-.paste-card.open { border-style: solid; border-color: var(--forti-border); }
-.paste-toggle {
-  display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px;
-  background: none; border: none; font-family: inherit; font-size: 13px; color: var(--forti-text);
-  text-align: left; cursor: pointer; border-radius: var(--radius);
-}
-.paste-toggle:hover { background: var(--forti-section-header); }
-.paste-toggle svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--forti-text-secondary); }
-.paste-sub { color: var(--forti-text-muted); font-size: 12px; }
-.paste-body { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
-.paste-body[hidden] { display: none; }
-/* 16px keeps iOS from zooming in when the box is focused */
-#paste-text { font-family: 'Courier New', monospace; font-size: 16px; min-height: 124px; }
-#paste-text::placeholder { color: var(--forti-text-muted); opacity: .75; }
-.paste-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.paste-result:empty { display: none; }
-.paste-ok, .paste-warn { font-size: 12px; line-height: 1.5; border-radius: 4px; padding: 8px 10px; }
-.paste-ok   { color: #1A6B3A; background: #F0FFF6; border: 1px solid #9BD6B8; }
-.paste-warn { color: var(--forti-warn-text); background: var(--forti-warn-bg); border: 1px solid var(--forti-warn-border); margin-top: 6px; }
-.paste-warn code { font-family: 'Courier New', monospace; font-size: 11px; overflow-wrap: anywhere; }
-.paste-warn .btn { margin-top: 6px; }
-
-#sku-rows:empty::before {
-  content: attr(data-empty); display: block; text-align: center;
-  font-size: 12px; color: var(--forti-text-muted); padding: 14px 8px;
-  border: 1.5px dashed var(--forti-border); border-radius: var(--radius);
-}
-
-/* ── Row count badge ── */
-.row-count-badge {
-  font-size: 10px;
-  background: var(--forti-red);
-  color: white;
-  border-radius: 10px;
-  padding: 1px 7px;
-}
-
-/* ── Error state ── */
-#err-no-rows {
-  display: none;
-  font-size: 12px;
-  color: var(--forti-red);
-  font-weight: 600;
-}
-
-/* ── Drag-over highlight on cards ── */
-.sku-row-card.drag-over,
-.section-row-card.drag-over {
-  outline: 2px solid var(--forti-red);
-  outline-offset: 1px;
-}
-
-/* ── Wide layout ──────────────────────────────────────────────────────────────
-   On anything roomier than a phone, each SKU row lays its fields out across the
-   available width instead of stacking them. A five-row form becomes three or
-   four screen-lines tall, which is what makes a long list navigable without
-   fighting the scroll area inside the dialog. */
-@media (min-width: 700px) {
-  .sku-row-card-body {
-    display: grid;
-    grid-template-columns: minmax(200px, 1fr) minmax(240px, 1.5fr) 84px;
-    grid-template-areas:
-      "sku  desc  qty"
-      "type notes notes";
-    gap: 12px 14px;
-    align-items: start;
-    padding: 14px;
-  }
-  .f-sku   { grid-area: sku;   }
-  .f-desc  { grid-area: desc;  }
-  .f-qty   { grid-area: qty;   }
-  .f-type  { grid-area: type;  }
-  .f-notes { grid-area: notes; }
-  /* Let Qty and Type escape their mobile wrapper and join the parent grid. */
-  .qty-row { display: contents; }
-  .sku-row-card-body .field + .field { margin-top: 0; }
-  .sku-row-card-body textarea { min-height: 58px; }
-  .add-row-btns { grid-template-columns: repeat(2, minmax(0, 260px)); }
-  body.popover-mode #group-card .field { flex-direction: row; align-items: center; gap: 12px; }
-  body.popover-mode #group-card label { flex-shrink: 0; }
-  .page-header { padding-left: 20px; padding-right: 20px; }
-  .content-wrap { padding: 0 20px; }
-  .sticky-actions { padding-left: 20px; padding-right: 20px; }
-}
-
-/* Roomier still — give Notes its own column so a row is two lines tall. */
-@media (min-width: 1000px) {
-  .sku-row-card-body {
-    grid-template-columns: minmax(210px, 1fr) minmax(240px, 1.4fr) 76px minmax(190px, .9fr);
-    grid-template-areas:
-      "sku  desc  qty   notes"
-      "type desc  qty   notes";
-    align-items: start;
-  }
-  .sku-row-card-body { padding: 12px 14px; }
-  .f-desc, .f-notes { align-self: stretch; }
-  .f-desc textarea, .f-notes textarea { min-height: 68px; flex: 1; }
 }
 </style>
 </head>
 <body>
 
-<!-- Page Header -->
+<!-- Header -->
 <div class="page-header">
   <div class="page-icon">
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/>
-    </svg>
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="#FFFFFF" stroke-width="1.8"/><path d="M10.5 10.5l3.4 3.4" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/></svg>
   </div>
-  <div>
-    <div class="page-title" id="page-title">Add part numbers</div>
-    <div class="page-subtitle">FabricBOM · Search the price list or type in any part number</div>
-  </div>
-  <button class="popover-close" onclick="closePopover()" title="Close">✕</button>
+  <h1 class="page-title" id="page-title">Add part numbers</h1>
+  <button type="button" class="popover-close" onclick="closePopover()" title="Close" aria-label="Close">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
 </div>
 
 <div class="content-wrap">
 
-  <!-- Info callout (hidden in popover) -->
+  <!-- Standalone page only -->
   <div class="info-callout">
-    <span>ℹ</span>
-    <div>
-      Use this page to add <strong>any part number</strong> that isn't covered by a product page — hardware, accessories, custom bundles, or anything from the price list.
-      SKUs with a term suffix should use <code>-DD</code>; the main BOM tool will substitute the correct term on export.
-    </div>
+    Add <strong>any part number</strong> that isn't covered by a product page — hardware, accessories, custom bundles, or anything from the price list.
+    Part numbers with a term suffix should end in <code>-DD</code>; FabricBOM puts in the project's term.
   </div>
 
-  <!-- Price-list search: shown when a price list is loaded. Results are cards
-       (not a table) so they read and tap well on a phone. -->
-  <div class="card" id="search-card" style="display:none">
-    <div class="card-body ps-body">
-      <div class="ps-field">
-        <svg class="ps-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5l3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <input type="search" id="ps-input" placeholder="Search part numbers or descriptions"
+  <!-- Find: search the price list (when one is loaded) or paste a list -->
+  <section class="find" id="find" aria-label="Find part numbers">
+    <div class="find-head" id="find-head">
+      <label class="ps-field" id="ps-field" hidden>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5l3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input type="search" id="ps-input" placeholder="Search part numbers — e.g. 60F UTP"
                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                enterkeyhint="search" aria-label="Search the price list">
+      </label>
+      <p class="ps-nopricing" id="ps-nopricing" hidden>
+        To search part numbers here, load a price list in <strong>Settings</strong>.
+      </p>
+      <div class="find-meta" id="find-meta">
+        <span id="ps-status" aria-live="polite"></span>
+        <button type="button" class="link" id="ps-filter-btn" aria-expanded="false" aria-controls="ps-filters">
+          <span id="ps-filter-label">Filters</span>
+          <svg viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
-      <div class="ps-filters">
-        <select id="ps-family" aria-label="Product family"><option value="">All families</option></select>
-        <select id="ps-type" aria-label="Product type"><option value="">All types</option></select>
-      </div>
-      <div class="ps-status" id="ps-status" aria-live="polite"></div>
-      <div class="ps-results" id="ps-results"></div>
-      <button type="button" class="ps-more" id="ps-more" style="display:none">Show more</button>
+      <button type="button" class="link paste-link" id="paste-open" aria-expanded="false" aria-controls="paste-body">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 2.5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1h-1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="5.5" y="1.5" width="5" height="2.5" rx=".8" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span id="paste-open-label">or paste a list</span>
+      </button>
     </div>
-  </div>
-  <!-- Paste a list: part numbers from an email or spreadsheet, one per line.
-       Shown with or without a price list. -->
-  <div class="paste-card" id="paste-card">
-    <button type="button" class="paste-toggle" id="paste-open" aria-expanded="false" aria-controls="paste-body">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 2.5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-10a1 1 0 0 0-1-1h-1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="5.5" y="1.5" width="5" height="2.5" rx=".8" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7.5h5M5.5 10h5M5.5 12.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <span><strong>Paste a list</strong> <span class="paste-sub">— part numbers from an email or spreadsheet</span></span>
-    </button>
-    <div class="paste-body" id="paste-body" hidden>
-      <label for="paste-text">One part number per line, with an optional quantity</label>
+
+    <div class="ps-filters" id="ps-filters" hidden>
+      <select id="ps-family" aria-label="Product family"><option value="">All families</option></select>
+      <select id="ps-type" aria-label="Product type"><option value="">All types</option></select>
+    </div>
+    <div class="ps-results" id="ps-results"></div>
+    <button type="button" class="ps-more" id="ps-more" style="display:none">Show more</button>
+
+    <!-- Paste a list: part numbers from an email or spreadsheet, one per line -->
+    <div class="paste-panel" id="paste-body" hidden>
+      <div class="paste-head">
+        <label for="paste-text">Paste part numbers</label>
+        <span class="paste-hint">One per line, with an optional quantity — straight from an email or a spreadsheet.</span>
+      </div>
       <textarea id="paste-text" rows="5" spellcheck="false" autocorrect="off" autocapitalize="characters"
                 placeholder="For example:&#10;FG-120G-BDL-950-DD  2&#10;FS-148F, 4&#10;FN-TRAN-SFP+SR  6"></textarea>
       <div class="paste-actions">
-        <button type="button" class="btn btn-success btn-sm" id="paste-add">Add these</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="paste-close">Close</button>
+        <button type="button" class="btn btn-success" id="paste-add">Add these</button>
+        <button type="button" class="link" id="paste-close">Back to search</button>
       </div>
       <div class="paste-result" id="paste-result" aria-live="polite"></div>
     </div>
-  </div>
+  </section>
 
-  <div class="ps-nopricing" id="ps-nopricing" style="display:none">
-    Tip: load a price list in <strong>Settings</strong> to search part numbers here instead of typing them.
-  </div>
-
-  <!-- Name for these part numbers in the BOM -->
-  <div class="card" id="group-card">
-    <div class="card-header">
-      <div class="card-header-title">Name</div>
+  <!-- Your list: what will be added to the BOM -->
+  <section class="list" id="list-section" aria-labelledby="list-title">
+    <div class="list-head">
+      <h2 id="list-title">Your list <span class="list-count" id="row-count-badge"></span></h2>
+      <button type="button" class="link" id="clear-list" onclick="clearList()" hidden>Clear list</button>
     </div>
-    <div class="card-body">
-      <div class="field">
-        <label for="f-group-name">Name <span class="hint">(optional — the heading in the BOM)</span></label>
-        <input type="text" id="f-group-name" placeholder="e.g. FortiGate 91G — ENT Bundle"
-               oninput="clearErr('f-group-name','err-group-name')">
-      </div>
+
+    <div class="heading-field" id="group-card" hidden>
+      <label for="f-group-name">Heading in the BOM <span class="opt">(optional)</span></label>
+      <input type="text" id="f-group-name" placeholder="e.g. Branch firewall">
     </div>
-  </div>
 
-  <!-- Part number rows -->
-  <div class="card">
-    <div class="card-header">
-      <div class="card-header-title">
-        Part numbers
-        <span class="row-count-badge" id="row-count-badge">0</span>
-      </div>
+    <p class="list-empty" id="list-empty"></p>
+
+    <div id="sku-rows"></div>
+
+    <div id="err-no-rows">Add at least one part number first.</div>
+
+    <div class="list-links" id="list-links" hidden>
+      <button type="button" class="link" onclick="addSkuRow(null, true)"><span class="lbl-long">+ Enter a part number manually</span><span class="lbl-short">+ Enter manually</span></button>
+      <button type="button" class="link" onclick="addSectionRow(null, true)" title="A heading inside this product, e.g. “Hardware + Enterprise Bundle”">+ Add sub-heading</button>
     </div>
-    <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
-
-      <div id="sku-rows" data-empty="Nothing added yet — search above, or enter a part number manually."></div>
-
-      <div id="err-no-rows">⚠ Add at least one part number first.</div>
-
-      <div class="add-row-btns">
-        <button class="add-row-btn" onclick="addSkuRow(null, true)">
-          <strong>＋</strong> <span id="add-row-label">Add part number</span>
-        </button>
-        <button class="add-row-btn" onclick="addSectionRow(null, true)" title="A heading inside this product, e.g. “Hardware + Enterprise Bundle”">
-          <strong>≡</strong> Add sub-heading
-        </button>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- BOM Preview -->
-  <div id="bom-section" class="card">
-    <div class="card-header">
-      <div class="card-header-title">BOM Preview</div>
-      <div style="display:flex;gap:6px;">
-        <button class="btn btn-secondary btn-sm" onclick="copyTSV()">Copy TSV</button>
-        <button class="btn btn-secondary btn-sm" onclick="window.print()">Print</button>
-      </div>
-    </div>
-    <div class="card-body bom-scroll" style="padding:0;">
-      <table class="bom-table">
-        <thead>
-          <tr>
-            <th>Part Number</th>
-            <th>Description</th>
-            <th>Qty</th>
-            <th>Type</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody id="bom-tbody"></tbody>
-      </table>
-    </div>
-  </div>
+  </section>
 
 </div><!-- /content-wrap -->
 
-<!-- Sticky Action Bar -->
+<!-- Action bar -->
 <div class="sticky-actions">
  <div class="sticky-inner">
-  <button class="btn btn-secondary" onclick="generateBOM()" title="Show these lines as they'll appear in the BOM">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:5px;margin-top:-1px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="btn-preview-label">Preview</span>
+  <button type="button" id="add-to-bom-btn" class="btn btn-success" onclick="addToProjectBOM()" disabled>
+    <span id="add-to-bom-label">Add to BOM</span>
   </button>
-  <button id="add-to-bom-btn" class="btn btn-success" onclick="addToProjectBOM()">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:5px;margin-top:-1px;"><path d="M12 3v13M5 13l7 7 7-7"/><line x1="5" y1="21" x2="19" y2="21"/></svg><span id="add-to-bom-label">Add to BOM</span>
-  </button>
-  <span id="smsg"></span>
-  <div class="action-spacer"></div>
-  <button class="btn btn-secondary btn-sm" onclick="resetForm()">Reset</button>
  </div>
 </div>
 
@@ -952,14 +690,14 @@ let _lastLabel = '';
 let _lastMeta  = {};
 let _isEditing = false;
 
-// Short labels keep the type buttons on one line on a phone; the full name is the tooltip.
 const KIND_OPTIONS = [
-  { value: 'req',  label: 'REQ',  title: 'Required',  cls: 'selected-req'  },
-  { value: 'mand', label: 'MAND', title: 'Mandatory', cls: 'selected-mand' },
-  { value: 'opt',  label: 'OPT',  title: 'Optional',  cls: 'selected-opt'  },
-  { value: 'inc',  label: 'INC',  title: 'Included',  cls: 'selected-inc'  },
-  { value: 'note', label: 'NOTE', title: 'Note — information only, nothing to order', cls: 'selected-note' },
+  { value: 'req',  label: 'Required'  },
+  { value: 'mand', label: 'Mandatory' },
+  { value: 'opt',  label: 'Optional'  },
+  { value: 'inc',  label: 'Included'  },
+  { value: 'note', label: 'Note', title: 'Information only — nothing to order' },
 ];
+const X_ICON = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
 // ─────────────────────────────────────────────
 //  Row builders
@@ -973,10 +711,14 @@ function _isWide() {
   catch(e) { return false; }
 }
 
+// One part number. The same elements make both layouts: the full form for a
+// typed-in row, and a one-line summary (.is-compact) for a part picked from
+// the price list or pasted, which "More" opens back up.
 function addSkuRow(data, reveal) {
   const id = newId();
   data = data || {};
-  const container = document.getElementById('sku-rows');
+  const kind = KIND_OPTIONS.some(k => k.value === data.kind) ? data.kind : 'req';
+  const qty  = Math.max(1, parseInt(data.qty, 10) || 1);
 
   const div = document.createElement('div');
   div.className = 'sku-row-card';
@@ -984,67 +726,58 @@ function addSkuRow(data, reveal) {
   div.dataset.rowType = 'sku';
 
   div.innerHTML = `
-    <div class="sku-row-card-header" data-drag-handle>
-      <span class="drag-handle" title="Drag to reorder">⠿</span>
-      <span class="sku-row-number">#${countSkuRows() + 1}</span>
-      <span class="sku-row-card-header-spacer"></span>
-      <button class="remove-btn" onclick="removeRow(this)" title="Remove row">✕</button>
+    <span class="rc-handle" data-drag-handle title="Drag to reorder" aria-hidden="true">⠿</span>
+    <div class="rc-title"><span class="rc-sku" id="rcsku-${id}"></span><span class="rc-desc" id="rcdesc-${id}"></span></div>
+    <div class="field f-sku">
+      <label for="sku-${id}">Part number <span class="req">*</span></label>
+      <input type="text" class="sku-input" id="sku-${id}"
+             placeholder="e.g. FS-148F"
+             value="${escHtml(data.sku||'')}"
+             oninput="this.value=this.value.toUpperCase();clearRowErr(${id})"
+             autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <div class="norm-toggle" id="norm-toggle-${id}">
+        <span class="norm-toggle-label">Term:</span>
+        <button type="button" class="norm-toggle-btn nt-active" id="norm-btn-dd-${id}"
+                onclick="setRowNormalized(${id}, true)" title="Use the project's term">-DD</button>
+        <button type="button" class="norm-toggle-btn" id="norm-btn-asis-${id}"
+                onclick="setRowNormalized(${id}, false)" title="Keep this part number's own term">As-Is</button>
+      </div>
+      <div class="field-err" id="err-sku-${id}">Part number required</div>
     </div>
-    <div class="sku-row-card-body">
-      <div class="field f-sku">
-        <label>Part Number <span class="req">*</span></label>
-        <input type="text" class="sku-input" id="sku-${id}"
-               placeholder="FG-91G-BDL-809-DD"
-               value="${escHtml(data.sku||'')}"
-               oninput="this.value=this.value.toUpperCase();clearRowErr(${id})"
-               autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
-        <div class="norm-toggle" id="norm-toggle-${id}">
-          <span class="norm-toggle-label">Term:</span>
-          <button type="button" class="norm-toggle-btn nt-active" id="norm-btn-dd-${id}"
-                  onclick="setRowNormalized(${id}, true)">-DD</button>
-          <button type="button" class="norm-toggle-btn" id="norm-btn-asis-${id}"
-                  onclick="setRowNormalized(${id}, false)">As-Is</button>
-        </div>
-        <div class="field-err" id="err-sku-${id}">Part number required</div>
-      </div>
-
-      <div class="field f-desc">
-        <label>Description <span class="req">*</span></label>
-        <textarea id="desc-${id}" rows="2"
-                  placeholder="Full description of the SKU…"
-                  oninput="clearRowErr(${id})">${escHtml(data.desc||'')}</textarea>
-        <div class="field-err" id="err-desc-${id}">Description required</div>
-      </div>
-
-      <div class="qty-row">
-        <div class="field f-qty">
-          <label>Qty <span class="req">*</span></label>
-          <input type="number" id="qty-${id}" min="1" value="${data.qty||1}"
-                 style="text-align:center;" oninput="clearRowErr(${id})">
-          <div class="field-err" id="err-qty-${id}">≥ 1</div>
-        </div>
-        <div class="field f-type">
-          <label>Type</label>
-          <div class="type-group" id="type-btns-${id}">
-            ${KIND_OPTIONS.map(k => `<button type="button"
-              class="type-btn${(data.kind||'req')===k.value?' '+k.cls:''}"
-              data-kind="${k.value}" title="${k.title}" aria-label="${k.title}"
-              onclick="selectKind(${id},'${k.value}')">${k.label}</button>`).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="field f-notes">
-        <label>Notes</label>
-        <textarea id="notes-${id}" rows="2"
-                  placeholder="e.g. Hardware + FortiCare included">${escHtml(data.note||'')}</textarea>
-      </div>
+    <div class="field f-desc">
+      <label for="desc-${id}">Description <span class="req">*</span></label>
+      <textarea id="desc-${id}" rows="2" placeholder="As it should read in the BOM"
+                oninput="clearRowErr(${id})">${escHtml(data.desc||'')}</textarea>
+      <div class="field-err" id="err-desc-${id}">Description required</div>
     </div>
+    <div class="rc-qt">
+      <div class="field f-qty">
+        <label for="qty-${id}">Qty</label>
+        <div class="qty-step">
+          <button type="button" onclick="stepQty(${id}, -1)" aria-label="One fewer" title="One fewer">−</button>
+          <input type="text" id="qty-${id}" value="${qty}" inputmode="numeric" autocomplete="off"
+                 oninput="this.value=this.value.replace(/\\D/g,'');clearRowErr(${id})">
+          <button type="button" onclick="stepQty(${id}, 1)" aria-label="One more" title="One more">+</button>
+        </div>
+      </div>
+      <div class="field f-type">
+        <label for="kind-${id}">Type</label>
+        <select class="kind-sel" id="kind-${id}">
+          ${KIND_OPTIONS.map(k => `<option value="${k.value}"${k.value === kind ? ' selected' : ''}${k.title ? ` title="${k.title}"` : ''}>${k.label}</option>`).join('')}
+        </select>
+      </div>
+      <button type="button" class="link rc-more" id="more-${id}" aria-expanded="true" onclick="toggleRowDetails(${id})">Less</button>
+    </div>
+    <div class="field f-notes">
+      <label for="notes-${id}">Notes</label>
+      <textarea id="notes-${id}" rows="1" placeholder="Optional">${escHtml(data.note||'')}</textarea>
+    </div>
+    <button type="button" class="rc-x" id="rmv-${id}" onclick="removeRow(this)" title="Remove" aria-label="Remove this part number">${X_ICON}</button>
   `;
 
   attachDragEvents(div);
-  container.appendChild(div);
-  updateRowNumbers();
+  document.getElementById('sku-rows').appendChild(div);
+  _syncRowTitle(id);
   updateRowCountBadge();
   attachSkuAutocomplete(id);
   attachDescAutocomplete(id);
@@ -1054,12 +787,12 @@ function addSkuRow(data, reveal) {
     div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     if (_isWide()) setTimeout(() => document.getElementById(`sku-${id}`)?.focus(), 120);
   }
+  return id;
 }
 
 function addSectionRow(data, reveal) {
   const id = newId();
   data = data || {};
-  const container = document.getElementById('sku-rows');
 
   const div = document.createElement('div');
   div.className = 'section-row-card';
@@ -1067,18 +800,16 @@ function addSectionRow(data, reveal) {
   div.dataset.rowType = 'section';
 
   div.innerHTML = `
-    <span class="drag-handle" title="Drag to reorder">⠿</span>
-    <span class="section-label">Sub-heading:</span>
+    <span class="rc-handle" data-drag-handle title="Drag to reorder" aria-hidden="true">⠿</span>
+    <label class="section-label" for="sec-${id}">Sub-heading</label>
     <input type="text" class="section-label-input" id="sec-${id}"
            placeholder="e.g. Hardware + Enterprise Bundle"
-           value="${escHtml(data.label||'')}"
-           onclick="event.stopPropagation()">
-    <button class="remove-btn" onclick="removeRow(this)" title="Remove">✕</button>
+           value="${escHtml(data.label||'')}">
+    <button type="button" class="rc-x" onclick="removeRow(this)" title="Remove" aria-label="Remove this sub-heading">${X_ICON}</button>
   `;
 
   attachDragEvents(div);
-  container.appendChild(div);
-  updateRowNumbers();
+  document.getElementById('sku-rows').appendChild(div);
   updateRowCountBadge();
 
   if (reveal) {
@@ -1091,50 +822,110 @@ function removeRow(btn) {
   const card = btn.closest('[data-row-id]');
   _rowPricingItems.delete(parseInt(card.dataset.rowId, 10));
   card.remove();
-  updateRowNumbers();
   updateRowCountBadge();
 }
 
 function selectKind(id, kind) {
-  const container = document.getElementById(`type-btns-${id}`);
-  container.querySelectorAll('.type-btn').forEach(btn => {
-    const match = btn.dataset.kind === kind;
-    KIND_OPTIONS.forEach(k => btn.classList.remove(k.cls));
-    if (match) {
-      const opt = KIND_OPTIONS.find(k => k.value === kind);
-      if (opt) btn.classList.add(opt.cls);
-    }
-  });
+  const sel = document.getElementById(`kind-${id}`);
+  if (sel && KIND_OPTIONS.some(k => k.value === kind)) sel.value = kind;
 }
 
-function countSkuRows() {
-  return document.querySelectorAll('#sku-rows [data-row-type="sku"]').length;
-}
-
-function updateRowNumbers() {
-  let n = 0;
-  document.querySelectorAll('#sku-rows [data-row-type="sku"]').forEach(card => {
-    n++;
-    const badge = card.querySelector('.sku-row-number');
-    if (badge) badge.textContent = '#' + n;
-  });
-}
-
-function updateRowCountBadge() {
-  const total = document.querySelectorAll('#sku-rows [data-row-id]').length;
-  document.getElementById('row-count-badge').textContent = total;
-  _updateAddLabel();
+function stepQty(id, delta) {
+  const el = document.getElementById(`qty-${id}`);
+  if (!el) return;
+  el.value = Math.max(1, (parseInt(el.value, 10) || 0) + delta);
+  clearRowErr(id);
   _psRefreshAdded();
 }
 
-// "Add 3 to BOM" — counts rows that have a part number, so a blank row doesn't count.
-function _updateAddLabel() {
+function _rowCard(id) { return document.querySelector(`#sku-rows [data-row-id="${id}"]`); }
+
+// The one-line summary mirrors the part number and description fields.
+function _syncRowTitle(id) {
+  const sku  = (document.getElementById(`sku-${id}`)?.value || '').trim();
+  const desc = (document.getElementById(`desc-${id}`)?.value || '').trim();
+  const s = document.getElementById(`rcsku-${id}`), d = document.getElementById(`rcdesc-${id}`);
+  if (s) s.textContent = sku || 'New part number';
+  if (d) { d.textContent = desc; d.title = desc; }
+  document.getElementById(`rmv-${id}`)?.setAttribute('aria-label', sku ? `Remove ${sku}` : 'Remove this part number');
+}
+
+function _setCompact(id, on) {
+  const card = _rowCard(id);
+  if (!card) return;
+  _syncRowTitle(id);
+  if (on) card.classList.add('can-compact');
+  card.classList.toggle('is-compact', on);
+  const b = document.getElementById(`more-${id}`);
+  if (b) {
+    b.textContent = on ? 'More' : 'Less';
+    b.setAttribute('aria-expanded', String(!on));
+    b.title = on ? 'Description, notes and term' : '';
+  }
+}
+
+// "More" opens a one-line row into the full form; "Less" folds it back once
+// it has a part number and description.
+function toggleRowDetails(id) {
+  const card = _rowCard(id);
+  if (!card) return;
+  if (card.classList.contains('is-compact')) {
+    _setCompact(id, false);
+    if (_isWide()) document.getElementById(`desc-${id}`)?.focus();
+    return;
+  }
+  const sku  = (document.getElementById(`sku-${id}`)?.value || '').trim();
+  const desc = (document.getElementById(`desc-${id}`)?.value || '').trim();
+  if (!sku)  showErr(`sku-${id}`,  `err-sku-${id}`);
+  if (!desc) showErr(`desc-${id}`, `err-desc-${id}`);
+  if (sku && desc) _setCompact(id, true);
+}
+
+function clearList() {
+  const n = _skuRowCards().filter(c => _rowVal(c, 'sku') || _rowVal(c, 'desc')).length;
+  if (n > 1 && !confirm(`Remove all ${n} part numbers from your list?`)) return;
+  document.getElementById('sku-rows').innerHTML = '';
+  _rowPricingItems.clear();
+  document.getElementById('err-no-rows').style.display = 'none';
+  updateRowCountBadge();
+  if (_psIndex && _isWide()) document.getElementById('ps-input').focus();
+}
+
+// Refresh everything that depends on what's in the list: the count, the empty
+// message, the heading field, the links under the list, the Add button and
+// the search results' Added buttons.
+function updateRowCountBadge() {
+  const cards = [...document.querySelectorAll('#sku-rows [data-row-id]')];
+  const n   = _skuRowCards().filter(c => _rowVal(c, 'sku')).length;
+  const has = cards.length > 0;
+  const filled = n > 0 || _skuRowCards().some(c => _rowVal(c, 'desc')) || cards.length > 1;
+  document.getElementById('row-count-badge').textContent = n ? `(${n})` : '';
+  document.getElementById('list-empty').hidden  = has;
+  document.getElementById('list-links').hidden  = !has;
+  document.getElementById('clear-list').hidden  = !filled;
+  document.getElementById('group-card').hidden  =
+    !(has || _isEditing || document.getElementById('f-group-name').value.trim());
+  _updateAddLabel(n);
+  _psRefreshAdded();
+}
+
+// "Add 3 to BOM" — counts rows that have a part number, so a blank row doesn't
+// count. Disabled until there's something to add (editing can always update).
+function _updateAddLabel(n) {
+  const btn = document.getElementById('add-to-bom-btn');
   const lbl = document.getElementById('add-to-bom-label');
-  if (!lbl) return;
-  if (_isEditing) { lbl.textContent = 'Update in BOM'; return; }
-  const n = [...document.querySelectorAll('#sku-rows [data-row-type="sku"]')]
-    .filter(c => (document.getElementById(`sku-${c.dataset.rowId}`)?.value || '').trim()).length;
-  lbl.textContent = n ? `Add ${n} to BOM` : 'Add to BOM';
+  if (!btn || !lbl) return;
+  if (n === undefined) n = _skuRowCards().filter(c => _rowVal(c, 'sku')).length;
+  btn.disabled = !_isEditing && !n;
+  lbl.textContent = _isEditing ? 'Update in BOM' : (n ? `Add ${n} to BOM` : 'Add to BOM');
+}
+
+// Empty list: say where part numbers come from, with links to the two that
+// aren't on screen already.
+function _renderEmptyText(hasPricing) {
+  document.getElementById('list-empty').innerHTML = hasPricing
+    ? 'Nothing added yet. Search above, <button type="button" class="link inline" data-act="paste">paste a list</button>, or <button type="button" class="link inline" data-act="manual">enter one manually</button>.'
+    : 'Nothing added yet. <button type="button" class="link inline" data-act="paste">Paste a list</button> or <button type="button" class="link inline" data-act="manual">enter one manually</button>.';
 }
 
 // ─────────────────────────────────────────────
@@ -1147,17 +938,19 @@ let _dragClone = null;
 let _dragPlaceholder = null;
 
 function attachDragEvents(card) {
-  // Desktop HTML5 drag
-  card.draggable = true;
+  // Desktop HTML5 drag. The row is draggable only while its handle is held,
+  // so selecting text in its fields still works.
   card.addEventListener('dragstart', onDragStart);
   card.addEventListener('dragover',  onDragOver);
   card.addEventListener('dragleave', onDragLeave);
   card.addEventListener('drop',      onDrop);
   card.addEventListener('dragend',   onDragEnd);
 
-  // Touch drag via pointer events on the handle area
-  const header = card.querySelector('[data-drag-handle]') || card;
-  header.addEventListener('pointerdown', onPointerDown, { passive: false });
+  const handle = card.querySelector('[data-drag-handle]') || card;
+  handle.addEventListener('mousedown', () => { card.draggable = true; });
+  card.addEventListener('mouseup', () => { card.draggable = false; });
+  // Touch drag via pointer events on the handle
+  handle.addEventListener('pointerdown', onPointerDown, { passive: false });
 }
 
 // ── HTML5 drag (desktop) ──
@@ -1185,11 +978,11 @@ function onDrop(e) {
 }
 function onDragEnd() {
   if (_dragSrc) _dragSrc.style.opacity = '';
+  this.draggable = false;
   document.querySelectorAll('#sku-rows [data-row-id]').forEach(c => {
     c.classList.remove('drag-over');
   });
   _dragSrc = null;
-  updateRowNumbers();
 }
 
 // ── Pointer/touch drag ──
@@ -1215,7 +1008,7 @@ function onPointerDown(e) {
 
   // placeholder
   _dragPlaceholder = document.createElement('div');
-  _dragPlaceholder.style.cssText = `height:${rect.height}px;border:2px dashed var(--forti-red);border-radius:6px;background:#FEF8F8;`;
+  _dragPlaceholder.style.cssText = `height:${rect.height}px;border:2px dashed var(--forti-red);border-radius:8px;background:#FEF8F8;`;
   card.after(_dragPlaceholder);
   card.style.display = 'none';
 
@@ -1260,7 +1053,6 @@ function onPointerUp() {
 
   _dragPlaceholder = null;
   _dragSrc = null;
-  updateRowNumbers();
 }
 
 // ─────────────────────────────────────────────
@@ -1280,61 +1072,53 @@ function clearRowErr(id) {
   [`sku-${id}`,`desc-${id}`,`qty-${id}`].forEach(fid => {
     document.getElementById(fid)?.classList.remove('invalid');
   });
-  [`err-sku-${id}`,`err-desc-${id}`,`err-qty-${id}`].forEach(eid => {
+  [`err-sku-${id}`,`err-desc-${id}`].forEach(eid => {
     const e = document.getElementById(eid);
     if (e) e.style.display = 'none';
   });
 }
 
 // ─────────────────────────────────────────────
-//  generateBOM
+//  generateBOM — validate the list and collect its rows
 // ─────────────────────────────────────────────
 function generateBOM() {
-  let valid = true;
   const rows = [];
-
   const groupName = document.getElementById('f-group-name').value.trim();
-
-  const skuRowEls = document.querySelectorAll('#sku-rows [data-row-type="sku"]');
-  if (skuRowEls.length === 0) {
-    document.getElementById('err-no-rows').style.display = 'block';
-    valid = false;
-  } else {
-    document.getElementById('err-no-rows').style.display = 'none';
-  }
-
-  if (!valid) return false;
+  let valid = true, firstBad = null, any = false;
 
   document.querySelectorAll('#sku-rows [data-row-id]').forEach(card => {
-    const id   = card.dataset.rowId;
-    const type = card.dataset.rowType;
-
-    if (type === 'section') {
+    const id = card.dataset.rowId;
+    if (card.dataset.rowType === 'section') {
       const label = document.getElementById(`sec-${id}`)?.value.trim();
       if (label) rows.push({ section: label });
-
-    } else {
-      const skuEl  = document.getElementById(`sku-${id}`);
-      const descEl = document.getElementById(`desc-${id}`);
-      const qtyEl  = document.getElementById(`qty-${id}`);
-      const sku    = skuEl?.value.trim() || '';
-      const desc   = descEl?.value.trim() || '';
-      const qty    = parseInt(qtyEl?.value, 10);
-      const note   = document.getElementById(`notes-${id}`)?.value.trim() || '';
-
-      const activeBtnEl = document.querySelector(`#type-btns-${id} .type-btn[class*="selected"]`);
-      const kind = activeBtnEl?.dataset.kind || 'req';
-
-      let rowValid = true;
-      if (!sku)  { showErr(`sku-${id}`,  `err-sku-${id}`);  rowValid = false; valid = false; }
-      if (!desc) { showErr(`desc-${id}`, `err-desc-${id}`); rowValid = false; valid = false; }
-      if (!qty || qty < 1) { showErr(`qty-${id}`, `err-qty-${id}`); rowValid = false; valid = false; }
-
-      if (rowValid) rows.push({ sku, desc, qty, kind, note });
+      return;
     }
+    const sku  = document.getElementById(`sku-${id}`)?.value.trim() || '';
+    const desc = document.getElementById(`desc-${id}`)?.value.trim() || '';
+    const qty  = parseInt(document.getElementById(`qty-${id}`)?.value, 10);
+    const note = document.getElementById(`notes-${id}`)?.value.trim() || '';
+    const kind = document.getElementById(`kind-${id}`)?.value || 'req';
+    // A row left completely blank is skipped rather than flagged.
+    if (!sku && !desc && !note) return;
+    any = true;
+
+    let rowValid = true;
+    if (!sku)  { showErr(`sku-${id}`,  `err-sku-${id}`);  rowValid = false; }
+    if (!desc) { showErr(`desc-${id}`, `err-desc-${id}`); rowValid = false; }
+    if (!qty || qty < 1) { showErr(`qty-${id}`, ''); rowValid = false; }
+    if (rowValid) { rows.push({ sku, desc, qty, kind, note }); return; }
+    valid = false;
+    // A one-line row hides its fields — open it so the problem shows.
+    if (card.classList.contains('is-compact') && (!sku || !desc)) _setCompact(+id, false);
+    if (!firstBad) firstBad = card;
   });
 
-  if (!valid) return false;
+  document.getElementById('err-no-rows').style.display = any ? 'none' : 'block';
+  if (!any) return false;
+  if (!valid) {
+    firstBad?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
 
   _lastRows  = rows;
   _lastLabel = groupName;
@@ -1343,45 +1127,7 @@ function generateBOM() {
     totalSkus: rows.filter(r => !r.section).length,
     totalQty:  rows.filter(r => !r.section && r.qty).reduce((s,r) => s + r.qty, 0),
   };
-
-  renderBOM(rows);
   return true;
-}
-
-// ─────────────────────────────────────────────
-//  renderBOM
-// ─────────────────────────────────────────────
-const BADGE_MAP = {
-  req:  '<span class="badge badge-req">REQUIRED</span>',
-  mand: '<span class="badge badge-mand">MANDATORY</span>',
-  opt:  '<span class="badge badge-opt">OPTIONAL</span>',
-  inc:  '<span class="badge badge-inc">INCLUDED</span>',
-  note: '',
-};
-
-function renderBOM(rows) {
-  const tbody = document.getElementById('bom-tbody');
-  tbody.innerHTML = '';
-  rows.forEach(row => {
-    const tr = document.createElement('tr');
-    if (row.section) {
-      tr.className = 'section-row';
-      tr.innerHTML = `<td colspan="5">${escHtml(row.section)}</td>`;
-    } else {
-      tr.innerHTML = `
-        <td class="sku-cell">${escHtml(row.sku)}</td>
-        <td>${escHtml(row.desc)}</td>
-        <td class="qty-cell">${row.qty ?? ''}</td>
-        <td>${BADGE_MAP[row.kind] || ''}</td>
-        <td style="color:var(--forti-text-muted);font-size:11px;">${escHtml(row.note||'')}</td>
-      `;
-    }
-    tbody.appendChild(tr);
-  });
-
-  const sec = document.getElementById('bom-section');
-  sec.style.display = 'block';
-  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ─────────────────────────────────────────────
@@ -1405,13 +1151,11 @@ function addToProjectBOM() {
 //  resetForm
 // ─────────────────────────────────────────────
 // `skipSeed` is for loadForEdit(), which supplies its own rows straight after.
-// Everywhere else the form should come back with one empty row ready to type in
-// rather than an empty list with nothing to fill out.
+// Without a price list the form otherwise comes back with one empty row ready
+// to type in; with one it opens on the search box.
 function resetForm(skipSeed) {
   document.getElementById('f-group-name').value = '';
   document.getElementById('sku-rows').innerHTML = '';
-  document.getElementById('bom-section').style.display = 'none';
-  document.getElementById('smsg').style.display = 'none';
   document.getElementById('err-no-rows').style.display = 'none';
   _rowIdCounter = 0;
   _lastRows = [];
@@ -1421,11 +1165,10 @@ function resetForm(skipSeed) {
   document.getElementById('ps-input').value = '';
   document.getElementById('ps-family').value = '';
   document.getElementById('ps-type').value = '';
+  _psFiltersOpen(false);
   _pasteReset();
   updateRowCountBadge();
   window.scrollTo(0, 0);
-  // With a price list the dialog opens on its search box; without one it
-  // opens on an empty row to type into (unless loadForEdit supplies rows).
   _prepareMode(!skipSeed);
 }
 
@@ -1436,40 +1179,21 @@ function loadForEdit(data) {
   resetForm(true);
   const { label, rows } = data;
   document.getElementById('f-group-name').value = label || '';
+  _isEditing = true;
 
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
     if (r.section !== undefined) {
       addSectionRow({ label: r.section });
     } else {
-      addSkuRow({ sku: r.sku, desc: r.desc, qty: r.qty, kind: r._kindOverride !== undefined ? r._kindOverride : (r.kind || 'req'), note: r.note || '' });
+      const id = addSkuRow({ sku: r.sku, desc: r.desc, qty: r.qty, kind: r._kindOverride !== undefined ? r._kindOverride : (r.kind || 'req'), note: r.note || '' });
+      // Complete rows open as one line each; anything missing stays open.
+      if (r.sku && r.desc) _setCompact(id, true);
     }
   }
 
-  _isEditing = true;
   document.getElementById('page-title').textContent = 'Edit part numbers';
-  _updateAddLabel();
-}
-
-// ─────────────────────────────────────────────
-//  Copy TSV
-// ─────────────────────────────────────────────
-function copyTSV() {
-  if (!_lastRows.length) return;
-  const lines = ['Part Number\tDescription\tQty\tType\tNotes'];
-  _lastRows.forEach(r => {
-    if (r.section) {
-      lines.push(`[${r.section}]\t\t\t\t`);
-    } else {
-      lines.push([r.sku, r.desc, r.qty, r.kind, r.note||''].join('\t'));
-    }
-  });
-  navigator.clipboard.writeText(lines.join('\n')).then(() => {
-    const msg = document.getElementById('smsg');
-    msg.textContent = '✓ TSV copied';
-    msg.style.display = 'inline';
-    setTimeout(() => { msg.style.display = 'none'; }, 2500);
-  });
+  updateRowCountBadge();
 }
 
 // ─────────────────────────────────────────────
@@ -1690,6 +1414,7 @@ function applyPricingToRow(id) {
   if (descEl)  descEl.value = normalized ? normalizeDesc(item.desc1) : item.desc1;
   const notesEl = document.getElementById(`notes-${id}`);
   if (notesEl) notesEl.value = normalized ? normalizeDesc(item.desc2) : item.desc2;
+  _syncRowTitle(id);
 }
 
 function setRowNormalized(id, normalized) {
@@ -1939,19 +1664,37 @@ function _psAddedQty(key) {
 }
 function _psAddLabel(q) { return q ? (q > 1 ? `✓ ×${q}` : '✓ Added') : '+ Add'; }
 
-function _psCard(g) {
+function _psItem(g) {
   const q = _psAddedQty(g.key);
-  const meta = [g.family, g.type].filter(Boolean).join(' · ');
-  return `<div class="ps-card${q ? ' is-added' : ''}" data-key="${escHtml(g.key)}">
+  return `<div class="ps-item${q ? ' is-added' : ''}" data-key="${escHtml(g.key)}">
     <div class="ps-main">
-      <div class="ps-top"><span class="ps-sku">${_psHi(g.key)}</span></div>
+      <div class="ps-sku">${_psHi(g.key)}</div>
       ${_psPrices(g)}
-      <div class="ps-desc">${_psHi(g.desc)}</div>
-      ${meta ? `<div class="ps-meta">${escHtml(meta)}</div>` : ''}
+      <div class="ps-desc" title="${escHtml(g.desc)}">${_psHi(g.desc)}</div>
     </div>
     <button type="button" class="ps-add" data-key="${escHtml(g.key)}"
-            title="${q ? 'Add one more' : 'Add to the list below'}" aria-label="Add ${escHtml(g.key)}">${_psAddLabel(q)}</button>
+            title="${q ? 'Add one more' : 'Add to your list'}" aria-label="Add ${escHtml(g.key)}">${_psAddLabel(q)}</button>
   </div>`;
+}
+
+// The line under the search box ("12 matches · Filters") shows once there's
+// something to count; paste mode hides it with the results.
+function _syncFindHead() {
+  const raw = document.getElementById('ps-input').value.trim();
+  const fam = document.getElementById('ps-family').value;
+  const typ = document.getElementById('ps-type').value;
+  const pasting = !document.getElementById('paste-body').hidden;
+  const filtersOpen = !document.getElementById('ps-filters').hidden;
+  const show = !!_psIndex && !pasting && !!(raw || fam || typ || filtersOpen);
+  document.getElementById('find-head').classList.toggle('has-meta', show);
+  const nf = (fam ? 1 : 0) + (typ ? 1 : 0);
+  document.getElementById('ps-filter-label').textContent = nf ? `Filters (${nf})` : 'Filters';
+}
+
+function _psFiltersOpen(open) {
+  document.getElementById('ps-filters').hidden = !open;
+  document.getElementById('ps-filter-btn').setAttribute('aria-expanded', String(open));
+  _syncFindHead();
 }
 
 function _psRun(resetPage) {
@@ -1963,9 +1706,10 @@ function _psRun(resetPage) {
   const status = document.getElementById('ps-status');
   const list   = document.getElementById('ps-results');
   const more   = document.getElementById('ps-more');
+  _syncFindHead();
   if (!raw && !fam && !typ) {
     list.innerHTML = ''; more.style.display = 'none'; _psTerms = [];
-    status.innerHTML = `Search ${_psIndex.length.toLocaleString()} part numbers — e.g. <code>60F UTP</code>, <code>FortiSwitch 148F</code>, or <code>"FortiCare Premium" NOT bundle</code>.`;
+    status.textContent = '';
     return;
   }
   let q = null;
@@ -1980,23 +1724,23 @@ function _psRun(resetPage) {
   };
   hits.sort((a, b) => score(b) - score(a) || a.key.length - b.key.length || a.key.localeCompare(b.key));
   const shown = hits.slice(0, _psShown);
-  list.innerHTML = shown.map(_psCard).join('');
+  list.innerHTML = shown.length
+    ? shown.map(_psItem).join('')
+    : `<p class="ps-empty">No matches. Try fewer words, or <button type="button" class="link inline" data-act="manual">enter it manually</button>.</p>`;
   more.style.display = hits.length > shown.length ? '' : 'none';
   more.textContent = `Show ${Math.min(PS_PAGE, hits.length - shown.length)} more`;
-  status.textContent = hits.length
-    ? `${hits.length.toLocaleString()} match${hits.length !== 1 ? 'es' : ''}${hits.length > shown.length ? ` — showing ${shown.length}` : ''}`
-    : 'No matches. Try fewer words, or enter the part number manually below.';
+  status.textContent = `${hits.length.toLocaleString()} match${hits.length !== 1 ? 'es' : ''}${hits.length > shown.length ? ` — showing ${shown.length}` : ''}`;
 }
 
 // Keep the result buttons in step with the list (added, quantity, removed).
 function _psRefreshAdded() {
   if (!_psIndex) return;
-  document.querySelectorAll('#ps-results .ps-card').forEach(card => {
-    const q = _psAddedQty(card.dataset.key);
-    card.classList.toggle('is-added', !!q);
-    const b = card.querySelector('.ps-add');
+  document.querySelectorAll('#ps-results .ps-item').forEach(item => {
+    const q = _psAddedQty(item.dataset.key);
+    item.classList.toggle('is-added', !!q);
+    const b = item.querySelector('.ps-add');
     b.textContent = _psAddLabel(q);
-    b.title = q ? 'Add one more' : 'Add to the list below';
+    b.title = q ? 'Add one more' : 'Add to your list';
   });
 }
 
@@ -2013,24 +1757,55 @@ function _psAdd(key) {
   } else {
     // Reuse a blank row (e.g. one added with "Enter manually") before adding another.
     const blank = rows.find(c => !val(c) && !(document.getElementById(`desc-${c.dataset.rowId}`)?.value || '').trim());
-    let id;
-    if (blank) id = parseInt(blank.dataset.rowId, 10);
-    else { addSkuRow(null, false); id = _rowIdCounter; }
+    const id = blank ? parseInt(blank.dataset.rowId, 10) : addSkuRow(null, false);
     fillRowFromPricing(id, rowToAcItem(_psPick(g).row));
+    _setCompact(id, true);
   }
   updateRowCountBadge();
   document.getElementById('err-no-rows').style.display = 'none';
+}
+
+// The longest placeholder that fits the box: with the part-number count on a
+// wide screen, shorter on a phone (measured, since fonts differ by device).
+let _phCtx = null;
+function _psPlaceholder() {
+  const inp = document.getElementById('ps-input');
+  const opts = [
+    _psIndex ? `Search ${_psIndex.length.toLocaleString()} part numbers — e.g. 60F UTP` : '',
+    'Search part numbers — e.g. 60F UTP',
+    'Search — e.g. 60F UTP',
+    'Search part numbers',
+  ].filter(Boolean);
+  const w = inp.clientWidth;
+  if (!w) { inp.placeholder = opts[1]; return; }
+  try {
+    _phCtx = _phCtx || document.createElement('canvas').getContext('2d');
+    const cs = getComputedStyle(inp);
+    _phCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    inp.placeholder = opts.find(t => _phCtx.measureText(t).width <= w - 6) || opts[opts.length - 1];
+  } catch(_) { inp.placeholder = opts[1]; }
+}
+
+function _setPasteLabel() {
+  const open = !document.getElementById('paste-body').hidden;
+  document.getElementById('paste-open-label').textContent =
+    open ? 'Pasting a list' : (_psIndex ? 'or paste a list' : 'Paste a list');
 }
 
 async function _prepareMode(seed) {
   _pricingLoaded = false;   // a price list may have been loaded or replaced since this dialog last opened
   const data = await getPricingData();
   const has  = !!(data && Array.isArray(data.rows) && data.rows.length);
-  document.getElementById('search-card').style.display  = has ? '' : 'none';
-  document.getElementById('ps-nopricing').style.display = has ? 'none' : '';
-  document.getElementById('add-row-label').textContent  = has ? 'Enter manually' : 'Add part number';
+  document.getElementById('ps-field').hidden     = !has;
+  document.getElementById('ps-nopricing').hidden = has;
+  document.getElementById('find-head').classList.toggle('no-pricing', !has);
+  _renderEmptyText(has);
   if (!has) {
     _psIndex = null; _psSig = '';
+    document.getElementById('ps-results').innerHTML = '';
+    document.getElementById('ps-more').style.display = 'none';
+    _setPasteLabel();
+    _syncFindHead();
     if (seed && !document.querySelector('#sku-rows [data-row-id]')) addSkuRow(null, _isWide());
     return;
   }
@@ -2042,26 +1817,57 @@ async function _prepareMode(seed) {
     _psFillSelect(document.getElementById('ps-family'), uniq('family'), 'All families');
     _psFillSelect(document.getElementById('ps-type'),   uniq('type'),   'All types');
   }
+  _psPlaceholder();
+  _setPasteLabel();
   _psRun(true);
   if (seed && _isWide()) setTimeout(() => document.getElementById('ps-input').focus(), 80);
 }
 
+// "Enter it manually" from an empty search: start the row with what was
+// typed when it looks like a part number.
+function _manualFromSearch() {
+  const raw = document.getElementById('ps-input').value.trim();
+  const id  = addSkuRow(null, true);
+  if (_psIndex && _isSkuTok(raw)) document.getElementById(`sku-${id}`).value = raw.toUpperCase();
+  updateRowCountBadge();
+}
+
 (function wireSearch() {
   const inp = document.getElementById('ps-input');
-  inp.addEventListener('input', () => { clearTimeout(_psTimer); _psTimer = setTimeout(() => _psRun(true), 120); });
+  inp.addEventListener('input', () => {
+    // Typing a search while the paste box is open goes back to the results.
+    if (inp.value.trim() && !document.getElementById('paste-body').hidden) _pasteOpen(false);
+    clearTimeout(_psTimer); _psTimer = setTimeout(() => _psRun(true), 120);
+  });
   // Enter / "Search" on a phone keyboard: put the keyboard away so the results show.
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
   document.getElementById('ps-family').addEventListener('change', () => _psRun(true));
   document.getElementById('ps-type').addEventListener('change', () => _psRun(true));
+  document.getElementById('ps-filter-btn').addEventListener('click', () =>
+    _psFiltersOpen(document.getElementById('ps-filters').hidden));
   document.getElementById('ps-more').addEventListener('click', () => { _psShown += PS_PAGE; _psRun(false); });
   document.getElementById('ps-results').addEventListener('click', e => {
     const b = e.target.closest('.ps-add');
     if (b) _psAdd(b.dataset.key);
+    else if (e.target.closest('[data-act="manual"]')) _manualFromSearch();
   });
-  // Typing a part number or quantity into a row updates the result buttons and "Add N to BOM".
+  document.getElementById('list-empty').addEventListener('click', e => {
+    const a = e.target.closest('[data-act]');
+    if (!a) return;
+    if (a.dataset.act === 'paste') _pasteOpen(true);
+    else addSkuRow(null, true);
+  });
+  // Editing a row keeps its one-line summary, the count, "Add N to BOM" and
+  // the result buttons up to date.
   document.getElementById('sku-rows').addEventListener('input', e => {
-    if (/^(sku|qty)-/.test(e.target.id || '')) { _updateAddLabel(); _psRefreshAdded(); }
+    const m = /^(sku|qty|desc)-(\d+)$/.exec(e.target.id || '');
+    if (!m) return;
+    if (m[1] !== 'qty') _syncRowTitle(m[2]);
+    updateRowCountBadge();
   });
+  document.getElementById('f-group-name').addEventListener('input', () => clearErr('f-group-name', ''));
+  let _rz;
+  window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(_psPlaceholder, 150); });
 })();
 
 // ─────────────────────────────────────────────
@@ -2125,6 +1931,8 @@ function _pasteAddRow(m) {
     if (m.desc) document.getElementById(`desc-${id}`).value = m.desc;
   }
   document.getElementById(`qty-${id}`).value = m.qty;
+  // Complete rows fold to one line; one still missing its description stays open to type in.
+  if (m.g || m.desc) _setCompact(id, true); else _syncRowTitle(id);
   return card;
 }
 
@@ -2158,7 +1966,7 @@ function _pasteAdd() {
 
   const units = found.reduce((s, m) => s + m.qty, 0);
   let msg = found.length
-    ? `Added ${found.length} part number${found.length !== 1 ? 's' : ''} (${units} unit${units !== 1 ? 's' : ''}) to the list below.`
+    ? `Added ${found.length} part number${found.length !== 1 ? 's' : ''} (${units} unit${units !== 1 ? 's' : ''}) to your list.`
     : 'None of these are in the price list.';
   if (ignored) msg += ` Ignored ${ignored} line${ignored !== 1 ? 's' : ''} without a part number.`;
   if (!byKey && found.some(m => !m.desc)) msg += ' Fill in any missing descriptions before adding to the BOM.';
@@ -2188,13 +1996,17 @@ function _pasteAddAnyway() {
   cards[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// The paste box takes the place of the search results while it's open.
 function _pasteOpen(open) {
-  const card = document.getElementById('paste-card');
-  const body = document.getElementById('paste-body');
-  body.hidden = !open;
-  card.classList.toggle('open', open);
+  document.getElementById('paste-body').hidden = !open;
   document.getElementById('paste-open').setAttribute('aria-expanded', String(open));
-  if (open) setTimeout(() => document.getElementById('paste-text').focus(), 50);
+  document.getElementById('find').classList.toggle('is-pasting', open);
+  _setPasteLabel();
+  _syncFindHead();
+  if (open) {
+    document.getElementById('find').scrollIntoView({ block: 'nearest' });
+    setTimeout(() => document.getElementById('paste-text').focus(), 50);
+  }
 }
 
 function _pasteReset() {
@@ -2207,7 +2019,10 @@ function _pasteReset() {
 (function wirePaste() {
   document.getElementById('paste-open').addEventListener('click', () =>
     _pasteOpen(document.getElementById('paste-body').hidden));
-  document.getElementById('paste-close').addEventListener('click', _pasteReset);
+  document.getElementById('paste-close').addEventListener('click', () => {
+    _pasteOpen(false);
+    if (_psIndex && _isWide()) document.getElementById('ps-input').focus();
+  });
   document.getElementById('paste-add').addEventListener('click', _pasteAdd);
   document.getElementById('paste-result').addEventListener('click', e => {
     if (e.target.closest('#paste-anyway')) _pasteAddAnyway();
