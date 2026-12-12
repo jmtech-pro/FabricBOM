@@ -58,9 +58,27 @@
   #notif-count[hidden]{display:none;}
   @keyframes bell-ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}75%{transform:rotate(2deg)}}
   @media (prefers-reduced-motion:reduce){ #notif-btn.has svg{animation:none;} }
-  #notif-panel{position:fixed;top:calc(var(--hh) + 6px);right:12px;width:370px;max-width:calc(100vw - 16px);max-height:calc(100vh - var(--hh) - 20px);overflow-y:auto;background:#fff;border:1px solid #DDE1E9;border-radius:12px;box-shadow:0 14px 36px rgba(20,24,32,.24);z-index:650;color:#2A2F3A;}
+  #notif-panel{position:fixed;top:calc(var(--hh) + 6px);right:12px;width:370px;max-width:calc(100vw - 16px);max-height:calc(100vh - var(--hh) - 20px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #DDE1E9;border-radius:12px;box-shadow:0 14px 36px rgba(20,24,32,.24);z-index:650;color:#2A2F3A;}
   #notif-panel[hidden]{display:none;}
-  .nt-head{padding:12px 16px;border-bottom:1px solid #EEF0F4;font-size:14px;font-weight:700;}
+  .nt-head{flex-shrink:0;padding:12px 16px;border-bottom:1px solid #EEF0F4;font-size:14px;font-weight:700;}
+  #notif-list{flex:1 1 auto;min-height:0;overflow-y:auto;}
+  #notif-count.dot{min-width:0;width:10px;height:10px;padding:0;top:6px;right:6px;}
+  /* Promo slot pinned to the bottom of the panel (not a notification) */
+  #notif-promo{flex-shrink:0;display:flex;align-items:center;gap:4px;padding:6px 8px 6px 6px;border-top:1px solid #EEF0F4;background:#F7F8FA;}
+  #notif-promo[hidden]{display:none;}
+  .np-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;color:#2A2F3A;text-decoration:none;}
+  .np-link:hover{background:#EEF0F4;}
+  .np-link:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:0;}
+  .np-ic{width:30px;height:30px;border-radius:8px;background:#FDECEA;color:#C0392B;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .np-ic svg{width:18px;height:18px;}
+  .np-txt{min-width:0;display:flex;flex-direction:column;}
+  .np-title{font-size:13px;font-weight:700;line-height:1.3;color:#C0392B;}
+  .np-title svg{width:11px;height:11px;margin-left:3px;vertical-align:-1px;}
+  .np-sub{font-size:11.5px;color:#6B7589;line-height:1.35;margin-top:1px;}
+  .np-new{display:inline-block;margin-right:6px;padding:0 6px;border-radius:8px;background:var(--forti-red);color:#fff;font-size:10px;font-weight:700;line-height:16px;letter-spacing:.02em;vertical-align:1px;}
+  .np-x{flex-shrink:0;padding:6px 8px;border:0;border-radius:6px;background:none;color:#6B7589;font:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+  .np-x:hover{background:#EEF0F4;color:#2A2F3A;}
+  .np-x:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:0;}
   .nt-item{display:flex;gap:12px;padding:14px 16px 16px;}
   .nt-item + .nt-item{border-top:1px solid #EEF0F4;}
   .nt-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -78,6 +96,9 @@
     #top-bar .tb-div,#top-bar .tb-sub{display:none;}
     #notif-btn{width:44px;height:44px;}
     #notif-count{top:6px;right:6px;}
+    #notif-count.dot{top:10px;right:10px;}
+    .np-link{min-height:44px;}
+    .np-x{min-height:44px;padding:0 10px;}
     #notif-panel{left:8px;right:8px;width:auto;max-width:none;}
     .nt-item{padding:16px;}
     .nt-acts .tb-btn{height:44px;}
@@ -858,6 +879,7 @@
 <div id="notif-panel" role="dialog" aria-label="Notifications" hidden>
   <div class="nt-head">Notifications</div>
   <div id="notif-list"></div>
+  <div id="notif-promo" hidden></div>
 </div>
 
 <div id="sidebar-overlay" onclick="closeSidebar()"></div>
@@ -3778,8 +3800,45 @@ var _bomCheck = { noPrice: 0, first: null };
 var _notifStarted = false;
 const NT_ICON = {
   tag: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.8 3.6v5.1l8.4 8.4 5.9-5.9-8.4-8.4H3.6a.8.8 0 0 0-.8.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.6" cy="7.4" r="1.3" fill="currentColor"/></svg>',
+  fabric: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="4.2" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="4.2" cy="14.6" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="15.8" cy="14.6" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M9 6l-3.8 6.8M11 6l3.8 6.8M6.2 14.6h7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  ext: '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M5 2.5H2.5v7h7V7M7 2.5h2.5V5M9.3 2.7L5.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   warn: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2l7.4 13H2.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14" r=".9" fill="currentColor"/></svg>',
 };
+// Promo slot pinned to the bottom of the notifications panel. It isn't a
+// notification: it lights the bell (a dot, no count) until dismissed, and the
+// link stays put after that. To swap in another link, change this object and
+// give it a new id (a new id lights the bell again for everyone). null hides it.
+const NOTIF_PROMO = {
+  id: 'fabric-tour-1',
+  title: 'Take a tour of the Security Fabric',
+  sub: 'Opens in a new tab',
+  url: 'https://msalty.github.io/web/fortinet-the-fabric-journey-ftnt.html#start',
+};
+const PROMO_KEY = 'fabricbom_promo_dismissed';
+function _promoIsNew() {
+  if (!NOTIF_PROMO) return false;
+  try { return localStorage.getItem(PROMO_KEY) !== NOTIF_PROMO.id; } catch(_) { return false; }
+}
+function dismissPromo(focusLink) {
+  if (!NOTIF_PROMO) return;
+  try { localStorage.setItem(PROMO_KEY, NOTIF_PROMO.id); } catch(_) {}
+  updateNotifications();
+  if (focusLink) { const a = document.querySelector('#notif-promo .np-link'); if (a) a.focus(); }
+}
+function _renderPromo(isNew) {
+  const el = document.getElementById('notif-promo');
+  if (!el) return;
+  el.hidden = !NOTIF_PROMO;
+  if (!NOTIF_PROMO) { el.innerHTML = ''; return; }
+  const P = NOTIF_PROMO;
+  el.innerHTML =
+    `<a class="np-link" href="${h(P.url)}" target="_blank" rel="noopener" onclick="setTimeout(dismissPromo, 0)">` +
+      `<span class="np-ic">${NT_ICON.fabric}</span>` +
+      `<span class="np-txt"><span class="np-title">${h(P.title)}${NT_ICON.ext}</span>` +
+      (isNew || P.sub ? `<span class="np-sub">${isNew ? '<span class="np-new">New</span>' : ''}${P.sub ? h(P.sub) : ''}</span>` : '') + `</span>` +
+    `</a>` +
+    (isNew ? `<button type="button" class="np-x" onclick="dismissPromo(true)" title="Turn off the bell for this link (the link stays here)">Dismiss</button>` : '');
+}
 function _notifItems() {
   const out = [];
   if (!_plBySku) {
@@ -3800,13 +3859,15 @@ function updateNotifications() {
   const btn = document.getElementById('notif-btn');
   if (!btn) return;
   const items = _notifItems();
-  const n = items.length;
-  btn.classList.toggle('has', n > 0);
+  const n = items.length, promoNew = _promoIsNew();
+  btn.classList.toggle('has', n > 0 || promoNew);
   const cnt = document.getElementById('notif-count');
-  cnt.hidden = !n;
-  cnt.textContent = n;
-  btn.setAttribute('aria-label', n ? `Notifications: ${n} new` : 'Notifications');
+  cnt.hidden = !n && !promoNew;
+  cnt.classList.toggle('dot', !n && promoNew);   // the promo alone shows a dot, not a count
+  cnt.textContent = n || '';
+  btn.setAttribute('aria-label', n ? `Notifications: ${n} new` : promoNew ? 'Notifications: something new' : 'Notifications');
   btn.title = n ? `Notifications (${n})` : 'Notifications';
+  _renderPromo(promoNew);
   document.getElementById('notif-list').innerHTML = n
     ? items.map(it => `<div class="nt-item"><span class="nt-ic ${it.ic}">${it.icon}</span><div class="nt-body"><div class="nt-title">${it.title}</div><p>${it.text}</p><div class="nt-acts">${it.acts}</div></div></div>`).join('')
     : '<div class="nt-empty">You’re all set. Nothing needs your attention.</div>';
@@ -3838,6 +3899,9 @@ function closeNotif(refocus) {
   if (refocus) btn.focus();
 }
 document.addEventListener('click', e => {
+  // composedPath: a click that re-renders the panel (Dismiss) leaves its target detached
+  const path = e.composedPath ? e.composedPath() : [];
+  if (path.some(n => n.id === 'notif-panel' || n.id === 'notif-btn')) return;
   if (!e.target.closest('#notif-panel') && !e.target.closest('#notif-btn')) closeNotif();
 });
 document.addEventListener('keydown', e => {
