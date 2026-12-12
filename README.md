@@ -70,7 +70,11 @@ Designed to be run entirely offline. Install it as a web app on most modern brow
 
 ### App & Accessibility
 - **Progressive Web App** — installable on desktop, iOS, and Android; works fully offline via service worker
-- **Sidebar product search** — filter the 30+ product list by name in real time
+- **Sidebar** — New BOM and a search box on top, then **Current BOM** and **Saved BOMs**, then collapsible groups: **Part numbers & pricing** (Add part numbers, Search price list, Pricing & Quotes, and the price list itself, or *Add a price list* when there isn't one), **Products** by solution category, and **Plugins** when any are installed. Settings, Help and About sit in a footer pinned to the bottom. Each group remembers whether it's open
+- **Search everything from the sidebar** — one box (press `/` or Ctrl/⌘+K) filters the menu as you type, opening any group with a match, and with a price list loaded lists the matching part numbers with their price at the project's term. **+** adds one; tapping a result opens its card; *See all* opens Search price list with the same query
+- **Quick add** — parts added from the sidebar search, a part number card or Search price list go into an *Added from search* block at the very end of the BOM (repeats raise the quantity), and the BOM scrolls to the new line and highlights it — straight away if the BOM is on screen, otherwise when you next open it (the toast has **Show** and **Undo**). A part number sold in several terms is added as -DD so it follows the project term; one picked in a different term on purpose keeps that term
+- **Part number card** — everything the price list says about a part number: descriptions, list price by term with the project's term highlighted, every other column under *All details*, and a quantity with **Add to BOM**. A bottom sheet on phones
+- **Search price list** — the full price list as a sortable, filterable table; tap a row for its card or **+** to add it
 - **Responsive layout** — mobile-optimized with a slide-in sidebar and expandable row details
 - **Help & FAQ** — built-in documentation page with animated GIF walkthroughs
 - **Dependency-free runtime** — plain HTML, CSS, and JavaScript; no build step, no npm, no frameworks
@@ -110,7 +114,7 @@ python3 -m http.server 8080
 
 **Basic workflow:**
 
-1. Select a product from the sidebar (use the search box to filter quickly)
+1. Select a product from the sidebar (use the search box at the top to filter quickly)
 2. Configure the hardware model, quantity, support tier, and any add-on licenses
 3. Click **Add to BOM**
 4. Repeat for each product; use **Add ▸ Add section** to divide the BOM by site, phase, or option, and **Add ▸ Add part numbers** for SKUs you already know

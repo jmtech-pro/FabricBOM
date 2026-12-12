@@ -26,7 +26,8 @@ FabricBOM is a single-page hub (`index.html`) that loads per-product configurato
 ## Key DOM landmarks
 
 - `<header id="top-bar">` — logo, product name, cart button (`#cart-btn`)
-- `<nav id="sidebar" aria-label="Product navigation">` — product list, search input (`#nav-search-input`), Settings, About, Help links
+- `<nav id="sidebar" aria-label="Navigation">` — `.nav-top` (New BOM `#new-bom-btn`, search `#nav-search-input`), `#nav-bom` (`#nav-proj` Current BOM, `#nav-saved` Saved BOMs), collapsible groups `#ng-pp` (Part numbers & pricing, items in `#nav-pp-items`), `#ng-products` (`#nav-items`), `#ng-plugins` (`#plugin-nav-items`), price list search results `#nav-sku-results`, and a pinned footer `.nav-foot` (`#nav-settings`, `#nav-help`, `#nav-about`)
+- Quick add: `quickAddSku(sku, qty)` appends to an "Added from search" block at the end of the cart; Search price list (`products/asku.html`) posts `FABRICBOM_QUICK_ADD` / `FABRICBOM_SKU_CARD` messages to the hub; the part number card is `#skc`
 - `<main id="content">` — current view container; one of three sibling panels is visible at a time:
   - `#pfw` — product configurator iframe area (`<iframe id="pf">`)
   - `#pbv` — Current BOM view (metadata card + line items + totals)

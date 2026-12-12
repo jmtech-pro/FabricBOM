@@ -111,7 +111,7 @@
   #sidebar{width:240px;background:var(--forti-sidebar);border-right:1px solid var(--forti-border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;overflow-x:hidden;overflow-anchor:none;transition:width .25s ease,border .25s ease;}
   #sidebar::-webkit-scrollbar{width:4px;}
   #sidebar::-webkit-scrollbar-thumb{background:var(--forti-border);border-radius:2px;}
-  #sidebar > .nsl,#sidebar > .ni,#sidebar > .n-sep,#sidebar > .nav-search-wrap,#sidebar > #nav-items,#sidebar > #plugin-nav-items{flex-shrink:0;}
+  #sidebar > *{flex-shrink:0;}
   .nsl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forti-text-muted);padding:20px 16px 8px;white-space:nowrap;overflow:hidden;}
   .ni{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;transition:background .12s;border-left:2px solid transparent;color:inherit;}
   .ni:hover{background:var(--forti-sidebar-hover);}
@@ -145,6 +145,127 @@
   .nav-action:active{background:#D42A1E;border-color:#D42A1E;color:#fff;}
   .nav-action:focus-visible{outline:2px solid #fff;outline-offset:2px;}
   .nav-action svg{width:13px;height:13px;flex-shrink:0;}
+  /* Sidebar search: price list results */
+  #nav-sku-results{border-top:1px solid var(--forti-border);padding:4px 0 10px;}
+  #nav-sku-results[hidden],#nav-nomatch[hidden]{display:none;}
+  .nsr-h{display:flex;align-items:baseline;gap:8px;padding:12px 16px 6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forti-text-muted);}
+  .nsr-n{margin-left:auto;font-size:10.5px;font-weight:500;letter-spacing:0;text-transform:none;}
+  .nsr{padding:7px 10px 8px 16px;cursor:pointer;border-left:2px solid transparent;}
+  .nsr:hover,.nsr:focus-visible{background:var(--forti-sidebar-hover);}
+  .nsr:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:-2px;}
+  .nsr-1{display:flex;align-items:center;gap:6px;}
+  .nsr-sku{flex:1;min-width:0;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--forti-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nsr-2{margin-top:2px;padding-right:34px;font-size:11.5px;line-height:1.35;color:var(--forti-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nsr-2 b{color:var(--forti-text-primary);font-weight:600;}
+  .nsr-add{flex-shrink:0;width:28px;height:28px;margin:-2px 0 -6px;display:flex;align-items:center;justify-content:center;border:1px solid #4C5468;border-radius:6px;background:rgba(255,255,255,.06);color:var(--forti-text-primary);cursor:pointer;padding:0;}
+  .nsr-add svg{width:13px;height:13px;}
+  .nsr-add:hover{background:var(--forti-red);border-color:var(--forti-red);color:#fff;}
+  .nsr-add:focus-visible{outline:2px solid #fff;outline-offset:1px;}
+  .nsr-add.done{background:#2E9E5B;border-color:#2E9E5B;color:#fff;}
+  .nsr-add.done svg{display:none;}
+  .nsr-add.done::after{content:'✓';font-size:13px;font-weight:700;}
+  .nsr-all{display:block;width:calc(100% - 24px);margin:6px 12px 0;padding:8px 10px;border:1px dashed #4C5468;border-radius:6px;background:none;color:#FF8A7F;font:inherit;font-size:12px;font-weight:500;text-align:left;cursor:pointer;}
+  .nsr-all:hover,.nsr-all:focus-visible{background:var(--forti-sidebar-hover);border-style:solid;}
+  #nav-nomatch{padding:14px 16px;}
+  @media (max-width:768px){
+    .nsr{padding:9px 6px 10px 16px;}
+    .nsr-add{width:44px;height:44px;margin:-8px 0 -14px;border-color:transparent;background:none;}
+    .nsr-add svg{width:16px;height:16px;padding:6px;box-sizing:content-box;border:1px solid #4C5468;border-radius:6px;}
+    .nsr-add:hover{background:none;}
+    .nsr-add.done{background:none;color:#6FCF97;}
+    .nsr-2{padding-right:44px;}
+    .nsr-all{min-height:44px;}
+  }
+
+  /* Part number card (dialog on desktop, bottom sheet on phones) */
+  #skc{position:fixed;inset:0;z-index:700;background:rgba(20,24,32,.5);display:flex;align-items:center;justify-content:center;padding:16px;}
+  #skc[hidden]{display:none;}
+  .skc-box{width:min(480px,100%);max-height:min(86vh,720px);display:flex;flex-direction:column;background:#fff;color:#2A2F3A;border-radius:12px;box-shadow:0 18px 48px rgba(20,24,32,.35);overflow:hidden;}
+  .skc-head{display:flex;align-items:flex-start;gap:10px;padding:16px 12px 10px 20px;}
+  .skc-hd{flex:1;min-width:0;}
+  .skc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+  .skc-chips:empty{display:none;}
+  .skc-chip{font-size:11px;font-weight:600;color:#4A5168;background:#EEF0F4;border-radius:10px;padding:2px 8px;}
+  .skc-sku{font:700 17px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1F4E9C;overflow-wrap:anywhere;}
+  .skc-x{flex-shrink:0;width:36px;height:36px;border:0;border-radius:8px;background:none;color:#6B7589;font-size:22px;line-height:1;cursor:pointer;}
+  .skc-x:hover{background:#EEF0F4;color:#2A2F3A;}
+  .skc-body{flex:1;min-height:0;overflow-y:auto;padding:0 20px 14px;}
+  .skc-d1{margin:0;font-size:14px;line-height:1.45;color:#2A2F3A;}
+  .skc-d2{margin:6px 0 0;font-size:13px;line-height:1.45;color:#6B7589;}
+  .skc-lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A93A8;margin-bottom:6px;}
+  .skc-terms{margin-top:16px;}
+  .skc-tr{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:13px;}
+  .skc-tr + .skc-tr{margin-top:2px;}
+  .skc-tr.on{background:#FDECEA;box-shadow:inset 3px 0 0 var(--forti-red);}
+  .skc-tt{font-weight:600;color:#4A5168;}
+  .skc-ts{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#6B7589;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .skc-tp{font-weight:700;font-variant-numeric:tabular-nums;}
+  .skc-price{margin-top:16px;display:flex;align-items:baseline;justify-content:space-between;padding:10px 12px;border-radius:8px;background:#F7F8FA;}
+  .skc-price .skc-lbl{margin:0;}
+  .skc-price b{font-size:18px;font-variant-numeric:tabular-nums;}
+  .skc-note{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#6B7589;}
+  .skc-more{margin-top:14px;border-top:1px solid #EEF0F4;padding-top:10px;}
+  .skc-more summary{cursor:pointer;font-size:13px;font-weight:600;color:#C0392B;padding:4px 0;}
+  .skc-more dl{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:6px 12px;margin:10px 0 0;font-size:12.5px;}
+  .skc-more dt{color:#8A93A8;}
+  .skc-more dd{margin:0;color:#2A2F3A;overflow-wrap:anywhere;}
+  .skc-foot{display:flex;align-items:center;gap:12px;padding:12px 20px 16px;border-top:1px solid #EEF0F4;}
+  .skc-qty{display:flex;align-items:center;border:1px solid #DDE1E9;border-radius:8px;overflow:hidden;}
+  .skc-qty button{width:36px;height:38px;border:0;background:#F7F8FA;color:#2A2F3A;font-size:18px;cursor:pointer;}
+  .skc-qty button:hover{background:#EEF0F4;}
+  .skc-qty input{width:52px;height:38px;border:0;border-left:1px solid #DDE1E9;border-right:1px solid #DDE1E9;text-align:center;font:inherit;font-size:15px;-moz-appearance:textfield;}
+  .skc-qty input::-webkit-inner-spin-button,.skc-qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+  .skc-add{flex:1;height:40px;justify-content:center;}
+  @media (max-width:600px){
+    #skc{align-items:flex-end;padding:0;}
+    .skc-box{width:100%;max-height:88vh;border-radius:16px 16px 0 0;}
+    .skc-x{width:44px;height:44px;}
+    .skc-qty button{width:44px;height:44px;}
+    .skc-qty input{height:44px;font-size:16px;}
+    .skc-add{height:44px;}
+    .skc-foot{padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+  }
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  /* Sidebar layout: sticky New BOM + search on top, groups, pinned footer */
+  .nav-top{position:sticky;top:0;z-index:3;background:var(--forti-sidebar);padding-bottom:10px;}
+  .nav-search-wrap{padding:10px 12px 0;}
+  .nav-kbd{position:absolute;right:7px;top:50%;transform:translateY(-50%);min-width:16px;height:16px;padding:0 4px;border:1px solid #4C5468;border-radius:3px;font:600 10px/14px ui-monospace,SFMono-Regular,Menlo,monospace;color:#8A93A8;text-align:center;pointer-events:none;}
+  #nav-search-input:focus ~ .nav-kbd,#nav-search-input:not(:placeholder-shown) ~ .nav-kbd{display:none;}
+  @media (hover:none){ .nav-kbd{display:none;} }
+  .nav-fixed{padding-bottom:4px;}
+  .ng{border-top:1px solid var(--forti-border);}
+  .ng[hidden]{display:none;}
+  .ng-h{display:flex;align-items:center;gap:6px;width:100%;padding:13px 12px 7px 16px;background:none;border:0;color:var(--forti-text-muted);font:inherit;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-align:left;}
+  .ng-h:hover{color:var(--forti-text-secondary);}
+  .ng-h:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:-2px;}
+  .ng-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ng-n{font-size:10px;font-weight:600;letter-spacing:0;color:var(--forti-text-muted);background:rgba(255,255,255,.07);border-radius:8px;padding:0 6px;line-height:16px;}
+  .ng:not(.closed) .ng-n,.ng-n:empty{display:none;}
+  .ng-chev{width:12px;height:12px;margin-left:auto;flex-shrink:0;transition:transform .15s ease;}
+  .ng.closed .ng-chev{transform:rotate(-90deg);}
+  .ng.closed .ng-b{display:none;}
+  .ng-b{padding-bottom:8px;}
+  .ng-b .nsl{padding:10px 16px 4px;font-size:9.5px;color:#4E5669;}
+  #sidebar.searching .ng.closed .ng-b{display:block;}
+  #sidebar.searching .ng.closed .ng-chev{transform:none;}
+  #sidebar.searching .ng.nomatch{display:none;}
+  .ni.ni-cta .ni-label{color:#FF8A7F;font-weight:500;}
+  .ni.ni-cta .ni-icon{color:#FF8A7F;opacity:1;}
+  .ni-meta{margin-left:auto;font-size:10.5px;color:#6FCF97;white-space:nowrap;}
+  .nav-foot{position:sticky;bottom:0;z-index:3;margin-top:auto;display:flex;background:var(--forti-sidebar);border-top:1px solid var(--forti-border);padding:4px;}
+  .ni.nf{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:7px 4px;border-left:0;border-radius:6px;text-decoration:none;min-width:0;}
+  .ni.nf .ni-label{font-size:11px;}
+  .ni.nf .ni-icon{width:17px;height:17px;}
+  .ni.nf.active{background:var(--forti-sidebar-active);box-shadow:inset 0 -2px 0 var(--forti-red);}
+  .ni.nf.match{background:rgba(238,49,36,.14);box-shadow:inset 0 0 0 1px rgba(238,49,36,.55);}
+  @media (max-width:768px){
+    .ng-h{min-height:44px;padding-top:8px;padding-bottom:8px;}
+    .ni.nf{min-height:48px;}
+    #sidebar .ni:not(.nf){min-height:44px;}
+    #nav-search-clear{padding:6px 8px;right:2px;font-size:18px;}
+    #nav-search-input{font-size:16px;padding-top:9px;padding-bottom:9px;}
+  }
 
   /* CONTENT */
   /* color: body text is near-white for the dark chrome; content panes are light,
@@ -458,6 +579,9 @@
   .bi.row-dragging{opacity:.4;}
   .bi.bi-flash{animation:bi-flash 1.8s ease;}
   @keyframes bi-flash{0%,40%{background:#FFF1D6;box-shadow:inset 3px 0 0 #F0A23C;}100%{background:transparent;box-shadow:none;}}
+  .bi.bi-added{animation:bi-added 2.6s ease;}
+  @keyframes bi-added{0%,45%{background:#E3F5EA;box-shadow:inset 3px 0 0 #2E9E5B;}100%{background:transparent;box-shadow:none;}}
+  @media (prefers-reduced-motion:reduce){ .bi.bi-added{animation:none;background:#E3F5EA;box-shadow:inset 3px 0 0 #2E9E5B;} }
   .bi.row-drag-over{background:#FEF0EE;box-shadow:inset 3px 0 0 #EE3124;}
 
   /* Narrower product cards: drop the list-price column */
@@ -639,7 +763,7 @@
 
   /* Mobile responsive sidebar */
   @media (max-width:768px) {
-    #sidebar{position:fixed;top:var(--hh);left:0;bottom:0;z-index:100;width:240px!important;transform:translateX(-100%);transition:transform .25s ease;}
+    #sidebar{position:fixed;top:var(--hh);left:0;bottom:0;z-index:100;width:min(300px,86vw)!important;transform:translateX(-100%);transition:transform .25s ease;}
     #sidebar.open{transform:translateX(0);box-shadow:4px 0 24px rgba(0,0,0,.45);}
   }
 
@@ -807,7 +931,7 @@
 
   @media print {
     body{background:#fff;overflow:auto;height:auto;}
-    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal{display:none!important;}
+    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal,#skc,#notif-panel{display:none!important;}
     #main{display:block;}
     #pbv{display:block!important;overflow:visible;}
     .pbv-inner{padding:0;max-width:none;gap:16px;}
@@ -882,54 +1006,76 @@
   <div id="notif-promo" hidden></div>
 </div>
 
+<div id="skc" role="dialog" aria-modal="true" aria-labelledby="skc-sku" hidden onclick="if(event.target===this)closeSkuCard()">
+  <div class="skc-box">
+    <div class="skc-head">
+      <div class="skc-hd"><div class="skc-chips" id="skc-chips"></div><div class="skc-sku" id="skc-sku"></div></div>
+      <button type="button" class="skc-x" onclick="closeSkuCard()" aria-label="Close">&times;</button>
+    </div>
+    <div class="skc-body" id="skc-body"></div>
+    <div class="skc-foot">
+      <div class="skc-qty" role="group" aria-label="Quantity">
+        <button type="button" onclick="skcQty(-1)" aria-label="One fewer">&minus;</button>
+        <input id="skc-qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Quantity" onkeydown="if(event.key==='Enter'){event.preventDefault();skcAdd();}">
+        <button type="button" onclick="skcQty(1)" aria-label="One more">+</button>
+      </div>
+      <button type="button" class="tb-btn tb-primary skc-add" id="skc-add" onclick="skcAdd()">Add to BOM</button>
+    </div>
+  </div>
+</div>
+
 <div id="sidebar-overlay" onclick="closeSidebar()"></div>
 <div id="main" role="presentation">
-  <nav id="sidebar" aria-label="Product navigation">
-    <div class="nav-action-wrap">
+  <nav id="sidebar" aria-label="Navigation">
+    <div class="nav-top">
+      <div class="nav-action-wrap">
       <button class="nav-action" id="new-bom-btn" onclick="newProject()" title="Clear the current BOM and its project details and start fresh">
         <svg viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M7 1H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5L7 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 1v4h4" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 6.2v3.6M4.7 8h3.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         New BOM
       </button>
     </div>
-    <div class="nsl" style="padding-bottom:4px;">Project</div>
-    <div class="ni proj" id="nav-proj" onclick="showPBV()" tabindex="0" role="button">
+      <div class="nav-search-wrap" role="search">
+        <div class="nav-search-field">
+          <input id="nav-search-input" type="text" placeholder="Search parts &amp; products" aria-label="Search part numbers, products and settings" aria-describedby="nav-search-hint" oninput="filterNav(this.value)" onkeydown="navSearchKey(event)" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <svg class="nav-search-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="5.2" cy="5.2" r="3.4" stroke="currentColor" stroke-width="1.3"/><path d="M7.8 7.8l2.4 2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <kbd class="nav-kbd" aria-hidden="true">/</kbd>
+          <button id="nav-search-clear" type="button" onclick="clearNavSearch()" title="Clear" aria-label="Clear search">&times;</button>
+        </div>
+        <span id="nav-search-hint" class="sr-only">Filters the menu and searches the price list. Press / to jump here.</span>
+      </div>
+    </div>
+    <div class="nav-fixed" id="nav-bom">
+    <div class="ni proj" id="nav-proj" onclick="showPBV()" tabindex="0" role="button" data-kw="bom cart project current open">
       <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="#E8EAF0" stroke-width="1.2"/><path d="M5 6h8M5 9h8M5 12h5" stroke="#E8EAF0" stroke-width="1.2" stroke-linecap="round"/></svg>
       <span class="ni-label">Current BOM</span>
       <span id="nav-bom-save-dot" class="save-dot" style="margin-left:2px;"></span>
       <span class="ni-badge" id="sb-badge">0</span>
     </div>
-    <div class="ni" id="nav-saved" onclick="showSavedProjects()" tabindex="0" role="button">
+    <div class="ni" id="nav-saved" onclick="showSavedProjects()" tabindex="0" role="button" data-kw="saved projects open load history versions restore">
       <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2"/><rect x="5" y="2" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.1"/><rect x="4" y="9" width="10" height="5" rx="1" stroke="currentColor" stroke-width="1.1"/></svg>
       <span class="ni-label">Saved BOMs</span>
       <span class="ni-badge" id="sp-badge">0</span>
     </div>
-    <div class="n-sep" style="margin-top:8px;"></div>
-    <div class="nsl">Products</div>
-    <div class="nav-search-wrap">
-      <div class="nav-search-field">
-        <input id="nav-search-input" type="text" placeholder="Filter products &amp; plugins…" aria-label="Filter products and plugins" oninput="filterNav(this.value)" autocomplete="off" spellcheck="false">
-        <svg class="nav-search-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="5.2" cy="5.2" r="3.4" stroke="currentColor" stroke-width="1.3"/><path d="M7.8 7.8l2.4 2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        <button id="nav-search-clear" onclick="clearNavSearch()" title="Clear" aria-label="Clear product filter">&times;</button>
-      </div>
     </div>
-    <div id="nav-items"><div class="n-load">Scanning products…</div></div>
-    <div id="plugin-nav-items"></div>
-    <div class="n-sep"></div>
-    <div class="nsl">Configuration</div>
-    <div class="ni" id="nav-settings" onclick="showSettings()" tabindex="0" role="button">
-      <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.2" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.8v1.8M9 14.4v1.8M3.92 3.92l1.27 1.27M12.81 12.81l1.27 1.27M1.8 9h1.8M14.4 9h1.8M3.92 14.08l1.27-1.27M12.81 5.19l1.27-1.27" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <span class="ni-label">Settings</span>
+    <section class="ng" id="ng-pp" data-ng="pp">
+      <button type="button" class="ng-h" id="ng-h-pp" aria-expanded="true" aria-controls="nav-pp-items" onclick="toggleNavGroup('pp')"><span class="ng-t">Part numbers &amp; pricing</span><span class="ng-n"></span><svg class="ng-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ng-b" id="nav-pp-items" role="group" aria-labelledby="ng-h-pp"></div>
+    </section>
+    <section class="ng" id="ng-products" data-ng="products">
+      <button type="button" class="ng-h" id="ng-h-products" aria-expanded="true" aria-controls="nav-items" onclick="toggleNavGroup('products')"><span class="ng-t">Products</span><span class="ng-n"></span><svg class="ng-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ng-b" id="nav-items" role="group" aria-labelledby="ng-h-products"><div class="n-load">Scanning products…</div></div>
+    </section>
+    <section class="ng" id="ng-plugins" data-ng="plugins" hidden>
+      <button type="button" class="ng-h" id="ng-h-plugins" aria-expanded="true" aria-controls="plugin-nav-items" onclick="toggleNavGroup('plugins')"><span class="ng-t">Plugins</span><span class="ng-n"></span><svg class="ng-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ng-b" id="plugin-nav-items" role="group" aria-labelledby="ng-h-plugins"></div>
+    </section>
+    <div id="nav-sku-results" aria-live="polite" hidden></div>
+    <div id="nav-nomatch" class="n-load" hidden>Nothing matches your search.</div>
+    <div class="nav-foot">
+      <div class="ni nf" id="nav-settings" onclick="showSettings()" tabindex="0" role="button" data-kw="settings preferences price list pricing upload replace round cents default term engineer scope undo storage plugins install"><svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.2" stroke="currentColor" stroke-width="1.2"/><path d="M9 1.8v1.8M9 14.4v1.8M3.92 3.92l1.27 1.27M12.81 12.81l1.27 1.27M1.8 9h1.8M14.4 9h1.8M3.92 14.08l1.27-1.27M12.81 5.19l1.27-1.27" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="ni-label">Settings</span></div>
+      <a class="ni nf" id="nav-help" href="docs/help-faq.html" target="_blank" rel="noopener" data-kw="help faq docs documentation how guide"><svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#8A93A8" stroke-width="1.2"/><path d="M9 10.5v-.4c0-.4.2-.7.6-.9.9-.4 1.4-1.6.6-2.6A2 2 0 0 0 7 8" stroke="#8A93A8" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="12.5" r=".75" fill="#8A93A8"/></svg><span class="ni-label">Help</span></a>
+      <div class="ni nf" id="nav-about" onclick="showAbout()" tabindex="0" role="button" data-kw="about version disclaimer"><svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#8A93A8" stroke-width="1.2"/><path d="M9 8v5M9 6.5v.5" stroke="#8A93A8" stroke-width="1.4" stroke-linecap="round"/></svg><span class="ni-label">About</span></div>
     </div>
-    <div class="n-sep"></div>
-    <div class="nsl">Info</div>
-    <div class="ni" onclick="showAbout()" tabindex="0" role="button">
-      <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#8A93A8" stroke-width="1.2"/><path d="M9 8v5M9 6.5v.5" stroke="#8A93A8" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <span class="ni-label">About</span>
-    </div>
-    <a class="ni" href="docs/help-faq.html" target="_blank" rel="noopener" style="text-decoration:none;">
-      <svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#8A93A8" stroke-width="1.2"/><path d="M9 10.5v-.4c0-.4.2-.7.6-.9.9-.4 1.4-1.6.6-2.6A2 2 0 0 0 7 8" stroke="#8A93A8" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="12.5" r=".75" fill="#8A93A8"/></svg>
-      <span class="ni-label">Help & FAQ</span>
-    </a>
   </nav>
 
   <main id="content" role="main" aria-label="Product configurator and BOM">
@@ -1611,8 +1757,8 @@ const CATALOG = [
   { file:'fortisiem-bomgen.html', label:'FortiSIEM', cat:'Management' },
   { file: 'fortisoar-bomgen.html', label: 'FortiSOAR', cat: 'Management' },
   { file:'fortiflex-bomgen.html', label:'FortiFlex', cat:'Licensing' },
+  { file:'asku.html', label:'Search price list', cat:'Pricing', pricingOnly:true },
   { file:'pricing-quotes.html', label:'Pricing & Quotes', cat:'Pricing', pricingOnly:true },
-  { file:'asku.html', label:'Pricing Dataset Search', cat:'Pricing', pricingOnly:true },
   // Opens the Add part numbers dialog (see buildNav) rather than its older full-page copy.
   { file:'custom-sku-bomgen.html', label:'Add part numbers', cat:'Part Numbers', opensSkuDialog:true },
   //{ file:'placeholder-bomgen.html',  label:'Placeholder',    cat:'Demo' },
@@ -1766,6 +1912,8 @@ function updateSavedBadge() {
 
 // ── ICONS ──────────────────────────────────────────────────────────────────
 function iconSvg(file) {
+  if (file === 'asku.html') return `<svg class="ni-icon" viewBox="0 0 18 18" fill="none"><circle cx="7.8" cy="7.8" r="4.8" stroke="currentColor" stroke-width="1.2"/><path d="M11.4 11.4l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  if (file === 'pricing-quotes.html') return `<svg class="ni-icon" viewBox="0 0 18 18" fill="none"><path d="M4 2h7l3 3v11H4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.6 8.2c-.3-.5-.9-.8-1.6-.8-.9 0-1.6.5-1.6 1.2 0 1.6 3.3.9 3.3 2.5 0 .7-.7 1.2-1.7 1.2-.7 0-1.3-.3-1.6-.8M9 6.6v.8M9 12.3v.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>`;
   if (file.startsWith('fortigate'))   return `<svg class="ni-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7h8M5 9.5h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
   if (file.startsWith('fortiswitch')) return `<svg class="ni-icon" viewBox="0 0 18 18" fill="none"><rect x="2" y="6" width="14" height="6" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="5" cy="9" r="1" fill="currentColor"/><circle cx="8" cy="9" r="1" fill="currentColor"/><circle cx="11" cy="9" r="1" fill="currentColor"/></svg>`;
   if (file.startsWith('fortiap'))     return `<svg class="ni-icon" viewBox="0 0 18 18" fill="none"><path d="M9 11a3 3 0 0 1 0-6M9 11a3 3 0 0 0 0-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M6 13.5A6 6 0 0 1 3 8M12 13.5A6 6 0 0 0 15 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="9" cy="9" r="1" fill="currentColor"/></svg>`;
@@ -1819,38 +1967,96 @@ document.addEventListener('error', e => {
 }, true);
 
 // ── NAV BUILD ────────────────────────────────────────────────────────────────
+// Sidebar keywords so the search finds a page by what it does, not only its name
+const NAV_KW = {
+  'custom-sku-bomgen.html': 'add part numbers sku skus custom paste manual enter',
+  'asku.html': 'search price list dataset sku lookup find part numbers',
+  'pricing-quotes.html': 'pricing quotes quote discount sfdc salesforce export',
+};
+const NAV_TOP_CATS = ['Part Numbers', 'Pricing'];   // shown in "Part numbers & pricing"
 async function buildNav() {
   const c = document.getElementById('nav-items');
+  const pp = document.getElementById('nav-pp-items');
   const groups = {};
   for (const p of CATALOG) { if (!groups[p.cat]) groups[p.cat]=[]; groups[p.cat].push(p); }
-  const [fileChecks, pricingData] = await Promise.all([
+  const [fileChecks, hasPricing] = await Promise.all([
     Promise.all(CATALOG.map(p => exists(`products/${p.file}`))),
-    getPricingIDB()
+    loadPriceIndex()
   ]);
   const existsMap = new Map(CATALOG.map((p, i) => [p.file, fileChecks[i]]));
+  const navItem = p => {
+    const el = document.createElement('div'); el.className='ni'; el.tabIndex=0; el.setAttribute('role','button');
+    el.dataset.productPath = `products/${p.file}`;
+    if (NAV_KW[p.file]) el.dataset.kw = NAV_KW[p.file];
+    el.innerHTML = `${icon(p.file)}<span class="ni-label">${p.label}</span>`;
+    el.onclick = p.opensSkuDialog
+      ? () => { closeSidebar(); openSkuModal(); }
+      : () => loadProduct(`products/${p.file}`, p.label, el);
+    return el;
+  };
+  const keep = p => existsMap.get(p.file) && !(p.pricingOnly && !hasPricing);
+  // Part numbers & pricing
+  const top = document.createDocumentFragment();
+  for (const cat of NAV_TOP_CATS) for (const p of (groups[cat] || []).filter(keep)) top.appendChild(navItem(p));
+  const st = document.createElement('div'); st.className = 'ni' + (hasPricing ? '' : ' ni-cta'); st.tabIndex = 0; st.setAttribute('role','button');
+  st.id = 'nav-pl';
+  st.dataset.kw = 'price list pricing upload replace add install';
+  if (hasPricing) {
+    st.title = `${_plMeta.name}${_plMeta.effectiveDate ? ' · effective ' + _plMeta.effectiveDate : ''} (manage in Settings)`;
+    st.innerHTML = `${NAV_TAG_ICON}<span class="ni-label">Price list</span><span class="ni-meta">Loaded</span>`;
+    st.onclick = () => showSettings('pricing');
+  } else {
+    st.innerHTML = `${NAV_TAG_ICON}<span class="ni-label">Add a price list</span>`;
+    st.onclick = () => { closeSidebar(); pickPriceList(); };
+  }
+  top.appendChild(st);
+  pp.replaceChildren(top);
+  // Products, with their categories as headings
   const frag = document.createDocumentFragment();
   let any = false;
   for (const [cat, prods] of Object.entries(groups)) {
-    const items = prods.filter(p => {
-      if (!existsMap.get(p.file)) return false;
-      if (p.pricingOnly && !pricingData?.data?.rows?.length) return false;
-      return true;
-    });
+    if (NAV_TOP_CATS.includes(cat)) continue;
+    const items = prods.filter(keep);
     if (!items.length) continue;
     any = true;
-    const lbl = document.createElement('div'); lbl.className='nsl'; lbl.textContent=cat; lbl.style.paddingTop='14px'; frag.appendChild(lbl);
-    for (const p of items) {
-      const el = document.createElement('div'); el.className='ni'; el.tabIndex=0; el.setAttribute('role','button');
-      el.dataset.productPath = `products/${p.file}`;
-      el.innerHTML = `${icon(p.file)}<span class="ni-label">${p.label}</span>`;
-      el.onclick = p.opensSkuDialog
-        ? () => { closeSidebar(); openSkuModal(); }
-        : () => loadProduct(`products/${p.file}`, p.label, el);
-      frag.appendChild(el);
-    }
+    const lbl = document.createElement('div'); lbl.className='nsl'; lbl.textContent=cat; frag.appendChild(lbl);
+    for (const p of items) frag.appendChild(navItem(p));
   }
   if (!any) { const msg = document.createElement('div'); msg.className='n-load'; msg.textContent='No product files found in products/'; frag.appendChild(msg); }
   c.replaceChildren(frag);
+  _updateNavCounts();
+  const q = document.getElementById('nav-search-input');
+  if (q && q.value) filterNav(q.value);
+}
+const NAV_TAG_ICON = '<svg class="ni-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.5 3.2v4.6l7.6 7.6 5.3-5.3-7.6-7.6H3.2a.7.7 0 0 0-.7.7z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="5.9" cy="6.6" r="1.1" fill="currentColor"/></svg>';
+
+// ── SIDEBAR GROUPS (collapsible, remembered) ─────────────────────────────────
+const NAV_GROUPS_KEY = 'fabricbom_nav_groups';
+function _navGroupState() {
+  try { return JSON.parse(localStorage.getItem(NAV_GROUPS_KEY) || '{}') || {}; } catch(_) { return {}; }
+}
+function applyNavGroups() {
+  const st = _navGroupState();
+  document.querySelectorAll('#sidebar .ng').forEach(g => {
+    const closed = !!st[g.dataset.ng];
+    g.classList.toggle('closed', closed);
+    g.querySelector('.ng-h').setAttribute('aria-expanded', String(!closed));
+  });
+}
+function toggleNavGroup(key, open) {
+  const st = _navGroupState();
+  const g = document.getElementById('ng-' + key);
+  if (!g) return;
+  const closed = open === undefined ? !g.classList.contains('closed') : !open;
+  st[key] = closed;
+  try { localStorage.setItem(NAV_GROUPS_KEY, JSON.stringify(st)); } catch(_) {}
+  applyNavGroups();
+}
+function _updateNavCounts() {
+  document.querySelectorAll('#sidebar .ng').forEach(g => {
+    const n = g.querySelectorAll('.ng-b .ni').length;
+    g.querySelector('.ng-n').textContent = n || '';
+  });
 }
 async function exists(path) { try { return (await fetch(path,{method:'HEAD'})).ok; } catch { return false; } }
 
@@ -1884,7 +2090,7 @@ async function _restoreNavState() {
     case 'about': showAbout(); return true;
     case 'product':
       if (state.path && state.label) {
-        const navEl = document.querySelector(`#nav-items .ni[data-product-path="${CSS.escape(state.path)}"]`);
+        const navEl = document.querySelector(`#sidebar .ni[data-product-path="${CSS.escape(state.path)}"]`);
         loadProduct(state.path, state.label, navEl);
         return true;
       }
@@ -2039,12 +2245,14 @@ async function renderPluginNav() {
   const plugins = loadPlugins();
   const container = document.getElementById('plugin-nav-items');
   container.innerHTML = '';
+  document.getElementById('ng-plugins').hidden = !plugins.length;
+  _updateNavCounts();
   if (!plugins.length) return;
   const groups = {};
   for (const p of plugins) { const cat = p.category||'Tools'; if (!groups[cat]) groups[cat]=[]; groups[cat].push(p); }
-  const sep = document.createElement('div'); sep.className='n-sep'; container.appendChild(sep);
+  const many = Object.keys(groups).length > 1;
   for (const [cat, items] of Object.entries(groups)) {
-    const lbl = document.createElement('div'); lbl.className='nsl'; lbl.textContent=cat; lbl.style.paddingTop='14px'; container.appendChild(lbl);
+    if (many) { const lbl = document.createElement('div'); lbl.className='nsl'; lbl.textContent=cat; container.appendChild(lbl); }
     for (const p of items) {
       const el = document.createElement('div'); el.className='ni'; el.id=`nav-plugin-${p.id}`; el.tabIndex=0; el.setAttribute('role','button');
       el.innerHTML = `${pluginNavIcon(p.icon)}<span class="ni-label">${p.name}</span>`;
@@ -2059,6 +2267,7 @@ async function renderPluginNav() {
       container.appendChild(el);
     }
   }
+  _updateNavCounts();
 }
 
 function _plugEsc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -2158,34 +2367,191 @@ function initPluginDropZone() {
 }
 
 
+// ── SIDEBAR SEARCH ───────────────────────────────────────────────────────────
+// One box: filters the menu in place (every group opens while you type) and,
+// with a price list loaded, lists matching part numbers below the menu matches.
+function _navHit(el, toks) {
+  const hay = ((el.querySelector('.ni-label') || {}).textContent + ' ' + (el.dataset.kw || '')).toLowerCase();
+  return toks.every(t => hay.includes(t));
+}
+let _navSkuTimer = null;
 function filterNav(q) {
-  document.getElementById('nav-search-clear').style.display = q ? 'block' : 'none';
-  const term = q.toLowerCase();
-  document.querySelectorAll('#nav-items .ni').forEach(el => {
-    el.style.display = (!term || el.querySelector('.ni-label').textContent.toLowerCase().includes(term)) ? '' : 'none';
+  const raw = String(q || '');
+  const term = raw.trim().toLowerCase();
+  const toks = term.split(/\s+/).filter(Boolean);
+  document.getElementById('nav-search-clear').style.display = raw ? 'block' : 'none';
+  const sb = document.getElementById('sidebar');
+  sb.classList.toggle('searching', toks.length > 0);
+  let menuHits = 0;
+  document.querySelectorAll('#nav-bom .ni, #sidebar .ng .ni').forEach(el => {
+    const on = !toks.length || _navHit(el, toks);
+    el.style.display = on ? '' : 'none';
+    if (on && toks.length && !el.closest('.ng[hidden]')) menuHits++;
   });
-  document.querySelectorAll('#nav-items .nsl').forEach(lbl => {
+  document.querySelectorAll('#sidebar .ng .nsl').forEach(lbl => {
     let sib = lbl.nextElementSibling, anyVisible = false;
     while (sib && !sib.classList.contains('nsl')) { if (sib.style.display !== 'none') anyVisible = true; sib = sib.nextElementSibling; }
     lbl.style.display = anyVisible ? '' : 'none';
   });
-  const pluginContainer = document.getElementById('plugin-nav-items');
-  if (!pluginContainer) return;
-  pluginContainer.querySelectorAll('.ni').forEach(el => {
-    el.style.display = (!term || el.querySelector('.ni-label').textContent.toLowerCase().includes(term)) ? '' : 'none';
+  document.querySelectorAll('#sidebar .ng').forEach(g => {
+    const any = [...g.querySelectorAll('.ng-b .ni')].some(el => el.style.display !== 'none');
+    g.classList.toggle('nomatch', toks.length > 0 && !any);
   });
-  pluginContainer.querySelectorAll('.nsl').forEach(lbl => {
-    let sib = lbl.nextElementSibling, anyVisible = false;
-    while (sib && !sib.classList.contains('nsl')) { if (sib.style.display !== 'none') anyVisible = true; sib = sib.nextElementSibling; }
-    lbl.style.display = anyVisible ? '' : 'none';
+  document.querySelectorAll('.nav-foot .ni').forEach(el => {
+    const m = toks.length > 0 && _navHit(el, toks);
+    el.classList.toggle('match', m);
+    if (m) menuHits++;
   });
-  const sep = pluginContainer.querySelector('.n-sep');
-  if (sep) {
-    const anyPluginVisible = [...pluginContainer.querySelectorAll('.ni')].some(el => el.style.display !== 'none');
-    sep.style.display = anyPluginVisible ? '' : 'none';
+  _navMenuHits = menuHits;
+  clearTimeout(_navSkuTimer);
+  if (!toks.length) { renderNavSkuResults(''); return; }
+  _navSkuTimer = setTimeout(() => renderNavSkuResults(term), 120);
+}
+let _navMenuHits = 0;
+function clearNavSearch() { const i=document.getElementById('nav-search-input'); i.value=''; filterNav(''); i.focus(); }
+function _navResultEls() {
+  return [...document.querySelectorAll('#sidebar .ni, #nav-sku-results .nsr, #nav-sku-results .nsr-all')]
+    .filter(el => el.offsetParent && el.style.display !== 'none' && !el.closest('.nav-top'));
+}
+function navSearchKey(e) {
+  const inp = e.currentTarget;
+  if (e.key === 'Escape') {
+    if (inp.value) { e.preventDefault(); clearNavSearch(); }
+    else inp.blur();
+    return;
+  }
+  if (e.key === 'ArrowDown') {
+    const first = _navResultEls()[0];
+    if (first) { e.preventDefault(); first.focus(); }
+    return;
+  }
+  if (e.key === 'Enter' && inp.value.trim()) {
+    e.preventDefault();
+    const first = _navResultEls().find(el => !el.classList.contains('nsr-all'));
+    if (first) first.click();
   }
 }
-function clearNavSearch() { const i=document.getElementById('nav-search-input'); i.value=''; filterNav(''); i.focus(); }
+// Arrow keys move through the results while one has focus
+document.getElementById('sidebar').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  if (!document.getElementById('sidebar').classList.contains('searching')) return;
+  const els = _navResultEls();
+  const i = els.indexOf(document.activeElement);
+  if (i === -1) return;
+  e.preventDefault();
+  if (e.key === 'ArrowUp' && i === 0) { document.getElementById('nav-search-input').focus(); return; }
+  const next = els[i + (e.key === 'ArrowDown' ? 1 : -1)];
+  if (next) next.focus();
+});
+// "/" or Ctrl/⌘+K jumps to the search from anywhere
+function focusNavSearch() {
+  const sb = document.getElementById('sidebar');
+  if (window.innerWidth <= 768) { if (!sb.classList.contains('open')) toggleSidebar(); }
+  else if (sb.classList.contains('collapsed')) toggleSidebar();
+  const inp = document.getElementById('nav-search-input');
+  inp.focus(); inp.select();
+}
+document.addEventListener('keydown', e => {
+  const k = e.key;
+  const typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]');
+  if ((k === 'k' || k === 'K') && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); focusNavSearch(); return; }
+  if (k === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (document.querySelector('#sku-modal.on, #ri-modal.on') || !document.getElementById('skc').hidden) return;
+    e.preventDefault(); focusNavSearch();
+  }
+});
+
+// Part numbers in the price list, one result per part number (term versions
+// collapse to -DD the way the Add part numbers search shows them).
+function _buildSkuSearch() {
+  if (!_plBySku) return null;
+  const groups = new Map();
+  for (const [SKU, v] of _plBySku) {
+    const st = skuTermOf(SKU);
+    const vs = st && _termIdx ? _termIdx.get(_termKey(SKU)) : null;
+    const key = vs && vs.size > 1 ? _withTerm(SKU, 'DD') : SKU;
+    let g = groups.get(key);
+    if (!g) groups.set(key, g = { key, skus: [], row: v.row });
+    g.skus.push(SKU);
+  }
+  const out = [];
+  for (const g of groups.values()) {
+    let desc = '';
+    if (/-DD$/.test(g.key) && g.skus.length > 1) {
+      const t = TERM_ORDER.find(t => { const h = _plBySku.get(_withTerm(g.key, t)); return h && h.desc; });
+      desc = t ? _stripYears(_plBySku.get(_withTerm(g.key, t)).desc) : '';
+      if (t) g.row = _plBySku.get(_withTerm(g.key, t)).row;
+    } else desc = (_plBySku.get(g.key) || {}).desc || '';
+    g.desc = desc;
+    g.k = g.key.toLowerCase();
+    g.hay = (g.key + ' ' + g.skus.join(' ') + ' ' + desc + ' ' + (g.row['Product Family Group'] || '') + ' ' + (g.row['Product Type'] || '')).toLowerCase();
+    out.push(g);
+  }
+  return out;
+}
+function searchPriceList(term, limit) {
+  if (!_plBySku) return { total: 0, items: [] };
+  if (!_skuSearch) _skuSearch = _buildSkuSearch();
+  const toks = term.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!toks.length) return { total: 0, items: [] };
+  const hits = [];
+  for (const g of _skuSearch) {
+    if (!toks.every(t => g.hay.includes(t))) continue;
+    const t0 = toks[0];
+    const rank = g.k.startsWith(t0) ? 0 : g.k.includes(t0) ? 1 : 2;
+    hits.push([rank, g]);
+  }
+  hits.sort((a, b) => a[0] - b[0] || a[1].key.length - b[1].key.length || (a[1].key < b[1].key ? -1 : 1));
+  return { total: hits.length, items: hits.slice(0, limit).map(x => x[1]) };
+}
+const TERM_SHORT = { 12: '1 yr', 24: '2 yr', 36: '3 yr', 48: '4 yr', 60: '5 yr' };
+// What a result costs in this BOM: the version the project term would use
+function _skuPriceLabel(key) {
+  const pt = getCurrentTerm();
+  const eff = effectiveRow({ sku: key }, pt, false).sku;
+  const p = plPrice(eff);
+  const t = skuTermOf(eff);
+  if (p != null && p !== '') return fmtMoney(p) + (/-DD$/.test(key) && t && t !== 'DD' ? ` · ${TERM_SHORT[t] || t}` : '');
+  if (/-DD$/.test(key)) {
+    const vs = _termIdx && _termIdx.get(_termKey(key));
+    const prices = vs ? TERM_ORDER.filter(t => vs.has(t)).map(t => Number(plPrice(_withTerm(key, t)))).filter(n => !isNaN(n)) : [];
+    if (prices.length) return 'from ' + fmtMoney(Math.min(...prices));
+  }
+  return 'No price';
+}
+const NSR_PLUS = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function renderNavSkuResults(term) {
+  const box = document.getElementById('nav-sku-results');
+  const none = document.getElementById('nav-nomatch');
+  if (!term || term.length < 2) {
+    box.hidden = true; box.innerHTML = '';
+    none.hidden = !(term && !_navMenuHits);
+    return;
+  }
+  if (!_plBySku) {
+    const looksLikeSku = /\d|-/.test(term);
+    box.hidden = !looksLikeSku;
+    box.innerHTML = looksLikeSku ? `<div class="nsr-h">Price list</div><button type="button" class="nsr-all" onclick="pickPriceList()">Add a price list to search part numbers</button>` : '';
+    none.hidden = !!_navMenuHits || looksLikeSku;
+    return;
+  }
+  const { total, items } = searchPriceList(term, 5);
+  none.hidden = !!(_navMenuHits || total);
+  if (!total) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="nsr-h">Price list<span class="nsr-n">${total.toLocaleString()} ${total === 1 ? 'match' : 'matches'}</span></div>` +
+    items.map(g => `<div class="nsr" role="button" tabindex="0" data-sku="${h(g.key)}" onclick="openSkuCard(this.dataset.sku)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="${h(g.key)} — show details">` +
+      `<div class="nsr-1"><span class="nsr-sku">${h(g.key)}</span>` +
+      `<button type="button" class="nsr-add" aria-label="Add ${h(g.key)} to the BOM" title="Add to the end of the BOM" onclick="event.stopPropagation();quickAddSku(this.closest('.nsr').dataset.sku,1,this)">${NSR_PLUS}</button></div>` +
+      `<div class="nsr-2"><b>${h(_skuPriceLabel(g.key))}</b>${g.desc ? ' · ' + h(g.desc) : ''}</div></div>`).join('') +
+    (total > items.length ? `<button type="button" class="nsr-all" onclick="openPriceSearch()">See all ${total.toLocaleString()} in Search price list →</button>` : '');
+}
+function openPriceSearch(q) {
+  q = q != null ? q : document.getElementById('nav-search-input').value.trim();
+  const el = document.querySelector('#sidebar .ni[data-product-path="products/asku.html"]');
+  loadProduct('products/asku.html' + (q ? '?q=' + encodeURIComponent(q) : ''), 'Search price list', el);
+}
+
 
 // ── SIDEBAR TOGGLE ────────────────────────────────────────────────────────────
 function toggleSidebar() {
@@ -2200,8 +2566,11 @@ function toggleSidebar() {
 }
 function closeSidebar() {
   if (window.innerWidth <= 768) {
-    document.getElementById('sidebar').classList.remove('open');
+    const sb = document.getElementById('sidebar');
+    const was = sb.classList.contains('open');
+    sb.classList.remove('open');
     document.getElementById('sidebar-overlay').classList.remove('on');
+    if (was) setTimeout(_flushFlash, 280);
   }
 }
 // ── NAVIGATION ───────────────────────────────────────────────────────────────
@@ -2233,8 +2602,9 @@ function showPBV() {
   document.getElementById('spv').style.display = 'none';
   const stv = document.getElementById('stv'); if (stv) stv.style.display = 'none';
   document.getElementById('pbv').style.display = 'flex';
+  setTimeout(_flushFlash, 60);
 }
-function showSettings() {
+function showSettings(section) {
   _saveNavState({ type: 'stv' });
   setActiveNav(document.getElementById('nav-settings'));
   document.getElementById('bc').textContent = 'Settings';
@@ -2246,6 +2616,10 @@ function showSettings() {
   renderPluginList();
   renderSettingsForm();
   renderStorageMeter();
+  if (section === 'pricing') {
+    const card = document.getElementById('pricing-content');
+    if (card) setTimeout(() => card.closest('.lc').scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+  }
 }
 
 function renderSettingsForm() {
@@ -2312,6 +2686,8 @@ window.addEventListener('message', e => {
   if (!e.data) return;
   if (e.data.type === 'FORTIBOM_CLOSE') { closeSkuModal(); return; }
   if (e.data.type === 'FABRICBOM_SKU_HEIGHT') { sizeSkuBox(e.data.height); return; }
+  if (e.data.type === 'FABRICBOM_QUICK_ADD') { quickAddSku(e.data.sku, e.data.qty || 1); return; }
+  if (e.data.type === 'FABRICBOM_SKU_CARD') { openSkuCard(e.data.sku, { exact: true }); return; }
   if (e.data.type !== 'FORTIBOM_ADD' && e.data.type !== 'FABRICBOM_ADD') return;
   const { product, label, rows, meta } = e.data;
   if (_skuEditId !== null) {
@@ -3654,7 +4030,7 @@ function getCurrentTerm() {
 //   _termIdx : 'FC-10-X-02-DD' → Set {'12','36','60'}  (its term versions)
 const SKU_TERM_RE = /-(12|24|36|48|60|DD)$/i;
 const TERM_ORDER = ['12', '24', '36', '48', '60'];
-let _plBySku = null, _termIdx = null, _plSig = '';
+let _plBySku = null, _termIdx = null, _plSig = '', _plMeta = null, _skuSearch = null;
 function _termKey(sku) { return String(sku || '').trim().toUpperCase().replace(SKU_TERM_RE, '-DD'); }
 function skuTermOf(sku) { const m = SKU_TERM_RE.exec(String(sku || '').trim()); return m ? m[1].toUpperCase() : ''; }
 function _withTerm(sku, t) { return String(sku).trim().replace(SKU_TERM_RE, '-' + t); }
@@ -3664,14 +4040,14 @@ async function loadPriceIndex() {
   try { rec = await getPricingIDB(); } catch(_) { /* pricing unavailable */ }
   const d = rec && rec.data;
   const rows = d && Array.isArray(d.rows) ? d.rows : null;
-  if (!rows || !rows.length) { _plBySku = null; _termIdx = null; _plSig = ''; return false; }
+  if (!rows || !rows.length) { _plBySku = null; _termIdx = null; _plSig = ''; _plMeta = null; _skuSearch = null; return false; }
   const sig = `${d.name || ''}|${d.effectiveDate || ''}|${d.uploadedAt || ''}|${rows.length}`;
   if (sig === _plSig && _plBySku) return true;
   const by = new Map(), idx = new Map();
   for (const r of rows) {
     const sku = String(r.SKU || '').trim().toUpperCase();
     if (!sku) continue;
-    if (!by.has(sku)) by.set(sku, { price: r.Price, desc: String(r['Description #1'] || '').trim() });
+    if (!by.has(sku)) by.set(sku, { price: r.Price, desc: String(r['Description #1'] || '').trim(), row: r });
     const t = skuTermOf(sku);
     if (!t) continue;
     const k = _termKey(sku);
@@ -3686,6 +4062,8 @@ async function loadPriceIndex() {
   _plBySku = by;
   _termIdx = idx.size && multi * 2 >= idx.size ? idx : null;
   _plSig = sig;
+  _plMeta = { name: d.name || 'Price list', effectiveDate: d.effectiveDate || '' };
+  _skuSearch = null;   // rebuilt on the next search
   return true;
 }
 // List price of a part number (raw text from the price list), or undefined.
@@ -3791,6 +4169,178 @@ function _keepTermOnImport(sku, fileTerm, prev) {
   if (vs.size === 1) return false;
   return fileTerm === 'DD' || vs.has(fileTerm);
 }
+
+// ── QUICK ADD (sidebar search, part number card, Search price list) ───────────
+// Every quick add lands in one place: an "Added from search" block at the very
+// end of the BOM (a new one if something else is last). The new line is
+// scrolled to and highlighted, now if the BOM is on screen, or when it next is.
+const QA_LABEL = 'Added from search';
+let _flashQ = [];
+function _bomOnScreen() {
+  const pbv = document.getElementById('pbv');
+  if (!pbv || pbv.style.display === 'none' || !pbv.offsetParent) return false;
+  if (window.innerWidth <= 768 && document.getElementById('sidebar').classList.contains('open')) return false;
+  if (!document.getElementById('skc').hidden) return false;
+  return true;
+}
+function _flushFlash() {
+  if (!_flashQ.length || !_bomOnScreen()) return;
+  const q = _flashQ; _flashQ = [];
+  // open the section the new lines sit in
+  const last = q[q.length - 1];
+  const idx = cart.findIndex(c => c.id === last.id);
+  for (let k = idx - 1; k >= 0; k--) {
+    if (cart[k]._type !== 'group') continue;
+    if (collapsedGroups.has(cart[k].id)) toggleGroupCollapse({ stopPropagation() {} }, cart[k].id);
+    break;
+  }
+  let target = null;
+  for (const f of q) {
+    const el = _rowEl(f.id, f.i);
+    if (!el) continue;
+    el.classList.remove('bi-added'); void el.offsetWidth; el.classList.add('bi-added');
+    target = el;
+  }
+  if (target) target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function _qaStoredSku(sku) {
+  const pt = getCurrentTerm();
+  const st = skuTermOf(sku);
+  const vs = st && _termIdx ? _termIdx.get(_termKey(sku)) : null;
+  if (vs && vs.size > 1) {
+    // A part number in several terms follows the project term, unless a
+    // different term was picked on purpose (then it keeps that one).
+    return (st === 'DD' || st === pt) ? { sku: _withTerm(sku, 'DD'), keep: false } : { sku, keep: true };
+  }
+  if (vs && vs.size === 1) return { sku: _withTerm(sku, [...vs][0]), keep: false };
+  return { sku, keep: false };
+}
+function _qaDesc(sku) {
+  if (!_plBySku) return '';
+  const hit = _plBySku.get(sku);
+  if (hit && hit.desc) return hit.desc;
+  if (/-DD$/.test(sku) && _termIdx) {
+    const vs = _termIdx.get(_termKey(sku));
+    const t = vs && TERM_ORDER.find(t => vs.has(t) && (_plBySku.get(_withTerm(sku, t)) || {}).desc);
+    if (t) return _stripYears(_plBySku.get(_withTerm(sku, t)).desc);
+  }
+  return '';
+}
+function quickAddSku(rawSku, qty, btn) {
+  if (isReadOnly()) { toast('This BOM is read-only. Turn off Read-only to add part numbers.'); return false; }
+  const sku = String(rawSku || '').trim().toUpperCase();
+  if (!sku) return false;
+  qty = Math.max(1, parseInt(qty, 10) || 1);
+  const { sku: store, keep } = _qaStoredSku(sku);
+  let entry = cart[cart.length - 1];
+  if (!entry || entry._type || entry.product !== 'Custom SKU' || entry.label !== QA_LABEL) {
+    entry = { id: ++seq, product: 'Custom SKU', label: QA_LABEL, rows: [] };
+    cart.push(entry);
+  }
+  let i = entry.rows.findIndex(r => r.section === undefined && String(r.sku || '').toUpperCase() === store && !!r.keepTerm === keep);
+  if (i >= 0) entry.rows[i].qty = (Number(entry.rows[i].qty) || 0) + qty;
+  else {
+    const row = { sku: store, desc: _qaDesc(store), qty, kind: 'req', note: '' };
+    if (keep) row.keepTerm = true;
+    entry.rows.push(row);
+    i = entry.rows.length - 1;
+  }
+  saveCart(); markDirty(); updateBadges();
+  _flashQ.push({ id: entry.id, i });
+  renderGroups().then(_flushFlash);
+  if (btn) {
+    btn.classList.add('done');
+    clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove('done'), 1200);
+  }
+  const shown = rowsWithTerm([entry.rows[i]])[0].sku;
+  const n = entry.rows[i].qty;
+  const msg = `✓ ${shown}${n > 1 ? ' ×' + n : ''} added at the end of the BOM`;
+  const pbvShown = document.getElementById('pbv').style.display !== 'none';
+  if (pbvShown || (window.innerWidth <= 768 && document.getElementById('sidebar').classList.contains('open'))) toast(msg, { undo: true });
+  else toast(msg, { action: { label: 'Show', fn: () => showPBV() } });
+  return true;
+}
+
+// ── PART NUMBER CARD ─────────────────────────────────────────────────────────
+// Everything the price list says about one part number, with Add to BOM.
+// Opened from the sidebar search (one card per part number, term versions
+// together) or from a row in Search price list (that exact part number).
+let _skc = null;
+const SKC_SKIP = new Set(['SKU', 'Description #1', 'Description #2', 'Price']);
+function openSkuCard(rawSku, opts) {
+  if (!_plBySku) return;
+  const sku = String(rawSku || '').trim().toUpperCase();
+  const exact = !!(opts && opts.exact);
+  const st = skuTermOf(sku);
+  const vs = st && _termIdx ? _termIdx.get(_termKey(sku)) : null;
+  const multi = !!(vs && vs.size > 1);
+  const pt = getCurrentTerm();
+  const versions = multi ? TERM_ORDER.filter(t => vs.has(t)) : [];
+  // the row whose details we show
+  let detailSku = sku;
+  if (multi && (st === 'DD' || !_plBySku.has(sku))) detailSku = _withTerm(sku, versions.includes(pt) ? pt : versions[0]);
+  const hit = _plBySku.get(detailSku) || _plBySku.get(sku);
+  if (!hit) { toast(`${sku} isn't in the price list`); return; }
+  const row = hit.row || {};
+  const addSku = exact ? sku : (multi ? _withTerm(sku, 'DD') : sku);
+  const { keep } = _qaStoredSku(addSku);
+  _skc = { sku: addSku };
+  const showSku = multi && !exact ? _withTerm(sku, 'DD') : sku;
+  document.getElementById('skc-sku').textContent = showSku;
+  const fam = row['Product Family Group'] || row['Product Family'] || '', typ = row['Product Type'] || '';
+  document.getElementById('skc-chips').innerHTML = [fam, typ].filter(Boolean).map(x => `<span class="skc-chip">${h(x)}</span>`).join('');
+  const desc1 = multi && !exact ? _qaDesc(_withTerm(sku, 'DD')) || hit.desc : hit.desc;
+  const desc2 = String(row['Description #2'] || '').trim();
+  let html = `<p class="skc-d1">${h(desc1 || '')}</p>` + (desc2 ? `<p class="skc-d2">${h(desc2)}</p>` : '');
+  if (multi) {
+    html += `<div class="skc-terms"><div class="skc-lbl">List price by term</div>` + versions.map(t => {
+      const v = _withTerm(sku, t);
+      const on = exact ? v === sku : t === pt;
+      return `<div class="skc-tr${on ? ' on' : ''}"><span class="skc-tt">${h(TERM_WORD[t] ? TERM_WORD[t].replace(/ term$/, '') : t)}</span><span class="skc-ts">${h(v)}</span><span class="skc-tp">${h(fmtMoney(plPrice(v) || 0))}</span></div>`;
+    }).join('') + `</div>`;
+    const ptw = pt === 'DD' ? 'co-term' : (TERM_WORD[pt] || pt);
+    html += `<p class="skc-note">${keep
+      ? `Keeps its own ${h(TERM_WORD[st] || st)} in the BOM (the project uses ${h(ptw)}).`
+      : `Follows the project’s term in the BOM (now ${h(ptw)}).`}</p>`;
+  } else {
+    const p = plPrice(sku);
+    html += `<div class="skc-price"><span class="skc-lbl">List price</span><b>${p != null && p !== '' ? h(fmtMoney(p)) : 'No price'}</b></div>`;
+    if (vs && vs.size === 1) html += `<p class="skc-note">Only available as a ${h(TERM_WORD[[...vs][0]] || [...vs][0])}, whatever the project term.</p>`;
+  }
+  const more = Object.entries(row).filter(([k, v]) => !SKC_SKIP.has(k) && String(v ?? '').trim());
+  if (more.length) html += `<details class="skc-more"><summary>All details (${more.length})</summary><dl>` +
+    more.map(([k, v]) => `<dt>${h(k)}</dt><dd>${h(String(v))}</dd>`).join('') + `</dl></details>`;
+  document.getElementById('skc-body').innerHTML = html;
+  document.getElementById('skc-qty').value = 1;
+  document.getElementById('skc-add').disabled = isReadOnly();
+  document.getElementById('skc-add').title = isReadOnly() ? 'This BOM is read-only' : 'Adds it at the end of the BOM';
+  const m = document.getElementById('skc');
+  _skc.ret = document.activeElement;
+  m.hidden = false;
+  document.body.classList.add('skc-open');
+  setTimeout(() => document.getElementById('skc-add').focus(), 30);
+}
+function closeSkuCard() {
+  const m = document.getElementById('skc');
+  if (m.hidden) return;
+  m.hidden = true;
+  document.body.classList.remove('skc-open');
+  const ret = _skc && _skc.ret;
+  if (ret && ret.isConnected && ret.focus) ret.focus();
+  _flushFlash();
+}
+function skcQty(d) {
+  const i = document.getElementById('skc-qty');
+  i.value = Math.max(1, (parseInt(i.value, 10) || 1) + d);
+}
+function skcAdd() {
+  if (!_skc) return;
+  const qty = parseInt(document.getElementById('skc-qty').value, 10) || 1;
+  if (quickAddSku(_skc.sku, qty)) closeSkuCard();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.getElementById('skc').hidden) { e.stopPropagation(); closeSkuCard(); }
+}, true);
 
 // ── NOTIFICATIONS ────────────────────────────────────────────────────────────
 // The bell in the top bar lights up (with a count) when something needs the
@@ -4546,6 +5096,8 @@ function closeAddMenu() { document.getElementById('add-menu').classList.remove('
 // phone hides behind ☰; open it there, and on a desktop jump to its filter box.
 function configureProduct() {
   closeAddMenu();
+  const g = document.getElementById('ng-products');
+  if (g && g.classList.contains('closed')) toggleNavGroup('products', true);
   const sb = document.getElementById('sidebar');
   if (window.innerWidth <= 768) {
     if (!sb.classList.contains('open')) toggleSidebar();
@@ -6449,8 +7001,17 @@ let tt=null;
 function toast(msg, opts){
   const t = document.getElementById('toast');
   const undo = !!(opts && opts.undo);
+  const act = opts && opts.action;   // { label, fn }
   t.textContent = msg;
-  t.classList.toggle('has-act', undo);
+  t.classList.toggle('has-act', undo || !!act);
+  if (act) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-act';
+    b.textContent = act.label;
+    b.onclick = () => { t.classList.remove('on'); act.fn(); };
+    t.appendChild(b);
+  }
   if (undo) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -6463,7 +7024,7 @@ function toast(msg, opts){
   t.style.bottom = (foot && !foot.hidden && foot.offsetParent) ? (foot.offsetHeight + 16) + 'px' : '';
   t.classList.add('on');
   if (tt) clearTimeout(tt);
-  tt = setTimeout(() => t.classList.remove('on'), undo ? 6000 : 3000);
+  tt = setTimeout(() => t.classList.remove('on'), (undo || act) ? 6000 : 3000);
 }
 
 // ── DEMO BOM LINK ────────────────────────────────────────────────────────────
@@ -6505,6 +7066,7 @@ function initDemoLink() {
   updateSavedBadge();
   renderGroups();
   updateSaveIndicator();
+  applyNavGroups();
   buildNav();
   await renderPluginNav();
   renderPluginList();
