@@ -211,6 +211,41 @@
   .skc-more dl{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:6px 12px;margin:10px 0 0;font-size:12.5px;}
   .skc-more dt{color:#8A93A8;}
   .skc-more dd{margin:0;color:#2A2F3A;overflow-wrap:anywhere;}
+  /* Goes with: the model's hardware, bundles, subscriptions and support */
+  .skc-rel{margin-top:14px;border-top:1px solid #EEF0F4;padding-top:10px;}
+  .skc-rel + .skc-more{margin-top:6px;}
+  .skc-rel summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:#C0392B;padding:4px 0;}
+  .skc-rel summary > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .skr-n{flex-shrink:0;font-size:11px;font-weight:700;color:#4A5168;background:#EEF0F4;border-radius:9px;padding:1px 7px;}
+  .skr-note{margin:4px 0 2px;font-size:12px;line-height:1.45;color:#8A93A8;}
+  .skr-sec{margin-top:12px;}
+  .skr-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A93A8;margin:0 0 4px;}
+  .skr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 10px;padding:7px 8px;margin:0 -8px;border-radius:8px;cursor:pointer;}
+  .skr:hover{background:#F4F6F9;}
+  .skr:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:-2px;}
+  .skr.on{cursor:default;background:#FDECEA;box-shadow:inset 3px 0 0 var(--forti-red);}
+  .skr-l{min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .skr-sku{font:600 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1F4E9C;overflow-wrap:anywhere;}
+  .skr-d{font-size:12.5px;line-height:1.35;color:#6B7589;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .skr-d b{color:#C0392B;font-weight:600;}
+  .skr-p{font-size:12.5px;font-weight:600;color:#2A2F3A;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
+  .skr-add{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #DDE1E9;border-radius:8px;background:#fff;color:#4A5168;cursor:pointer;padding:0;}
+  .skr-add svg{width:13px;height:13px;}
+  .skr-add:hover:not(:disabled){background:var(--forti-red);border-color:var(--forti-red);color:#fff;}
+  .skr-add:disabled{opacity:.45;cursor:not-allowed;}
+  .skr-add.done{background:#2E9E5B;border-color:#2E9E5B;color:#fff;}
+  .skr-add.done svg{display:none;}
+  .skr-add.done::after{content:'✓';font-size:13px;font-weight:700;}
+  .skr-self{visibility:hidden;}
+  /* phones: part number, what it is, then its price; + on the right */
+  @media (max-width:600px){
+    .skr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l add" "p add";gap:2px 12px;padding:9px 8px;}
+    .skr-l{grid-area:l;}
+    .skr-p{grid-area:p;text-align:left;}
+    .skr-add{grid-area:add;width:40px;height:40px;}
+    .skr-sku{font-size:13px;}
+    .skr-d{font-size:13px;}
+  }
   /* Price history: the ticker line at the top of the card, the chart in All details */
   .skc-tick{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:7px 10px;border:1px solid #EEF0F4;border-radius:8px;background:#F7F8FA;font:inherit;font-size:12.5px;line-height:1.35;color:#4A5168;text-align:left;cursor:pointer;}
   .skc-tick[hidden]{display:none;}
@@ -4453,6 +4488,170 @@ function quickAddSku(rawSku, qty, btn) {
   return true;
 }
 
+// ── MODEL FAMILIES ("Goes with" on the part number card) ──────────────────────
+// Groups the price list by model using nothing but the price list:
+//  · Subscriptions and support (FC-10-FG4H1-950-02-DD) share a model code, but
+//    a code can't be worked out from the model's name (FG4H1 is the 401G), so
+//    each code takes the name its descriptions start with: "FortiGate-401G 1 Year …".
+//  · Bundles start with their hardware's part number (FG-401G-BDL-950-DD).
+//  · Hardware is the model name in part-number form (FortiGate-401G → FG-401G,
+//    FortiAP-431F → FAP-431F-E and its other region letters). The prefixes are
+//    learned from the bundles, starting from the usual ones.
+// Built once per price list, the first time a card needs it.
+const FAM_SVC_RE = /^(FC[0-9A-Z]{0,2})-\d{1,3}-([A-Z0-9]+)-\d{2,5}-\d{2}-DD$/;
+const FAM_LEAD_RE = /^(.+?)\s+\d+\s*-?\s*(?:years?|yrs?|months?)\b/i;
+const FAM_PREFIX = { fortigate: 'FG', fortiwifi: 'FWF', fortiswitch: 'FS', fortiap: 'FAP', fortianalyzer: 'FAZ', fortimanager: 'FMG',
+  fortimail: 'FML', fortisandbox: 'FSA', fortiweb: 'FWB', fortiadc: 'FAD', fortiauthenticator: 'FAC', fortiproxy: 'FPX', fortiextender: 'FEX', fortiddos: 'FDD' };
+const FAM_SECTIONS = [['hw', 'Hardware'], ['bdl', 'Hardware bundles'], ['sub', 'Subscriptions'], ['care', 'FortiCare & RMA'], ['other', 'Other services']];
+let _fam = null, _famOpen = false;
+const _famNorm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+const _famEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function famIndex() {
+  if (!_plBySku) return null;
+  if (_fam && _fam.sig === _plSig) return _fam;
+  // one entry per part number, term versions together (-DD)
+  const keys = new Map();
+  for (const [sku, v] of _plBySku) {
+    const k = skuTermOf(sku) ? _termKey(sku) : sku;
+    if (!keys.get(k)) keys.set(k, v.desc || '');
+  }
+  const byName = new Map(), of = new Map();
+  const fam = name => { const n = _famNorm(name); let f = byName.get(n); if (!f) byName.set(n, f = { name, hw: [], bdl: [], svc: [] }); return f; };
+  // 1. subscriptions and support, by model code
+  const codes = new Map();
+  for (const [k, d] of keys) {
+    const m = FAM_SVC_RE.exec(k);
+    if (!m) continue;
+    const c = m[1] + ':' + m[2];
+    let g = codes.get(c);
+    if (!g) codes.set(c, g = { keys: [], names: new Map() });
+    g.keys.push(k);
+    const l = FAM_LEAD_RE.exec(d);
+    const n = l && l[1].trim();
+    if (n && n.length <= 80 && /forti/i.test(n)) g.names.set(n, (g.names.get(n) || 0) + 1);
+  }
+  for (const g of codes.values()) {
+    let best = '', cnt = 0;
+    for (const [n, c] of g.names) if (c > cnt) { best = n; cnt = c; }
+    if (!best || cnt * 2 < g.keys.length) continue;   // most of the code's descriptions must agree
+    const f = fam(best);
+    for (const k of g.keys) { f.svc.push(k); of.set(k, _famNorm(best)); }
+  }
+  // the longest known model name a description starts with
+  const nameAt = d => {
+    const w = _famNorm(d).split(' ');
+    let hit = null, p = '';
+    for (let i = 0; i < Math.min(w.length, 10); i++) { p = i ? p + ' ' + w[i] : w[0]; if (byName.has(p)) hit = p; }
+    return hit;
+  };
+  // 2. hardware: the model name in part-number form, region letter allowed
+  const plain = new Map();   // FAP-431F → [FAP-431F-A, FAP-431F-E]
+  const bundles = [];
+  for (const k of keys.keys()) {
+    if (skuTermOf(k) || FAM_SVC_RE.test(k)) continue;
+    const add = (b, s) => { let a = plain.get(b); if (!a) plain.set(b, a = []); a.push(s); };
+    add(k, k);
+    const r = /^(.+)-[A-Z]$/.exec(k);
+    if (r) add(r[1], k);
+  }
+  for (const k of keys.keys()) { const i = k.indexOf('-BDL-'); if (i > 0) bundles.push([k, k.slice(0, i)]); }
+  const split = name => { const i = name.indexOf('-'); return i > 0 ? [name.slice(0, i).toLowerCase().replace(/\s+/g, ''), name.slice(i + 1).toUpperCase()] : null; };
+  const prefix = new Map(Object.entries(FAM_PREFIX)), votes = new Map();
+  for (const [k, base] of bundles) {
+    const n = nameAt(keys.get(k)), s = n && split(byName.get(n).name);
+    const m = s && new RegExp(`^([A-Z0-9]+)-${_famEsc(s[1])}(?:-[A-Z])?$`).exec(base);
+    if (m) { const v = s[0] + ' ' + m[1]; votes.set(v, (votes.get(v) || 0) + 1); }
+  }
+  const won = new Map();
+  for (const [v, c] of votes) { const [w, p] = v.split(' '); if (!won.has(w) || c > won.get(w)) { won.set(w, c); prefix.set(w, p); } }
+  const hwOf = new Map();
+  for (const [n, f] of byName) {
+    const s = split(f.name), p = s && prefix.get(s[0]);
+    for (const k of (p && plain.get(`${p}-${s[1]}`)) || []) if (!k.includes('-BDL-') && !hwOf.has(k)) { f.hw.push(k); hwOf.set(k, n); }
+  }
+  // 3. bundles, by their hardware (or, failing that, the model their description names)
+  for (const [k, base] of bundles) {
+    let n = hwOf.get(base) || hwOf.get(base.replace(/-[A-Z]$/, ''));
+    if (!n) {
+      n = nameAt(keys.get(k));
+      if (n && keys.has(base) && !skuTermOf(base) && !hwOf.has(base)) { byName.get(n).hw.push(base); hwOf.set(base, n); }
+    }
+    if (n) byName.get(n).bdl.push(k);
+  }
+  for (const [k, n] of hwOf) of.set(k, n);
+  for (const [n, f] of byName) for (const k of f.bdl) of.set(k, n);
+  _fam = { sig: _plSig, byName, of, keys };
+  return _fam;
+}
+// The family a part number belongs to, or null.
+function famOf(sku) {
+  const F = famIndex();
+  if (!F) return null;
+  const s = String(sku || '').trim().toUpperCase();
+  const n = F.of.get(skuTermOf(s) ? _termKey(s) : s);
+  return n ? F.byName.get(n) : null;
+}
+// What a family's part number is, in a few words: its description without
+// the model's name, the years, or the list of what's included.
+function _famLabel(f, k) {
+  let d = _stripYears(_fam.keys.get(k) || '');
+  if (_famNorm(d).startsWith(_famNorm(f.name))) d = d.slice(f.name.length).replace(/^[\s:,–-]+/, '');
+  const i = d.indexOf(' (');
+  return { short: (i > 3 ? d.slice(0, i) : d).trim(), full: d.trim() };
+}
+// Support is about FortiCare or RMA; a FortiGuard bundle that includes
+// FortiCare ("… Protection and FortiCare Premium") is still a subscription.
+function _famSection(k, label) {
+  const head = label.short;
+  if (/\bRMA\b|\bSupport\b/i.test(head) || (/\bFortiCare\b/i.test(head) && !/\bFortiGuard\b|Protection|Bundle/i.test(head))) return 'care';
+  if (/\bone[- ]time\b|\bConverter\b|Professional Services?|\bTraining\b|\bInstallation\b/i.test(head)) return 'other';
+  return 'sub';
+}
+// Price to sort by: the shortest term it's sold in (or its only price).
+function _famSortPrice(k) {
+  const vs = /-DD$/.test(k) && _termIdx ? _termIdx.get(_termKey(k)) : null;
+  const t = vs && TERM_ORDER.find(t => vs.has(t));
+  const p = Number(String(plPrice(t ? _withTerm(k, t) : k) ?? '').replace(/[^0-9.]/g, ''));
+  return isNaN(p) ? -1 : p;
+}
+function famSections(f) {
+  const out = { hw: [], bdl: [], sub: [], care: [], other: [] };
+  for (const k of f.hw) out.hw.push({ k, label: _famLabel(f, k) });
+  for (const k of f.bdl) out.bdl.push({ k, label: _famLabel(f, k) });
+  for (const k of f.svc) { const label = _famLabel(f, k); out[_famSection(k, label)].push({ k, label }); }
+  for (const s of ['bdl', 'sub', 'care', 'other']) out[s].sort((a, b) => _famSortPrice(b.k) - _famSortPrice(a.k) || a.k.localeCompare(b.k));
+  out.hw.sort((a, b) => a.k.localeCompare(b.k));
+  return out;
+}
+const SKR_PLUS = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+// The "Goes with" section of a card, or '' when the part number has no family.
+function famCardHtml(sku) {
+  const f = famOf(sku);
+  if (!f) return '';
+  const s = String(sku).trim().toUpperCase();
+  const self = skuTermOf(s) ? _termKey(s) : s;
+  const sec = famSections(f);
+  const n = f.hw.length + f.bdl.length + f.svc.length;
+  if (n < 2) return '';
+  const ro = isReadOnly();
+  const row = x => {
+    const on = x.k === self;
+    return `<div class="skr${on ? ' on' : ''}"${on ? ' aria-current="true"' : ` role="button" tabindex="0" data-sku="${h(x.k)}" onclick="openSkuCard(this.dataset.sku)" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click();}"`} title="${h(x.k)}${x.label.full ? ' — ' + h(x.label.full) : ''}">` +
+      `<span class="skr-l"><span class="skr-sku">${h(x.k)}</span><span class="skr-d">${on ? '<b>This one</b> · ' : ''}${h(x.label.short || x.label.full || '')}</span></span>` +
+      `<span class="skr-p">${h(_skuPriceLabel(x.k))}</span>` +
+      (on ? '<span class="skr-add skr-self" aria-hidden="true"></span>'
+        : `<button type="button" class="skr-add" aria-label="Add ${h(x.k)} to the BOM" title="${ro ? 'This BOM is read-only' : 'Add to the end of the BOM'}"${ro ? ' disabled' : ''} onclick="event.stopPropagation();quickAddSku(this.closest('.skr').dataset.sku,1,this)">${SKR_PLUS}</button>`) +
+      `</div>`;
+  };
+  const pt = getCurrentTerm();
+  const termNote = f.bdl.length || f.svc.length
+    ? `<p class="skr-note">List prices${pt !== 'DD' && TERM_WORD[pt] ? ` for the project’s ${h(TERM_WORD[pt])}` : ''}. Open one for its details; <b>+</b> adds it to the BOM.</p>` : '';
+  return `<details class="skc-rel" id="skc-rel"${_famOpen ? ' open' : ''} ontoggle="_famOpen=this.open">` +
+    `<summary><span>Goes with ${h(f.name)}</span><span class="skr-n">${n.toLocaleString()}</span></summary>${termNote}` +
+    FAM_SECTIONS.filter(([k]) => sec[k].length).map(([k, t]) => `<div class="skr-sec"><div class="skr-h">${t}</div>${sec[k].map(row).join('')}</div>`).join('') +
+    `</details>`;
+}
+
 // ── PART NUMBER CARD ─────────────────────────────────────────────────────────
 // Everything the price list says about one part number, with Add to BOM.
 // Opened from the sidebar search (one card per part number, term versions
@@ -4476,6 +4675,10 @@ function openSkuCard(rawSku, opts) {
   const row = hit.row || {};
   const addSku = exact ? sku : (multi ? _withTerm(sku, 'DD') : sku);
   const { keep } = _qaStoredSku(addSku);
+  // moving to another part number from inside the card keeps where focus goes back to
+  const wasOpen = !document.getElementById('skc').hidden;
+  const ret = wasOpen && _skc ? _skc.ret : document.activeElement;
+  if (!wasOpen) _famOpen = false;   // "Goes with" stays open only while moving between its part numbers
   _skc = { sku: addSku };
   const showSku = multi && !exact ? _withTerm(sku, 'DD') : sku;
   document.getElementById('skc-sku').textContent = showSku;
@@ -4500,6 +4703,7 @@ function openSkuCard(rawSku, opts) {
     html += `<div class="skc-price"><span class="skc-lbl">List price</span><b>${p != null && p !== '' ? h(fmtMoney(p)) : 'No price'}</b></div>`;
     if (vs && vs.size === 1) html += `<p class="skc-note">Only available as a ${h(TERM_WORD[[...vs][0]] || [...vs][0])}, whatever the project term.</p>`;
   }
+  try { html += famCardHtml(addSku); } catch (e) { console.warn('Goes with', e); }
   const more = Object.entries(row).filter(([k, v]) => !SKC_SKIP.has(k) && String(v ?? '').trim());
   const hist = !!(_plIdx && _plIdx.lists.length);
   if (more.length || hist) html += `<details class="skc-more" id="skc-more" ontoggle="if(this.open)hxDraw()"><summary>All details${more.length ? ` (${more.length})` : ''}</summary>` +
@@ -4513,10 +4717,11 @@ function openSkuCard(rawSku, opts) {
   document.getElementById('skc-add').disabled = isReadOnly();
   document.getElementById('skc-add').title = isReadOnly() ? 'This BOM is read-only' : 'Adds it at the end of the BOM';
   const m = document.getElementById('skc');
-  _skc.ret = document.activeElement;
+  _skc.ret = ret;
+  document.getElementById('skc-body').scrollTop = 0;
   m.hidden = false;
   document.body.classList.add('skc-open');
-  setTimeout(() => document.getElementById('skc-add').focus(), 30);
+  setTimeout(() => document.getElementById('skc-add').focus({ preventScroll: true }), 30);
 }
 function closeSkuCard() {
   const m = document.getElementById('skc');
