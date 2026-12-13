@@ -857,6 +857,21 @@
             </div>
           </details>
 
+          <details class="qa" open>
+            <summary>How do I apply partner discounts and export a quote to Salesforce?</summary>
+            <div class="qa-body">
+              <p>Open <strong>Pricing &amp; Quotes</strong> under <strong>Part numbers &amp; pricing</strong>. Three choices at the top set up the quote, and it updates as soon as you change any of them:</p>
+              <ul>
+                <li><strong>BOM</strong>: the current BOM (picked for you) or a saved one.</li>
+                <li><strong>Section</strong>: the whole BOM, or one section such as a phase or a site. This only shows when the BOM has sections.</li>
+                <li><strong>Partner type</strong>: whose discount rates to use. FabricBOM remembers your pick. A partner type with no rates says <em>no rates yet</em>.</li>
+              </ul>
+              <p>Each line shows its list price, discount and net price, grouped like the BOM. The bar at the bottom shows the list total, the discount in dollars and percent, and the net total. To give one line a different discount, type it in the line's <strong>Discount</strong> box (on a phone, tap the line). A typed discount is shaded, and its ↺ button puts the partner type's rate back.</p>
+              <p><strong>Export to SFDC</strong> asks for the region (AMER, EMEA or APAC) and downloads a CSV for Salesforce CPQ. A line with no discount exports with a 28% Disti Discount, and the export menu says how many lines that is.</p>
+              <p>The rates themselves are under <strong>Discount rates</strong> at the bottom: a discount % for each price list category, per partner type. Import your <code>partner_rate_matrix.csv</code> (or drop it on the panel), type rates in, or add columns for extra partner types and named customers. If the partner type you picked is missing a rate the quote needs, a note above the quote says which category, and <strong>Enter rates</strong> takes you to it.</p>
+            </div>
+          </details>
+
         </div>
       </div>
 

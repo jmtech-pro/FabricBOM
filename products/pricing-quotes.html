@@ -2,343 +2,486 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pricing &amp; Quotes — FabricBOM</title>
 <style>
-  :root {
-    --red:#EE3124; --border:#DDE1E9; --bg:#F2F4F7; --white:#FFFFFF;
-    --text:#2A2F3A; --text2:#6B7589; --textm:#9BA5BA;
-    --sh:#F7F9FC; --ib:#C8CDD9; --th:#EEF1F6;
-    --info-bg:#EEF3FF; --info-b:#B8CBF5; --info-t:#3557A5;
-    --warn-bg:#FFF8EE; --warn-b:#F5D9A0; --warn-t:#8A5800;
-    --ok-bg:#F0FAF0; --ok-b:#9FD8A0; --ok-t:#1E6B20;
+  :root{
+    --text:#2A2F3A; --label:#4A5168; --muted:#6B7589; --faint:#8C94A6; --icon:#AEB5C3;
+    --line:#E6E9EF; --line2:#EEF0F4; --input:#C8CDD9; --bg:#F2F4F7;
+    --red:#EE3124; --link:#C0392B; --link-h:#962D22; --blue:#1A4E82; --green:#1E7A45;
+    --warn-bg:#FFF4E0; --warn-b:#F0D9A8; --warn-t:#8A5300; --warn-ink:#5C3A00;
+    --info-bg:#EEF3FB; --info-b:#CFDCEF; --info-ink:#1E3A5F;
+    --ring:0 0 0 3px rgba(238,49,36,.14);
+    --pad:32px; --max:1180px; --foot-h:0px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.5;padding:20px;min-height:100vh;}
+  html{-webkit-text-size-adjust:100%;}
+  body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none!important;}
+  button{font:inherit;color:inherit;}
+  .pq{width:100%;max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding:28px var(--pad) 32px;display:flex;flex-direction:column;gap:20px;flex:1 0 auto;}
+  .pq > *{flex-shrink:0;}
+  @media (max-width:600px){ :root{--pad:16px;} .pq{padding-top:16px;padding-bottom:24px;gap:16px;} }
 
-  /* PAGE HEADER */
-  .ph{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:14px 20px;margin-bottom:14px;display:flex;align-items:center;gap:14px;}
-  .ph-icon{width:36px;height:36px;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .ph-icon svg{width:22px;height:22px;}
-  .ph h1{font-size:16px;font-weight:600;}
-  .ph .sub{font-size:11px;color:var(--text2);margin-top:2px;}
-  .ph .ph-meta{margin-left:auto;font-size:11px;color:var(--textm);text-align:right;max-width:300px;}
+  /* Buttons */
+  .tb-btn{height:40px;padding:0 14px;border:1px solid var(--input);border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;transition:background .12s,border-color .12s;}
+  .tb-btn:hover{background:#F7F8FA;border-color:#AEB5C3;}
+  .tb-btn:disabled{opacity:.45;cursor:default;}
+  .tb-btn svg{flex-shrink:0;}
+  .tb-primary{background:var(--red);border-color:var(--red);color:#fff;}
+  .tb-primary:hover{background:#D42A1E;border-color:#D42A1E;}
+  .tb-sm{height:34px;padding:0 12px;font-size:13px;border-radius:6px;}
+  .lnk{background:none;border:none;padding:6px 2px;font-weight:600;color:var(--link);cursor:pointer;border-radius:4px;}
+  .lnk:hover{color:var(--link-h);text-decoration:underline;}
+  .tb-btn:focus-visible,.lnk:focus-visible,.rates-head:focus-visible,.qr-open:focus-visible,.rst:focus-visible,.menu button:focus-visible,.sh-x:focus-visible,.cc-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
 
-  /* CARD */
-  .card{background:var(--white);border:1px solid var(--border);border-radius:4px;margin-bottom:14px;overflow:hidden;}
-  .ch{background:var(--sh);border-bottom:1px solid var(--border);padding:9px 18px;display:flex;align-items:center;gap:8px;cursor:default;}
-  .ch h2{font-size:11px;font-weight:700;color:var(--text);letter-spacing:.04em;text-transform:uppercase;}
-  .cb{padding:18px;}
+  /* Header */
+  .pq-head{display:flex;flex-direction:column;gap:6px;}
+  .pq-head h1{font-size:26px;line-height:1.2;font-weight:700;}
+  .pq-sub{font-size:14px;color:var(--label);max-width:720px;}
+  .pq-pl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);}
+  .pq-pl svg{flex-shrink:0;color:var(--faint);}
+  @media (max-width:600px){ .pq-head h1{font-size:22px;line-height:1.25;} }
 
-  /* FORM */
-  .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
-  .grp{display:flex;flex-direction:column;gap:4px;}
-  label.lbl{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;}
-  input[type=text],input[type=number],select{background:var(--white);border:1px solid var(--ib);border-radius:3px;padding:6px 9px;font-size:13px;color:var(--text);font-family:inherit;outline:none;transition:border-color .15s;}
-  input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(238,49,36,.1);}
-  select{cursor:pointer;}
+  /* What to quote: BOM, section, partner type */
+  .pick{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px 16px;}
+  .pick.no-sec{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);}
+  .pk{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .pk > label{font-size:13px;font-weight:600;color:var(--label);}
+  .sel{position:relative;display:flex;min-width:0;}
+  .sel select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:40px;padding:0 34px 0 12px;border:1px solid var(--input);border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--text);cursor:pointer;text-overflow:ellipsis;}
+  .sel > svg{position:absolute;right:12px;top:50%;margin-top:-6px;width:12px;height:12px;pointer-events:none;color:var(--label);}
+  .sel select:hover{border-color:#AEB5C3;}
+  .sel select:focus-visible{outline:none;border-color:var(--red);box-shadow:var(--ring);}
+  .sel.need select{border-color:#E2B866;background:#FFFBF2;}
+  .pk-meta{grid-column:1 / -1;font-size:13px;color:var(--muted);margin-top:-2px;overflow-wrap:anywhere;}
+  @media (max-width:600px){
+    /* phones: one compact row per choice, label on the left */
+    .pick,.pick.no-sec{grid-template-columns:minmax(0,1fr);gap:0;padding:0 4px 0 14px;}
+    .pick .pk{position:relative;gap:0;}
+    .pick .pk + .pk,.pick .pk-meta{border-top:1px solid var(--line2);}
+    /* the label sits on top of its select, so the whole row opens the picker */
+    .pick .pk > label{position:absolute;top:9px;left:0;font-size:12.5px;font-weight:600;color:var(--muted);pointer-events:none;z-index:1;}
+    .pick .sel select{height:62px;border:none;border-radius:6px;background:transparent;padding:22px 34px 0 0;font-size:16px;font-weight:600;}
+    .pick .sel > svg{margin-top:3px;}
+    .pick .sel select:focus-visible{box-shadow:none;outline:2px solid var(--red);outline-offset:-2px;}
+    .pick .sel.need select{background:transparent;color:var(--warn-t);}
+    .pick .pk-meta{margin:0;padding:10px 10px 12px 0;}
+    .sel select{height:44px;font-size:16px;}
+  }
 
-  /* BUTTONS */
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:3px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid transparent;white-space:nowrap;font-family:inherit;line-height:1.4;}
-  .btn:disabled{opacity:.45;cursor:not-allowed;}
-  .bp{background:var(--red);color:#fff;border-color:var(--red);}
-  .bp:hover:not(:disabled){background:#cc2a1e;border-color:#cc2a1e;}
-  .bs{background:var(--white);color:var(--text);border-color:var(--ib);}
-  .bs:hover:not(:disabled){background:var(--sh);}
-  .bsm{padding:4px 10px;font-size:11px;}
+  /* Notices */
+  #notes{display:flex;flex-direction:column;gap:10px;}
+  #notes:empty{display:none;}
+  .nt{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:1px solid;border-radius:10px;font-size:14px;line-height:1.45;}
+  .nt > svg{flex-shrink:0;margin-top:2px;}
+  .nt-warn{background:var(--warn-bg);border-color:var(--warn-b);color:var(--warn-ink);}
+  .nt-warn > svg{color:var(--warn-t);}
+  .nt-info{background:var(--info-bg);border-color:var(--info-b);color:var(--info-ink);}
+  .nt-info > svg{color:var(--blue);}
+  .nt-txt{flex:1;min-width:0;overflow-wrap:anywhere;}
+  .nt-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .nt-btn{height:34px;padding:0 12px;border:1px solid rgba(0,0,0,.14);border-radius:6px;background:#fff;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .nt-btn:hover{background:#FAFBFC;}
+  .nt-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  .nt code{font-family:'Courier New',monospace;font-weight:700;}
+  @media (max-width:600px){ .nt-btn{height:44px;flex:1 1 auto;} }
 
-  /* ALERTS */
-  .al{padding:9px 13px;border-radius:3px;font-size:12px;}
-  .al-info{background:var(--info-bg);border:1px solid var(--info-b);color:var(--info-t);}
-  .al-warn{background:var(--warn-bg);border:1px solid var(--warn-b);color:var(--warn-t);}
-  .al-ok{background:var(--ok-bg);border:1px solid var(--ok-b);color:var(--ok-t);}
+  /* Quote */
+  #quote{display:flex;flex-direction:column;gap:14px;}
+  .q-sec{display:flex;align-items:baseline;gap:12px;padding:4px 0 10px;border-bottom:2px solid var(--text);margin-top:10px;}
+  #quote > .q-sec:first-child{margin-top:0;}
+  .q-sec h2{flex:1;min-width:0;font-size:19px;line-height:1.3;font-weight:700;overflow-wrap:anywhere;}
+  .q-sec-tot{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .qg{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;container:qg / inline-size;}
+  .qgh{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 10px;}
+  .qgh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .qgh-n{font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere;}
+  .qgh-m{font-size:13px;color:var(--muted);overflow-wrap:anywhere;}
+  .qgh-tot{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex-shrink:0;}
+  .qgh-net{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .qgh-list{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
 
-  /* DROP ZONE */
-  .dz{border:2px dashed var(--border);border-radius:4px;padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .15s,background .15s;flex:1;min-width:200px;}
-  .dz:hover,.dz.over{border-color:var(--red);background:#fff5f4;}
-  .dz-text strong{display:block;font-size:12px;color:var(--text);margin-bottom:2px;}
-  .dz-text span{font-size:11px;color:var(--text2);}
+  .qh,.qr{display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 112px 128px 112px 124px;padding:0 16px;}
+  .qh{align-items:end;padding-bottom:6px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);}
+  .qh > *{padding-left:8px;}
+  .qh > :first-child{padding-left:0;}
+  .qh > span{line-height:1.3;}
+  .qh .c-disc{padding-right:31px;}
+  .qh .r{text-align:right;}
+  .qh .c{text-align:center;}
+  .qr{align-items:start;padding-top:12px;padding-bottom:12px;border-top:1px solid var(--line2);}
+  .qh + .qr{border-top:none;}
+  .qr:hover{background:#FAFBFC;}
+  .q-head{padding:12px 16px 2px;font-size:13px;font-weight:700;color:var(--label);border-top:1px solid var(--line2);}
+  .qh + .q-head{border-top:none;}
+  .c-main{min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:12px;}
+  .sk{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:var(--blue);line-height:20px;overflow-wrap:anywhere;}
+  .q-desc{font-size:14px;color:var(--label);line-height:1.4;overflow-wrap:anywhere;}
+  .q-note{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--text);line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .q-note svg{flex-shrink:0;margin-top:3px;color:var(--muted);}
+  .q-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:600;white-space:nowrap;}
+  .tag-opt{background:#EAF1FB;color:var(--blue);}
+  .qr-m{display:none;}
+  .c-qty,.c-cat{text-align:center;line-height:32px;font-variant-numeric:tabular-nums;}
+  .cat{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 6px;border-radius:5px;background:#F0F1F4;color:var(--label);font-size:12px;font-weight:700;letter-spacing:.02em;cursor:help;vertical-align:middle;}
+  .cat.none{background:none;color:var(--faint);font-weight:400;cursor:default;}
+  .c-list,.c-net,.c-tot{text-align:right;line-height:32px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .c-list,.c-net{color:var(--label);}
+  .c-tot{font-weight:700;}
+  .np{font-size:13px;font-weight:600;color:var(--warn-t);}
+  .c-disc{display:flex;justify-content:flex-end;}
+  .qd{display:inline-flex;align-items:center;gap:3px;}
+  .qd input{width:62px;height:32px;border:1px solid var(--input);border-radius:6px;background:#fff;padding:0 8px;text-align:right;font:inherit;font-size:14px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;}
+  .qd input::placeholder{color:var(--faint);font-weight:400;}
+  .qd input:hover{border-color:#AEB5C3;}
+  .qd input:focus{outline:none;border-color:var(--red);box-shadow:var(--ring);}
+  .qd input.ov{background:var(--warn-bg);border-color:#E2C68C;color:var(--warn-ink);}
+  .qd input.bad,.ds-in.bad{border-color:#D93025;box-shadow:0 0 0 3px rgba(217,48,37,.14);}
+  .pct{font-size:13px;color:var(--muted);}
+  .rst{width:28px;height:28px;border:none;border-radius:6px;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;visibility:hidden;}
+  .rst.on{visibility:visible;}
+  .rst:hover{background:#F1F3F6;color:var(--text);}
+  .qr-open{display:none;}
+  .dchip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:700;background:#E3F5EA;color:var(--green);white-space:nowrap;}
+  .dchip.ov{background:var(--warn-bg);color:var(--warn-t);}
+  .dchip.none{background:#F0F1F4;color:var(--muted);font-weight:600;}
 
-  /* DISCOUNT MATRIX */
-  .dm-wrap{overflow-x:auto;}
-  .dmt{width:100%;border-collapse:collapse;font-size:12px;}
-  .dmt th{background:var(--th);padding:7px 10px;text-align:center;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--border);white-space:nowrap;}
-  .dmt th.catcol{text-align:left;min-width:68px;}
-  .dmt th.ph-col{background:#fff5f4!important;color:var(--red)!important;}
-  .dmt td{border:1px solid var(--border);padding:3px 5px;text-align:center;}
-  .dmt td.catlbl{font-weight:700;background:var(--sh);padding:7px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;text-align:left;color:var(--text);cursor:help;}
-  .dmt td.catlbl .cat-letter{font-size:11px;font-weight:700;letter-spacing:.06em;}
-  .dmt td.catlbl .cat-desc{display:block;font-size:9px;font-weight:400;color:var(--textm);text-transform:none;letter-spacing:0;margin-top:2px;line-height:1.25;max-width:160px;white-space:normal;}
-  .dmt td.ph-col{background:#fffafA;}
-  .dmt input[type=text],.dmt input[type=number]{width:56px;border:1px solid transparent;border-radius:3px;padding:4px 4px;text-align:center;font-size:12px;font-family:inherit;background:transparent;color:var(--text);}
-  .dmt input[type=text]:hover,.dmt input[type=number]:hover{border-color:var(--ib);background:var(--white);}
-  .dmt input[type=text]:focus,.dmt input[type=number]:focus{border-color:var(--red);outline:none;background:#fff8f8;box-shadow:0 0 0 2px rgba(238,49,36,.08);}
-  .catbadge{cursor:help;}
+  /* Narrower cards: drop per-unit net, then list price */
+  @container qg (max-width:900px){
+    .qh,.qr{grid-template-columns:minmax(0,1fr) 56px 56px 112px 128px 124px;}
+    .c-net{display:none;}
+  }
+  @container qg (max-width:740px){
+    .qh,.qr{grid-template-columns:minmax(0,1fr) 52px 52px 128px 124px;}
+    .c-list{display:none;}
+  }
+  /* Phone-width cards: stacked rows; tap one to set its discount */
+  @container qg (max-width:639px){
+    .qgh{padding:12px 12px 10px 16px;}
+    .qh{display:none;}
+    .qr{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:"main tot open";column-gap:10px;padding:14px 10px 14px 16px;cursor:pointer;}
+    .qr:active{background:#F4F6F9;}
+    .qr > .c-main{grid-area:main;padding-right:0;gap:4px;}
+    .qr > .c-tot{grid-area:tot;line-height:20px;font-size:15px;}
+    .qr > .c-qty,.qr > .c-cat,.qr > .c-list,.qr > .c-disc,.qr > .c-net{display:none;}
+    .qr > .qr-open{grid-area:open;display:flex;align-self:center;justify-content:center;align-items:center;width:18px;height:44px;margin:-12px 0;padding:0;border:none;background:none;color:#9AA3B5;cursor:pointer;}
+    .q-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .qr-m{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+    .q-head{padding:10px 12px 4px 16px;}
+  }
 
-  /* COLLAPSIBLE */
-  .cv{transition:transform .2s;flex-shrink:0;margin-left:auto;}
-  .cv.open{transform:rotate(180deg);}
-  .ch.clickable{cursor:pointer;}
-  .ch.clickable:hover{background:#F0F2F6;}
+  /* Empty state */
+  .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:44px 24px;background:#fff;border:1px dashed var(--input);border-radius:10px;color:var(--label);}
+  .empty > svg{color:var(--icon);}
+  .empty h2{font-size:20px;font-weight:700;color:var(--text);}
+  .empty p{font-size:14px;max-width:460px;}
+  @media (max-width:600px){ .empty{padding:32px 16px;} }
 
-  /* QUOTE TABLE */
-  .qt-outer{overflow-x:auto;}
-  table.qt{width:100%;border-collapse:collapse;font-size:12px;}
-  table.qt th{background:var(--th);border:1px solid var(--border);padding:7px 10px;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;text-align:left;}
-  table.qt th.r{text-align:right;}
-  table.qt td{border:1px solid var(--border);padding:6px 10px;vertical-align:middle;}
-  table.qt td.r{text-align:right;}
-  table.qt tr.qr:hover td{background:#FAFBFC;}
-  .sku-cell{font-family:Consolas,'Courier New',monospace;font-size:11px;font-weight:600;white-space:nowrap;}
-  .catbadge{display:inline-block;padding:2px 7px;border-radius:2px;font-size:10px;font-weight:700;background:var(--th);color:var(--text2);white-space:nowrap;letter-spacing:.04em;}
-  .exc-inp{width:68px;text-align:center;padding:3px 5px;font-size:12px;}
-  .exc-inp.ov{border-color:var(--red)!important;background:#fff8f8!important;}
-  .no-p{color:var(--textm);}
-  table.qt tfoot td{background:var(--sh);font-weight:700;border:1px solid var(--border);padding:7px 10px;}
-  table.qt tfoot td.r{text-align:right;}
+  /* Discount rates */
+  .rates{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:outline-color .1s;}
+  .rates.over{outline:2px dashed var(--red);outline-offset:3px;}
+  .rates-head{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:none;background:none;text-align:left;cursor:pointer;}
+  .rates-head:hover{background:#FAFBFC;}
+  .rh-ic{flex-shrink:0;color:var(--label);}
+  .rh-t{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;}
+  .rh-n{font-size:16px;font-weight:700;}
+  .rh-s{font-size:13px;color:var(--muted);overflow-wrap:anywhere;}
+  .rh-chev{flex-shrink:0;color:var(--label);transition:transform .15s;}
+  .rates-head[aria-expanded="true"] .rh-chev{transform:rotate(180deg);}
+  .rates-body{border-top:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;}
+  .rates-intro{font-size:14px;color:var(--label);max-width:760px;}
+  .rates-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .rates-tools .lnk{margin-left:auto;}
+  .showall{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--label);cursor:pointer;user-select:none;white-space:nowrap;}
+  .showall input{width:16px;height:16px;accent-color:var(--red);cursor:pointer;margin:0;}
+  .msg{padding:10px 12px;border-radius:8px;font-size:14px;border:1px solid;}
+  .msg.ok{background:#EAF6EE;border-color:#BFE3CB;color:#1E5631;}
+  .msg.bad{background:var(--warn-bg);border-color:var(--warn-b);color:var(--warn-ink);}
+  .dm-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
+  .dmt{width:100%;border-collapse:collapse;font-size:14px;}
+  .dmt th{background:#F7F8FA;padding:8px 8px;font-size:13px;font-weight:600;color:var(--label);text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom;}
+  .dmt th.cat-h{text-align:left;padding-left:12px;}
+  .dmt td{padding:5px 6px;text-align:center;border-top:1px solid var(--line2);}
+  .dmt tr:first-child td{border-top:none;}
+  .dmt td.cat-c{text-align:left;padding:7px 12px;cursor:help;}
+  .cat-l{font-weight:700;}
+  .cat-n{display:block;font-size:12px;color:var(--muted);line-height:1.3;max-width:230px;}
+  .dmt .on{background:#FEF3F2;}
+  .dmt th.on{color:#A3271D;}
+  .dmt input,.dml-in{width:64px;height:32px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:center;font:inherit;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;}
+  .dmt input::placeholder,.dml-in::placeholder{color:var(--icon);}
+  .dmt input:hover,.dml-in:hover{border-color:var(--input);}
+  .dmt input:focus,.dml-in:focus{outline:none;border-color:var(--red);box-shadow:var(--ring);}
+  .col-hd{display:inline-flex;align-items:center;gap:2px;}
+  .col-kind{display:block;font-size:11px;font-weight:600;color:var(--faint);}
+  .cc-btn{width:24px;height:24px;border:none;border-radius:5px;background:none;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+  .cc-btn:hover{background:#fff;color:var(--text);}
+  .cc-btn.rm:hover{color:var(--link);}
+  .dml{display:none;flex-direction:column;}
+  .dml-pick{display:flex;align-items:flex-end;gap:8px;padding-bottom:6px;}
+  .dml-pick .pk{flex:1;}
+  .dml-acts{display:flex;gap:4px;}
+  .dml-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line2);}
+  .dml-row .cat-t{flex:1;min-width:0;}
+  .dml-in{width:84px;height:44px;font-size:16px;}
+  .dml-pct{font-size:14px;color:var(--muted);margin-left:-6px;}
+  .rates-foot{font-size:13px;color:var(--muted);}
+  @media (hover:none),(max-width:640px){ .rates-foot{display:none;} }
+  .colform{border:1px solid var(--line);border-radius:8px;background:#F7F8FA;padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .cf-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;}
+  .cf-row .pk{flex:1 1 200px;}
+  .cf-in{height:40px;border:1px solid var(--input);border-radius:8px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--text);width:100%;}
+  .cf-in:focus{outline:none;border-color:var(--red);box-shadow:var(--ring);}
+  .cf-err{font-size:13px;color:#B3261E;}
+  .cf-hint{font-size:13px;color:var(--muted);}
+  @media (max-width:640px){
+    .dm-wrap{display:none;}
+    .dml{display:flex;}
+    .rates-tools .tb-btn{height:44px;font-size:15px;flex:1 1 auto;}
+    .rates-tools .lnk{margin-left:0;height:44px;}
+    .cf-in{height:44px;font-size:16px;}
+    .cf-row .tb-btn{height:44px;flex:1;}
+    .cc-btn{width:44px;height:44px;}
+  }
 
-  /* EMPTY STATE */
-  .empty{padding:52px 20px;text-align:center;color:var(--text2);}
-  .empty h3{font-size:15px;font-weight:600;color:var(--text);margin:10px 0 6px;}
-  .empty p{font-size:12px;}
+  /* Totals bar */
+  #foot.menu-on{z-index:35;}   /* above the dimmer, so its menu is too */
+  #foot{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #DDE1E9;box-shadow:0 -4px 16px rgba(30,36,48,.06);}
+  .f-in{max-width:calc(var(--max) + 2 * var(--pad));margin:0 auto;padding:12px var(--pad);display:flex;align-items:center;gap:6px 24px;min-height:64px;}
+  .f-info{flex:1 1 auto;min-width:0;font-size:14px;color:var(--label);}
+  .f-fig{font-size:14px;color:var(--muted);white-space:nowrap;}
+  .f-fig strong{color:var(--label);font-variant-numeric:tabular-nums;}
+  .f-fig.disc strong{color:var(--green);}
+  .f-net{display:flex;align-items:baseline;gap:10px;white-space:nowrap;}
+  .f-net-l{font-size:14px;font-weight:600;}
+  .f-net strong{font-size:22px;font-variant-numeric:tabular-nums;}
+  .f-sub{display:none;}
+  .exp{position:relative;flex-shrink:0;}
+  .exp-s{display:inline;}
+  @media (max-width:600px){
+    .f-in{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;}
+    .f-info,.f-fig{display:none;}
+    .f-net{flex:1 1 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:0;}
+    .f-net-l{display:none;}
+    .f-net strong{font-size:20px;}
+    .f-sub{display:block;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+    .f-sub b{color:var(--green);font-weight:600;}
+    #exp-btn{height:44px;font-size:15px;}
+  }
+  @media (max-width:400px){ .exp-s{display:none;} }
 
-  /* Custom column header controls */
-  .col-hd{display:flex;align-items:center;justify-content:center;gap:3px;}
-  .col-name{white-space:nowrap;}
-  .col-kind{display:block;font-size:8px;font-weight:600;color:var(--textm);letter-spacing:.06em;margin-top:2px;text-transform:uppercase;}
-  .cust-del,.cust-edit{background:none;border:none;cursor:pointer;color:var(--textm);font-size:12px;line-height:1;padding:1px 2px;border-radius:2px;vertical-align:middle;font-family:inherit;}
-  .cust-del{font-size:13px;}
-  .cust-del:hover{color:var(--red);background:#fff;}
-  .cust-edit:hover{color:var(--info-t);background:#fff;}
+  /* Export menu */
+  .menu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:40;width:300px;background:#fff;border:1px solid #DDE1E9;border-radius:12px;box-shadow:0 14px 36px rgba(20,24,32,.22);padding:6px;animation:pop-up .16s ease-out;}
+  @keyframes pop-up{from{opacity:0;transform:translateY(6px);}}
+  .menu-h{padding:8px 10px 6px;font-size:13px;font-weight:700;color:var(--label);}
+  .menu button{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border:none;border-radius:8px;background:none;text-align:left;cursor:pointer;}
+  .menu button:hover{background:#F4F6F9;}
+  .menu b{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:26px;border-radius:6px;background:#F0F1F4;font-size:13px;letter-spacing:.03em;}
+  .menu span{font-size:14px;color:var(--label);}
+  .menu-f{padding:8px 10px 6px;margin-top:4px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--muted);line-height:1.4;}
+  .menu-f.warn{color:var(--warn-t);}
+  #dim{position:fixed;inset:0;z-index:30;background:rgba(20,24,32,.45);animation:fade-in .2s ease;}
+  @media (min-width:601px){ #dim{background:transparent;animation:none;} }
+  @media (max-width:600px){
+    .menu{position:fixed;left:0;right:0;bottom:0;width:auto;border-radius:16px 16px 0 0;padding:8px 8px calc(12px + env(safe-area-inset-bottom));animation:sheet-up .3s cubic-bezier(.32,.72,0,1);}
+    .menu button{min-height:52px;}
+    .menu-h{font-size:15px;padding:10px 12px 8px;}
+  }
 
-  /* ADD / EDIT COLUMN FORM */
-  .colform{margin-top:10px;border:1px solid var(--border);border-radius:4px;background:var(--sh);padding:11px 13px;}
-  .colform .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
-  .colform input[type=text]{min-width:190px;}
-  .colform .lbl{margin-bottom:1px;}
-  .colform-err{margin-top:7px;font-size:11px;color:var(--red);display:none;}
-  .colform-hint{margin-top:7px;font-size:11px;color:var(--textm);}
-  .colcount{font-size:11px;color:var(--text2);}
-  .showall{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text2);cursor:pointer;user-select:none;white-space:nowrap;}
-  .showall input{cursor:pointer;margin:0;}
+  /* Phone sheet: one line's discount */
+  .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,24,32,.5);animation:fade-in .25s ease;}
+  .sh-box{background:#fff;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 32px rgba(0,0,0,.2);outline:none;animation:sheet-up .34s cubic-bezier(.32,.72,0,1);}
+  .sheet.out{animation:fade-out .22s ease forwards;pointer-events:none;}
+  .sheet.out .sh-box{animation:sheet-down .22s cubic-bezier(.4,0,1,1) forwards;}
+  @media (min-width:601px){ .sheet{align-items:center;} .sh-box{border-radius:12px;animation:pop-up .2s ease-out;} }
+  .sh-head{display:flex;align-items:center;gap:8px;padding:10px 6px 2px 20px;}
+  .sh-head h3{flex:1;font-size:17px;font-weight:700;}
+  .sh-x{width:44px;height:44px;border:none;background:none;border-radius:8px;color:var(--label);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .sh-body{padding:4px 20px 12px;display:flex;flex-direction:column;gap:6px;}
+  .ds-sku{font-family:'Courier New',monospace;font-size:16px;font-weight:700;color:var(--blue);overflow-wrap:anywhere;}
+  .ds-desc{font-size:15px;color:var(--label);line-height:1.4;}
+  .ds-ctx{font-size:13px;color:var(--muted);}
+  .ds-lbl{font-size:14px;font-weight:600;color:var(--label);margin-top:12px;}
+  .ds-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;}
+  .ds-step{display:flex;align-items:stretch;height:48px;width:184px;border:1px solid var(--input);border-radius:8px;overflow:hidden;}
+  .ds-step button{width:54px;border:none;background:#F4F6F9;font-size:22px;line-height:1;cursor:pointer;}
+  .ds-step:focus-within{border-color:var(--red);box-shadow:var(--ring);}
+  .ds-in{flex:1;min-width:0;border:none;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font:inherit;font-size:17px;font-weight:600;color:var(--text);outline:none;}
+  .ds-in::placeholder{color:var(--faint);font-weight:400;}
+  .ds-rate{font-size:13px;color:var(--muted);}
+  .ds-tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--label);}
+  .ds-tot:first-of-type{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);}
+  .ds-tot strong{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums;}
+  .ds-tot.big strong{font-size:18px;}
+  .sh-foot{display:flex;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);}
+  .sh-foot .tb-primary{margin-left:auto;min-width:120px;height:48px;font-size:15px;}
 
-  /* PARTNER HEADER ROW */
-  .ph-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  @keyframes sheet-up{from{transform:translateY(100%);}}
+  @keyframes sheet-down{to{transform:translateY(100%);}}
+  @keyframes fade-in{from{opacity:0;}}
+  @keyframes fade-out{to{opacity:0;}}
+  @media (prefers-reduced-motion:reduce){
+    .sh-box,.menu{animation:fade-in .15s ease!important;}
+    .sheet.out .sh-box{animation:fade-out .12s ease forwards!important;}
+  }
 
-  /* TOAST */
-  #toast{position:fixed;bottom:20px;right:20px;z-index:999;background:#2A2F3A;color:#E8EAF0;font-size:12px;padding:10px 16px;border-radius:4px;border-left:3px solid var(--red);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none;max-width:340px;}
+  /* Toast */
+  #toast{position:fixed;bottom:calc(var(--foot-h) + 16px);right:24px;z-index:60;background:#2A2F3A;color:#E8EAF0;font-size:13px;padding:10px 16px;border-radius:6px;border-left:3px solid var(--red);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;max-width:360px;}
   #toast.on{opacity:1;transform:translateY(0);}
-
-  /* DIVIDER */
-  .sdiv{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--textm);padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--border);}
+  @media (max-width:600px){ #toast{left:16px;right:16px;max-width:none;bottom:calc(var(--foot-h) + 12px);} }
 </style>
 </head>
 <body>
 
-<!-- PAGE HEADER -->
-<div class="ph">
-  <div class="ph-icon">
-    <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="4" fill="#EE3124"/><path d="M6 8h16v3H6zM6 12.5h10v3H6zM6 17h16v3H6z" fill="white"/></svg>
-  </div>
-  <div>
+<main class="pq">
+  <header class="pq-head">
     <h1>Pricing &amp; Quotes</h1>
-    <div class="sub">FabricBOM — Load a saved BOM, apply a discount schedule, and export to SFDC</div>
-  </div>
-  <div class="ph-meta" id="ph-meta">Loading price list…</div>
-</div>
+    <p class="pq-sub">Apply a partner's discount rates to a BOM, check the numbers, and export it for Salesforce.</p>
+    <p class="pq-pl" id="pl-meta" hidden></p>
+  </header>
 
-<!-- ── 1. DISCOUNT MATRIX ── -->
-<div class="card">
-  <div class="ch clickable" onclick="toggleMatrix()">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="4" height="4" rx=".75" stroke="#6B7589" stroke-width="1.2"/><rect x="8.5" y="1.5" width="4" height="4" rx=".75" stroke="#6B7589" stroke-width="1.2"/><rect x="1.5" y="8.5" width="4" height="4" rx=".75" stroke="#6B7589" stroke-width="1.2"/><rect x="8.5" y="8.5" width="4" height="4" rx=".75" stroke="#6B7589" stroke-width="1.2"/></svg>
-    <h2>Discount Matrix</h2>
-    <span id="matrix-summary" style="font-size:10px;color:var(--textm);font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px"></span>
-    <svg id="mcv" class="cv" width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 4.5l4 4 4-4" stroke="#9BA5BA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <section class="pick" id="pick" aria-label="What to quote">
+    <div class="pk">
+      <label for="src-sel">BOM</label>
+      <div class="sel"><select id="src-sel" onchange="onSrcChange()"></select><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="pk" id="sec-grp" hidden>
+      <label for="sec-sel">Section</label>
+      <div class="sel"><select id="sec-sel" onchange="onSectionChange()"></select><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="pk">
+      <label for="partner-sel">Partner type</label>
+      <div class="sel" id="partner-wrap"><select id="partner-sel" onchange="onPartnerChange()"></select><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <p class="pk-meta" id="src-meta" hidden></p>
+  </section>
+
+  <div id="notes" aria-live="polite"></div>
+
+  <section id="quote" aria-label="Quote lines" hidden></section>
+
+  <div class="empty" id="q-empty" hidden>
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="5" width="26" height="30" rx="4" stroke="currentColor" stroke-width="2"/><path d="M13 14h14M13 20h14M13 26h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <h2 id="qe-h">Nothing to quote</h2>
+    <p id="qe-p"></p>
   </div>
 
-  <div id="matrix-body" style="display:none">
-    <div class="cb" style="border-bottom:1px solid var(--border)">
-      <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
-        <div class="dz" id="csv-dz"
-             ondragover="event.preventDefault();this.classList.add('over')"
-             ondragleave="this.classList.remove('over')"
-             ondrop="onMatrixDrop(event)"
-             onclick="document.getElementById('csv-file').click()">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="flex-shrink:0;opacity:.35"><path d="M14 4v14M8 13l6 5 6-5" stroke="#6B7589" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 22v1.5A1.5 1.5 0 005.5 25h17A1.5 1.5 0 0024 23.5V22" stroke="#6B7589" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <div class="dz-text">
-            <strong>Import partner_rate_matrix.csv</strong>
-            <span>Drop file here or click — sets discount % per category &amp; partner type</span>
+  <section class="rates" id="rates" aria-label="Discount rates">
+    <button type="button" class="rates-head" id="rates-head" aria-expanded="false" aria-controls="rates-body" onclick="toggleRates()">
+      <svg class="rh-ic" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h14M7 7v9" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="rh-t"><span class="rh-n">Discount rates</span><span class="rh-s" id="rates-sum"></span></span>
+      <svg class="rh-chev" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="rates-body" id="rates-body" hidden>
+      <p class="rates-intro">The discount % for each price list category, by partner type. The quote uses the column for the partner type you pick above. Rates save automatically in this browser.</p>
+      <div class="rates-tools">
+        <button type="button" class="tb-btn tb-sm" onclick="el('csv-file').click()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 9V1.5M4 4.5l3-3 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 9.5v2a1 1 0 001 1h9a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Import CSV
+        </button>
+        <button type="button" class="tb-btn tb-sm" onclick="exportMatrix()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5V9M4 6l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 9.5v2a1 1 0 001 1h9a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Export CSV
+        </button>
+        <button type="button" class="tb-btn tb-sm" onclick="openAddCol()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Add column
+        </button>
+        <label class="showall" id="showall-wrap" hidden><input type="checkbox" id="showall-cb" onchange="onShowAllChange()"> Show all customer columns</label>
+        <button type="button" class="lnk" onclick="resetMatrix()">Reset all</button>
+        <input type="file" id="csv-file" accept=".csv,text/csv" hidden onchange="onMatrixFileChosen(this)">
+      </div>
+
+      <div class="colform" id="colform" hidden>
+        <div class="cf-row">
+          <div class="pk">
+            <label for="colform-name" id="colform-lbl">Column name</label>
+            <input type="text" class="cf-in" id="colform-name" maxlength="40" placeholder="e.g. Acme Corp" onkeydown="onColFormKey(event)" oninput="clearColFormErr()">
           </div>
-          <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="onMatrixFileChosen(this)">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;justify-content:center">
-          <button class="btn bp bsm" onclick="openAddCol()">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            Add Column
-          </button>
-          <button class="btn bs bsm" onclick="exportMatrix()">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v8M3 6l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 9.5v1A.5.5 0 001.5 11h9a.5.5 0 00.5-.5v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-            Export CSV
-          </button>
-          <button class="btn bs bsm" onclick="resetMatrix()">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6a4 4 0 104-4H3.5M3.5 2L2 4l1.5 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Reset
-          </button>
-        </div>
-      </div>
-
-      <!-- Add / edit column form -->
-      <div class="colform" id="colform" style="display:none">
-        <div class="row">
-          <div class="grp">
-            <label class="lbl" for="colform-name" id="colform-lbl">Column name</label>
-            <input type="text" id="colform-name" maxlength="40" placeholder="e.g. Acme Corp"
-                   onkeydown="onColFormKey(event)" oninput="clearColFormErr()">
+          <div class="pk">
+            <label for="colform-type">Type</label>
+            <div class="sel"><select id="colform-type"><option value="customer">Customer (named account)</option><option value="partner">Partner type</option></select><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           </div>
-          <div class="grp">
-            <label class="lbl" for="colform-type">Column type</label>
-            <select id="colform-type">
-              <option value="customer">Customer (named account)</option>
-              <option value="partner">Partner type</option>
-            </select>
-          </div>
-          <button class="btn bp bsm" id="colform-save" onclick="saveColForm()" style="margin-bottom:1px">Add column</button>
-          <button class="btn bs bsm" onclick="closeColForm()" style="margin-bottom:1px">Cancel</button>
+          <button type="button" class="tb-btn" onclick="closeColForm()">Cancel</button>
+          <button type="button" class="tb-btn tb-primary" id="colform-save" onclick="saveColForm()">Add column</button>
         </div>
-        <div class="colform-err" id="colform-err"></div>
-        <div class="colform-hint">Custom columns are saved in this browser and round-trip through the CSV export / import.</div>
+        <div class="cf-err" id="colform-err" hidden></div>
+        <div class="cf-hint">Extra columns show up under Partner type, and go in and out with the CSV.</div>
       </div>
 
-      <div id="matrix-msg" style="display:none;margin-top:10px"></div>
-    </div>
+      <div class="msg" id="matrix-msg" hidden></div>
 
-    <div class="cb" style="padding:12px 18px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
-        <span class="colcount" id="col-count"></span>
-        <label class="showall" id="showall-wrap" style="display:none;margin-left:auto">
-          <input type="checkbox" id="showall-cb" onchange="onShowAllChange()">
-          Show all customer columns
-        </label>
+      <div class="dm-wrap"><table class="dmt" id="dmt"></table></div>
+
+      <div class="dml" id="dml">
+        <div class="dml-pick">
+          <div class="pk">
+            <label for="dml-col">Rates for</label>
+            <div class="sel"><select id="dml-col" onchange="onDmlCol()"></select><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="dml-acts" id="dml-acts"></div>
+        </div>
+        <div id="dml-rows"></div>
       </div>
-      <div class="dm-wrap">
-        <table class="dmt" id="dmt"></table>
-      </div>
-      <p style="margin-top:8px;font-size:11px;color:var(--textm)">Enter discount percentages (0–100). Changes save automatically. The <em>Exception</em> column sets the per-category default when "Exception" is the active partner type. Use <strong>Add Column</strong> for extra partner types or named accounts — hover a custom column header to rename (✎) or remove (×) it.</p>
+
+      <p class="rates-foot">Tip: drop a <code>partner_rate_matrix.csv</code> on this panel to import it.</p>
     </div>
+  </section>
+</main>
+
+<footer id="foot" hidden>
+  <div class="f-in">
+    <div class="f-info" id="f-info"></div>
+    <div class="f-fig">List <strong id="f-list">—</strong></div>
+    <div class="f-fig disc" id="f-disc-w">Discount <strong id="f-disc">—</strong></div>
+    <div class="f-net"><span class="f-net-l">Net</span><strong id="f-net">—</strong><span class="f-sub" id="f-sub"></span></div>
+    <div class="exp">
+      <button type="button" class="tb-btn tb-primary" id="exp-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="exp-menu" onclick="toggleExp()">
+        <svg width="15" height="15" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5V9M4 6l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 9.5v2a1 1 0 001 1h9a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Export<span class="exp-s"> to SFDC</span></span>
+      </button>
+      <div class="menu" id="exp-menu" role="menu" aria-label="Export to Salesforce" hidden>
+        <div class="menu-h">Export to Salesforce (CPQ)</div>
+        <button type="button" role="menuitem" onclick="exportSFDC('AMER')"><b>AMER</b><span>Americas</span></button>
+        <button type="button" role="menuitem" onclick="exportSFDC('EMEA')"><b>EMEA</b><span>Europe, Middle East &amp; Africa</span></button>
+        <button type="button" role="menuitem" onclick="exportSFDC('APAC')"><b>APAC</b><span>Asia Pacific</span></button>
+        <p class="menu-f" id="exp-foot"></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<div id="dim" hidden onclick="closeExp()"></div>
+
+<div class="sheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="ds-title" hidden onclick="if(event.target===this)closeDSheet()">
+  <div class="sh-box" tabindex="-1">
+    <div class="sh-head">
+      <h3 id="ds-title">Discount</h3>
+      <button type="button" class="sh-x" aria-label="Close" onclick="closeDSheet()"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="sh-body">
+      <div class="ds-sku" id="ds-sku"></div>
+      <div class="ds-desc" id="ds-desc"></div>
+      <div class="ds-ctx" id="ds-ctx"></div>
+      <label class="ds-lbl" for="ds-in">Discount %</label>
+      <div class="ds-row">
+        <div class="ds-step">
+          <button type="button" aria-label="Less discount" onclick="dsStep(-1)">−</button>
+          <input type="text" inputmode="decimal" class="ds-in" id="ds-in" placeholder="None" autocomplete="off" oninput="dsInput(this.value)" onblur="dsBlur()">
+          <button type="button" aria-label="More discount" onclick="dsStep(1)">+</button>
+        </div>
+        <button type="button" class="lnk" id="ds-reset" onclick="dsReset()" hidden></button>
+      </div>
+      <div class="ds-rate" id="ds-rate"></div>
+      <div class="ds-tot"><span>Net price each</span><strong id="ds-each"></strong></div>
+      <div class="ds-tot big"><span>Net total</span><strong id="ds-total"></strong></div>
+    </div>
+    <div class="sh-foot"><button type="button" class="tb-btn tb-primary" onclick="closeDSheet()">Done</button></div>
   </div>
 </div>
 
-<!-- ── 2. BOM SOURCE ── -->
-<div class="card">
-  <div class="ch">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2.5h10M2 5.5h10M2 8.5h7" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <h2>BOM Source</h2>
-  </div>
-  <div class="cb">
-    <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
-      <div class="grp">
-        <label class="lbl">Project</label>
-        <select id="src-sel" onchange="onSrcChange()" style="min-width:260px;max-width:400px">
-          <option value="">— Select a BOM —</option>
-          <option value="__current__">Current BOM</option>
-        </select>
-      </div>
-      <div class="grp" id="sec-grp" style="display:none">
-        <label class="lbl">Scope</label>
-        <select id="sec-sel" onchange="onSectionChange()" style="min-width:240px;max-width:400px"
-                title="Quote the whole BOM, or just one section header (phase, site, …)">
-          <option value="__all__">Entire BOM</option>
-        </select>
-      </div>
-      <button class="btn bp" id="load-btn" onclick="loadBOM()" disabled style="flex-shrink:0;margin-bottom:1px">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 001 1h9a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        Load BOM
-      </button>
-    </div>
-    <div id="src-meta" style="margin-top:8px;font-size:11px;color:var(--text2);display:none"></div>
-    <div id="sec-hint" style="margin-top:6px;font-size:11px;color:var(--textm);display:none">
-      This BOM has section headers — pick one to quote that phase / site on its own, or leave it on <strong>Entire BOM</strong>.
-    </div>
-  </div>
-</div>
-
-<!-- ── 3. QUOTE ── -->
-<div class="card">
-  <div class="ch">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 4h12M1 8h12M1 12h12" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <h2>Quote</h2>
-    <span id="q-scope" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red);background:#fff5f4;border:1px solid #F5C9C4;border-radius:2px;padding:2px 7px;margin-left:4px;display:none"></span>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-      <label class="lbl" style="margin:0;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;color:var(--text2)">Partner type:</label>
-      <select id="partner-sel" style="font-size:12px;padding:4px 8px" onchange="onPartnerChange()">
-        <option value="">— Select —</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Empty state -->
-  <div id="q-empty" class="empty">
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px;opacity:.18;margin-bottom:10px">
-      <svg style="width:44px;height:44px;flex-shrink:0;" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="4" fill="#EE3124"/><path d="M6 8h16v3H6zM6 12.5h10v3H6zM6 17h16v3H6z" fill="white"/></svg>
-      <span style="font-size:30px;font-weight:700;letter-spacing:.01em;"><span style="color:#EE3124;">Fabric</span><span style="color:#2A2F3A;">BOM</span></span>
-    </div>
-    <h3>No BOM loaded</h3>
-    <p>Select a BOM source above and click <strong>Load BOM</strong> to populate the quote.</p>
-  </div>
-
-  <!-- Quote table -->
-  <div id="q-wrap" style="display:none">
-    <div class="qt-outer">
-      <table class="qt">
-        <thead>
-          <tr>
-            <th style="width:36px;text-align:center">#</th>
-            <th>SKU</th>
-            <th>Description</th>
-            <th class="r" style="width:48px">Qty</th>
-            <th style="width:68px">Category</th>
-            <th class="r" style="width:100px">List Price</th>
-            <th class="r" style="width:110px">Total List</th>
-            <th class="r" style="width:86px" title="Disc % from partner type matrix — type to override this line">Disc %</th>
-            <th class="r" style="width:106px">Unit Disc</th>
-            <th class="r" style="width:110px">Total Disc</th>
-          </tr>
-        </thead>
-        <tbody id="q-tbody"></tbody>
-        <tfoot id="q-tfoot"></tfoot>
-      </table>
-    </div>
-    <div id="q-warn" style="padding:0 18px 14px;display:none"></div>
-  </div>
-</div>
-
-<!-- ── 4. SFDC EXPORT ── -->
-<div class="card" id="exp-card" style="display:none">
-  <div class="ch">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v9M4 7l3 3 3-3" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 11v1a1 1 0 001 1h10a1 1 0 001-1v-1" stroke="#6B7589" stroke-width="1.3" stroke-linecap="round"/></svg>
-    <h2>SFDC Export</h2>
-    <span id="exp-note" style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--textm);margin-left:6px"></span>
-  </div>
-  <div class="cb">
-    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Exports in Salesforce CPQ format: <code style="font-family:monospace;font-size:11px">UID, Quantity, Disti Discount, Quote Line Item Notes</code>. Disti Discount is populated from the active discount schedule.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn bs" onclick="exportSFDC('AMER')">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 001 1h9a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        Export SFDC-AMER
-      </button>
-      <button class="btn bs" onclick="exportSFDC('EMEA')">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 001 1h9a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        Export SFDC-EMEA
-      </button>
-      <button class="btn bs" onclick="exportSFDC('APAC')">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 001 1h9a1 1 0 001-1v-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        Export SFDC-APAC
-      </button>
-    </div>
-  </div>
-</div>
-
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 
 <script>
 // ── CONSTANTS ─────────────────────────────────────────────────────────────────
@@ -356,8 +499,11 @@ const CAT_INFO = {
   'L':   {name:'Linksys', desc:'Linksys K-12 solutions'}
 };
 
+// Single-letter categories that share a matrix row with another letter
+const CAT_GROUP_MAP = {'C':'C/S','S':'C/S','I':'I/J','J':'I/J'};
+
 function catTitle(cat) {
-  const info = CAT_INFO[cat] || CAT_INFO[CAT_GROUP_MAP?.[cat]];
+  const info = CAT_INFO[cat] || CAT_INFO[CAT_GROUP_MAP[cat]];
   return info ? `${cat} — ${info.name}: ${info.desc}` : cat;
 }
 
@@ -372,19 +518,33 @@ const PARTNERS = [
   {key:'advanced',       label:'Advanced'},
   {key:'expert_global',  label:'Expert / Global'},
   {key:'registered_opp', label:'Registered Opp'},
-  {key:'exception',      label:'Exception',      selLabel:'Exception (Manual)'}
+  {key:'exception',      label:'Exception',      selLabel:'Exception (manual)'}
 ];
 
 const LS_MATRIX    = 'fabricbom_discount_matrix';
 const LS_COLUMNS   = 'fabricbom_qcols';    // [{name, type}] — user-defined matrix columns
 const LS_CUSTOMERS = 'fabricbom_qcust';    // legacy ["name", …] — migrated from, kept in sync
 const LS_SHOWALL   = 'fabricbom_qcolsall';
+const LS_PARTNER   = 'fabricbom_qpartner'; // the partner type last picked here
 const LS_CART      = 'fortibom_cart';
 const LS_SAVED     = 'fortibom_saved';
 const LS_PI        = 'fortibom_pi';
 
 const COL_TYPES = {partner:'Partner', customer:'Customer'};
 const MAX_COL_NAME = 40;
+// What the SFDC export has always sent as Disti Discount for a line with no
+// discount. Kept so existing exports don't change; the export menu says so.
+const SFDC_DEFAULT_DISC = 28;
+
+const IC = {
+  warn: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5l7 12.5H2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 7.5v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="13" r=".9" fill="currentColor"/></svg>',
+  info: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="5.6" r=".9" fill="currentColor"/></svg>',
+  note: '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 2.5h9v6l-3 3h-6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.5 11.5v-3h3" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+  reset: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8a5 5 0 105-5H5.5M5.5 1.5L3.5 3.5l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  chev: '<svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1.5 1.5L6.5 7l-5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  edit: '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9.5 2.5l2 2-7 7H2.5v-2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+  rm: '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+};
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
 
@@ -393,20 +553,25 @@ let discountMatrix  = {};
 // {name, type} where type is 'partner' (extra partner tier) or 'customer'
 // (named account). The name doubles as the matrix key and the CSV header.
 let customCols      = [];
-let quoteRows       = [];
 let selectedPartner = '';
 let priceMap        = new Map();
 let catMap          = new Map();
+let hasPriceList    = false;
 let showAllCustomers = true;
 let colFormEdit     = null;   // name of the column being edited, or null when adding
+let dmlCol          = '';     // the column the phone rate list shows
 
-// BOM currently loaded into the quote — kept so the scope can be re-sliced
-// without re-reading storage.
-let loadedCart      = null;
+// The BOM being quoted
+let loadedCart      = [];
 let loadedMeta      = {};
 let loadedSrcVal    = '';
 let quoteScope      = '__all__';   // '__all__' | '__pre__' | 'sec_<cartIndex>'
 let quoteScopeLabel = '';          // '' when the whole BOM is quoted
+let quoteRows       = [];          // one per quote line, in BOM order (what gets exported)
+let quoteLayout     = [];          // sections and products, for drawing
+// Discounts typed for single lines, by "cartIndex:rowIndex". They survive a
+// change of partner type or section, and clear when another BOM is picked.
+const overrides     = new Map();
 
 // ── COLUMN MODEL ──────────────────────────────────────────────────────────────
 
@@ -420,8 +585,6 @@ function colLabel(key) {
   return p ? p.label : key;
 }
 
-// All columns ever stored — used for export and rate counting.
-// Order: built-in partner types, extra partner types, then named accounts.
 function allCols() {
   return [
     ...PARTNERS.map(p => ({key: p.key, label: p.label})),
@@ -430,48 +593,129 @@ function allCols() {
   ];
 }
 
-// Columns currently visible in the matrix table: the 6 standard partner types
-// and every extra partner type, plus customer columns when "show all" is on —
-// the active customer column is always shown so its rates stay editable.
+// Columns in the desktop rate table: the partner types, plus customer columns
+// when "show all" is on (the active customer column always shows).
 function visibleCols() {
   const cols = [
     ...PARTNERS.map(p => ({key: p.key, label: p.label})),
     ...customPartnerCols().map(c => ({key: c.name, label: c.name, type: 'partner'}))
   ];
   for (const c of customerCols()) {
-    if (showAllCustomers || c.name === selectedPartner) {
-      cols.push({key: c.name, label: c.name, type: 'customer'});
-    }
+    if (showAllCustomers || c.name === selectedPartner) cols.push({key: c.name, label: c.name, type: 'customer'});
   }
   return cols;
 }
+
+function parsePct(v) {
+  if (v === '' || v === null || v === undefined) return null;
+  const n = parseFloat(String(v).replace('%', '').trim());
+  return isFinite(n) ? n : null;
+}
+function resolveMatrixCat(cat) {
+  if (discountMatrix[cat]) return cat;
+  return CAT_GROUP_MAP[cat] || cat;
+}
+// The rate a column gives a category, or null when there isn't one.
+function rateFor(cat, key = selectedPartner) {
+  if (!key || !cat) return null;
+  const row = discountMatrix[resolveMatrixCat(cat)];
+  return row ? parsePct(row[key]) : null;
+}
+function ratesSetIn(key) { return CATEGORIES.filter(c => parsePct(discountMatrix[c]?.[key]) !== null).length; }
+function anyRates() { return allCols().some(c => ratesSetIn(c.key) > 0); }
 
 // ── BOOT ─────────────────────────────────────────────────────────────────────
 
 document.addEventListener('DOMContentLoaded', async () => {
   loadColumns();       // must come before loadMatrix so custom column keys are seeded
   loadMatrix();
-  renderMatrix();
-  updateMatrixSummary();
+  try { selectedPartner = localStorage.getItem(LS_PARTNER) || ''; } catch(e) {}
   populatePartnerSelect();
-  const hasData = CATEGORIES.some(c => allCols().some(col => (discountMatrix[c]?.[col.key] ?? '') !== ''));
-  if (!hasData) openMatrix();
+  dmlCol = selectedPartner || PARTNERS[0].key;
+  renderMatrix();
+  updateRatesSummary();
+  bindEvents();
   await loadPricing();
   populateSourceSelect();
-
-  // Delegated listeners for matrix — attached once to avoid repeated registration.
-  el('dmt').addEventListener('input', e => {
-    const inp = e.target;
-    if (!inp.dataset.cat) return;
-    onMatrixCell(inp.dataset.cat, inp.dataset.partner, inp.value);
-  });
-  el('dmt').addEventListener('click', e => {
-    const del = e.target.closest('.cust-del');
-    if (del) { deleteColumn(del.dataset.col); return; }
-    const edit = e.target.closest('.cust-edit');
-    if (edit) openEditCol(edit.dataset.col);
-  });
+  onSrcChange();
+  new ResizeObserver(() => {
+    const f = el('foot');
+    document.documentElement.style.setProperty('--foot-h', f.hidden ? '0px' : f.offsetHeight + 'px');
+  }).observe(el('foot'));
 });
+
+function bindEvents() {
+  // Rate table and phone rate list
+  const onRate = e => {
+    const inp = e.target;
+    if (!inp.dataset || !inp.dataset.cat) return;
+    onMatrixCell(inp.dataset.cat, inp.dataset.partner, inp.value, inp);
+  };
+  el('dmt').addEventListener('input', onRate);
+  el('dml-rows').addEventListener('input', onRate);
+  el('dmt').addEventListener('click', e => {
+    const b = e.target.closest('.cc-btn');
+    if (!b) return;
+    b.classList.contains('rm') ? deleteColumn(b.dataset.col) : openEditCol(b.dataset.col);
+  });
+  el('dml-acts').addEventListener('click', e => {
+    const b = e.target.closest('.cc-btn');
+    if (!b) return;
+    b.classList.contains('rm') ? deleteColumn(b.dataset.col) : openEditCol(b.dataset.col);
+  });
+
+  // Quote: typed discounts, resets, and phone rows
+  const q = el('quote');
+  q.addEventListener('input', e => { if (e.target.matches('.qd input')) onDiscType(e.target); });
+  // Select the whole value on entry so typing replaces it; the click that
+  // focused the field would otherwise drop the selection on mouseup.
+  let justFocused = null;
+  q.addEventListener('focusin', e => { if (e.target.matches('.qd input')) { e.target.select(); justFocused = e.target; } });
+  q.addEventListener('mouseup', e => { if (e.target === justFocused) e.preventDefault(); justFocused = null; });
+  q.addEventListener('focusout', e => { if (e.target.matches('.qd input')) onDiscDone(e.target); });
+  q.addEventListener('keydown', e => {
+    if (e.target.matches('.qd input') && e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+  });
+  q.addEventListener('click', e => {
+    const rst = e.target.closest('.rst');
+    if (rst) { clearOverride(+rst.closest('.qr').dataset.q); return; }
+    const row = e.target.closest('.qr');
+    if (!row) return;
+    if (e.target.closest('.qr-open') || (isStacked(row) && !e.target.closest('input,button'))) openDSheet(+row.dataset.q);
+  });
+
+  // Drop a rate CSV on the rates panel
+  const r = el('rates');
+  r.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); r.classList.add('over'); } });
+  r.addEventListener('dragleave', e => { if (!r.contains(e.relatedTarget)) r.classList.remove('over'); });
+  r.addEventListener('drop', e => {
+    e.preventDefault(); r.classList.remove('over');
+    const f = e.dataTransfer.files[0];
+    if (f) { openRates(); importMatrixFile(f); }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!el('dsheet').hidden) { closeDSheet(); return; }
+      if (!el('exp-menu').hidden) { closeExp(true); return; }
+    }
+    if (!el('exp-menu').hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const items = [...el('exp-menu').querySelectorAll('button')];
+      const i = items.indexOf(document.activeElement);
+      const n = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+      items[n].focus(); e.preventDefault();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!el('exp-menu').hidden && !e.target.closest('.exp')) closeExp();
+  });
+}
+function hasFiles(e) { return e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files'); }
+// Rows stack (phone layout) when their card is narrow; the chevron shows then.
+function isStacked(row) {
+  const b = row.querySelector('.qr-open');
+  return !!b && getComputedStyle(b).display !== 'none';
+}
 
 // ── INDEXEDDB PRICING ─────────────────────────────────────────────────────────
 
@@ -489,6 +733,7 @@ function openSharedDB() {
 }
 
 async function loadPricing() {
+  const meta = el('pl-meta');
   try {
     const db = await openSharedDB();
     await new Promise(resolve => {
@@ -501,50 +746,59 @@ async function loadPricing() {
             if (!sku) continue;
             const price = parseFloat(String(r['Price'] || '').replace(/[^0-9.]/g,''));
             if (!isNaN(price)) priceMap.set(sku, price);
-            if (r['Category']) catMap.set(sku, r['Category']);
+            if (r['Category']) catMap.set(sku, String(r['Category']).trim());
           }
-          const name = rec.data.name || 'Price list loaded';
+          hasPriceList = true;
+          const name = rec.data.name || 'Price list';
           const date = rec.data.effectiveDate ? ` · ${rec.data.effectiveDate}` : '';
-          el('ph-meta').textContent = `${name}${date} · ${priceMap.size.toLocaleString()} SKUs`;
-        } else {
-          el('ph-meta').textContent = 'No price list loaded — import one in FabricBOM to see prices';
+          meta.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.6 1.5H14v5.4L7.4 13.5a1 1 0 01-1.4 0L2.5 10a1 1 0 010-1.4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="11" cy="5" r="1.1" fill="currentColor"/></svg><span>${esc(name + date)}</span>`;
+          meta.hidden = false;
         }
         resolve();
       };
-      req.onerror = () => { el('ph-meta').textContent = 'Price list unavailable'; resolve(); };
+      req.onerror = () => resolve();
     });
-  } catch(e) {
-    el('ph-meta').textContent = 'Price list unavailable';
-  }
+  } catch(e) {}
 }
 
-// ── SOURCE SELECT ─────────────────────────────────────────────────────────────
+// ── WHAT TO QUOTE ─────────────────────────────────────────────────────────────
+
+function savedList() {
+  try { return JSON.parse(localStorage.getItem(LS_SAVED) || '[]') || []; } catch(e) { return []; }
+}
 
 function populateSourceSelect() {
   const sel = el('src-sel');
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(LS_SAVED) || '[]'); } catch(e) {}
+  sel.innerHTML = '';
+  let pi = {};
+  try { pi = JSON.parse(localStorage.getItem(LS_PI) || '{}') || {}; } catch(e) {}
+  const cur = document.createElement('option');
+  cur.value = '__current__';
+  cur.textContent = 'Current BOM' + (pi.cust ? ` — ${pi.cust}` : '');
+  sel.appendChild(cur);
 
-  const groupMap = {};
-  for (const p of saved) {
+  // One entry per project: the newest save (saves are kept newest first)
+  const seen = new Set();
+  const projects = [];
+  for (const p of savedList()) {
     const key = p.projectKey || p.id;
-    if (!groupMap[key]) groupMap[key] = p;
+    if (seen.has(key)) continue;
+    seen.add(key); projects.push(p);
   }
-  const projects = Object.values(groupMap).sort((a,b) => new Date(b.savedAt) - new Date(a.savedAt));
-
+  projects.sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
   if (projects.length) {
     const grp = document.createElement('optgroup');
     grp.label = 'Saved BOMs';
     for (const p of projects) {
       const opt = document.createElement('option');
       opt.value = p.id;
-      const date = p.savedAt ? new Date(p.savedAt).toLocaleDateString() : '';
-      const opp  = p.meta?.opp ? ` · ${p.meta.opp}` : '';
-      opt.textContent = `${p.meta?.cust || 'Unnamed'}${opp} (${date})`;
+      const opp = p.meta?.opp ? ` · ${p.meta.opp}` : '';
+      opt.textContent = `${p.meta?.cust || 'Unnamed'}${opp}`;
       grp.appendChild(opt);
     }
     sel.appendChild(grp);
   }
+  sel.value = '__current__';
 }
 
 // Reads a BOM out of storage (or the parent frame for the live project).
@@ -552,21 +806,45 @@ function readSource(val) {
   let cartData = [], meta = {};
   if (val === '__current__') {
     try {
-      if (window.parent && window.parent !== window && Array.isArray(window.parent.cart)) {
-        cartData = window.parent.cart;
-      }
+      if (window.parent && window.parent !== window && Array.isArray(window.parent.cart)) cartData = window.parent.cart;
     } catch(e) {}
     if (!cartData.length) {
       try { cartData = JSON.parse(localStorage.getItem(LS_CART) || '{}').cart || []; } catch(e) {}
     }
-    try { meta = JSON.parse(localStorage.getItem(LS_PI) || '{}'); } catch(e) {}
+    try { meta = JSON.parse(localStorage.getItem(LS_PI) || '{}') || {}; } catch(e) {}
   } else if (val) {
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem(LS_SAVED) || '[]'); } catch(e) {}
-    const p = saved.find(s => s.id === val);
+    const p = savedList().find(s => s.id === val);
     if (p) { cartData = p.cart || []; meta = p.meta || {}; }
   }
-  return {cartData, meta};
+  return {cartData: Array.isArray(cartData) ? cartData : [], meta};
+}
+
+function termLabel(term) {
+  const n = parseInt(term, 10);
+  if (!n) return '';
+  return n % 12 === 0 ? `${n / 12}-year term` : `${n}-month term`;
+}
+
+function onSrcChange() {
+  const val = el('src-sel').value || '__current__';
+  const {cartData, meta} = readSource(val);
+  loadedCart = cartData; loadedMeta = meta; loadedSrcVal = val;
+  overrides.clear();
+  populateSectionSelect(cartData);
+
+  const bits = [];
+  if (val === '__current__') {
+    if (meta.opp) bits.push(meta.opp);
+  } else {
+    const p = savedList().find(s => s.id === val);
+    if (p?.savedAt) bits.push('Saved ' + new Date(p.savedAt).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'}));
+  }
+  const t = termLabel(meta.term);
+  if (t) bits.push(t);
+  const m = el('src-meta');
+  m.textContent = bits.join(' · ');
+  m.hidden = !bits.length;
+  buildQuote();
 }
 
 // Number of rows in a product entry that would become quote lines.
@@ -574,412 +852,532 @@ function quotableCount(entry) {
   if (!entry || entry._type === 'group' || !Array.isArray(entry.rows)) return 0;
   let n = 0;
   for (const r of entry.rows) {
-    if (r.section !== undefined) continue;
-    if (!r.sku) continue;
-    if (r.kind === 'note') continue;
-    const effectiveKind = r._kindOverride !== undefined ? r._kindOverride : r.kind;
-    if (effectiveKind === 'excl') continue;
-    n++;
+    if (r.section !== undefined || !r.sku || r.kind === 'note') continue;
+    const k = r._kindOverride !== undefined ? r._kindOverride : r.kind;
+    if (k !== 'excl') n++;
   }
   return n;
 }
 
-// Walks the BOM and returns one descriptor per group header, plus a leading
-// '__pre__' pseudo-section for any items that sit above the first header.
-// Sections are keyed by cart index so BOMs without stable entry ids still work.
+// One descriptor per BOM section, plus a leading '__pre__' pseudo-section for
+// anything above the first one. Keyed by cart index, which is stable here.
 function scanSections(cartData) {
   const secs = [];
-  let cur = null;   // null until the first item is seen; then the bucket in play
+  let cur = null;
   for (let i = 0; i < cartData.length; i++) {
     const e = cartData[i];
     if (!e) continue;
     if (e._type === 'group') {
-      cur = {key:'sec_' + i, label:(e.label || '').trim() || 'Untitled section', skus:0};
+      cur = {key:'sec_' + i, label:(e.label || '').trim() || 'Untitled section', n:0};
       secs.push(cur);
       continue;
     }
-    if (!cur) {
-      // Items above the first header belong to a leading pseudo-section.
-      cur = {key:'__pre__', label:'Items before first section', skus:0, pre:true};
-      secs.push(cur);
-    }
-    cur.skus += quotableCount(e);
+    if (!cur) { cur = {key:'__pre__', label:'Before the first section', n:0, pre:true}; secs.push(cur); }
+    cur.n += quotableCount(e);
   }
   return secs;
 }
 
 function populateSectionSelect(cartData) {
   const sel  = el('sec-sel');
-  const grp  = el('sec-grp');
-  const hint = el('sec-hint');
   const secs = scanSections(cartData);
-  const real = secs.filter(s => !s.pre);
-
   sel.innerHTML = '';
-  if (!real.length) {
-    grp.style.display  = 'none';
-    hint.style.display = 'none';
-    quoteScope = '__all__';
-    return;
-  }
-
-  const total = secs.reduce((n, s) => n + s.skus, 0);
-  const add = (value, label) => {
-    const o = document.createElement('option');
-    o.value = value;
-    o.textContent = label;
-    sel.appendChild(o);
-  };
-  add('__all__', `Entire BOM — ${total} SKU${total !== 1 ? 's' : ''}`);
-  for (const s of secs) {
-    add(s.key, `${s.pre ? '' : '§ '}${s.label} — ${s.skus} SKU${s.skus !== 1 ? 's' : ''}`);
-  }
-
-  sel.value = '__all__';
   quoteScope = '__all__';
-  grp.style.display  = '';
-  hint.style.display = '';
+  const show = secs.some(s => !s.pre);
+  el('sec-grp').hidden = !show;
+  el('pick').classList.toggle('no-sec', !show);
+  if (!show) return;
+  const lines = n => `${n} line${n !== 1 ? 's' : ''}`;
+  const add = (value, label) => { const o = document.createElement('option'); o.value = value; o.textContent = label; sel.appendChild(o); };
+  add('__all__', `Entire BOM · ${lines(secs.reduce((n, s) => n + s.n, 0))}`);
+  for (const s of secs) if (!s.pre || s.n) add(s.key, `${s.label} · ${lines(s.n)}`);
+  sel.value = '__all__';
 }
 
-function onSrcChange() {
-  const val = el('src-sel').value;
-  el('load-btn').disabled = !val;
-
-  const {cartData} = readSource(val);
-  populateSectionSelect(val ? cartData : []);
-
-  const meta = el('src-meta');
-  if (val === '__current__') {
-    try {
-      const pi = JSON.parse(localStorage.getItem(LS_PI) || '{}');
-      meta.textContent = pi.cust
-        ? `Customer: ${pi.cust}${pi.opp ? ' · ' + pi.opp : ''}${pi.term ? ' · Term: ' + pi.term : ''}`
-        : 'Current project';
-      meta.style.display = '';
-    } catch(e) { meta.style.display = 'none'; }
-  } else if (val) {
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem(LS_SAVED) || '[]'); } catch(e) {}
-    const p = saved.find(s => s.id === val);
-    if (p) {
-      meta.textContent = `Saved ${new Date(p.savedAt).toLocaleString()}${p.meta?.term ? ' · Term: ' + p.meta.term : ''}`;
-      meta.style.display = '';
-    }
-  } else {
-    meta.style.display = 'none';
-  }
-}
-
-// Re-slice the already-loaded BOM when the scope changes; if nothing is loaded
-// yet the new scope simply applies on the next Load BOM.
 function onSectionChange() {
   quoteScope = el('sec-sel').value || '__all__';
-  if (loadedCart && loadedSrcVal === el('src-sel').value) {
-    buildQuoteRows(loadedCart, loadedMeta, quoteScope);
-  }
-}
-
-// Returns only the product entries that belong to the requested scope.
-function sliceBySection(cartData, scope) {
-  if (!scope || scope === '__all__') return cartData;
-  const out = [];
-  let curKey = '__pre__';
-  for (let i = 0; i < cartData.length; i++) {
-    const e = cartData[i];
-    if (!e) continue;
-    if (e._type === 'group') { curKey = 'sec_' + i; continue; }
-    if (curKey === scope) out.push(e);
-  }
-  return out;
+  buildQuote();
 }
 
 function sectionLabel(cartData, scope) {
   if (!scope || scope === '__all__') return '';
-  if (scope === '__pre__') return 'Items before first section';
-  const idx = parseInt(scope.slice(4), 10);
-  const e = cartData[idx];
+  if (scope === '__pre__') return 'Before the first section';
+  const e = cartData[parseInt(scope.slice(4), 10)];
   return (e && (e.label || '').trim()) || 'Untitled section';
 }
 
-function loadBOM() {
-  const val = el('src-sel').value;
-  if (!val) return;
-
-  const {cartData, meta} = readSource(val);
-  loadedCart   = cartData;
-  loadedMeta   = meta;
-  loadedSrcVal = val;
-
-  buildQuoteRows(cartData, meta, el('sec-grp').style.display === 'none' ? '__all__' : (el('sec-sel').value || '__all__'));
+function onPartnerChange() {
+  selectedPartner = el('partner-sel').value;
+  try { localStorage.setItem(LS_PARTNER, selectedPartner); } catch(e) {}
+  if (selectedPartner) dmlCol = selectedPartner;
+  renderMatrix();
+  updateRatesSummary();
+  renderQuote();
 }
 
-// ── BUILD QUOTE ───────────────────────────────────────────────────────────────
+// Partner types first, then named accounts. A column with no rates says so,
+// so picking it isn't a surprise.
+function populatePartnerSelect() {
+  const sel  = el('partner-sel');
+  const prev = selectedPartner;
+  sel.innerHTML = '';
+  const blank = document.createElement('option');
+  blank.value = '';
+  blank.textContent = 'Choose a partner type';
+  sel.appendChild(blank);
 
-function buildQuoteRows(cartData, meta, scope) {
-  quoteRows = [];
-  const term = meta?.term || 'DD';
-
-  quoteScope      = scope || '__all__';
-  quoteScopeLabel = sectionLabel(cartData, quoteScope);
-  const scoped    = sliceBySection(cartData, quoteScope);
-
-  const scopeBadge = el('q-scope');
-  if (quoteScopeLabel) {
-    scopeBadge.textContent   = quoteScopeLabel;
-    scopeBadge.title         = `Quoting only the "${quoteScopeLabel}" section of this BOM`;
-    scopeBadge.style.display = '';
-  } else {
-    scopeBadge.style.display = 'none';
-  }
-
-  for (const entry of scoped) {
-    if (!entry || entry._type === 'group') continue;
-    if (!Array.isArray(entry.rows)) continue;
-
-    for (const r of entry.rows) {
-      if (r.section !== undefined) continue;
-      if (!r.sku) continue;
-      if (r.kind === 'note') continue;
-
-      const effectiveKind = r._kindOverride !== undefined ? r._kindOverride : r.kind;
-      if (effectiveKind === 'excl') continue;
-
-      const sku = applyTerm(r.sku, term);
-      const listPrice = priceMap.get(sku) ?? priceMap.get(r.sku) ?? null;
-      const cat       = catMap.get(sku)   || catMap.get(r.sku)   || '';
-      const qty       = (typeof r.qty === 'number' && r.qty > 0) ? r.qty : 1;
-
-      quoteRows.push({sku, desc: r.desc || '', qty, cat, listPrice, excOverride: null, note: r.note || ''});
+  const text = (key, label) => label + (ratesSetIn(key) ? '' : ' — no rates yet');
+  const addGroup = (label, items) => {
+    if (!items.length) return;
+    const grp = document.createElement('optgroup');
+    grp.label = label;
+    for (const it of items) {
+      const opt = document.createElement('option');
+      opt.value = it.value; opt.textContent = it.text;
+      grp.appendChild(opt);
     }
-  }
+    sel.appendChild(grp);
+  };
+  addGroup('Partner types', [
+    ...PARTNERS.map(p => ({value: p.key, text: text(p.key, p.selLabel || p.label)})),
+    ...customPartnerCols().map(c => ({value: c.name, text: text(c.name, c.name)}))
+  ]);
+  addGroup('Customers', [...customerCols()].sort((a, b) => a.name.localeCompare(b.name))
+    .map(c => ({value: c.name, text: text(c.name, c.name)})));
 
-  const missing = quoteRows.filter(r => r.listPrice === null).length;
-
-  if (!quoteRows.length) {
-    el('q-empty').style.display = '';
-    el('q-empty').querySelector('h3').textContent = quoteScopeLabel
-      ? `"${quoteScopeLabel}" has no quotable SKUs`
-      : 'BOM has no quotable SKUs';
-    el('q-empty').querySelector('p').textContent = quoteScopeLabel
-      ? 'Every item in this section may be excluded, or the section contains no SKU rows. Switch the scope to quote a different section.'
-      : 'All items may be excluded, or the selected BOM contains no SKU rows.';
-    el('q-wrap').style.display   = 'none';
-    el('exp-card').style.display = 'none';
-    return;
-  }
-
-  el('q-empty').style.display  = 'none';
-  el('q-wrap').style.display   = '';
-  el('exp-card').style.display = '';
-
-  const warn = el('q-warn');
-  if (missing) {
-    warn.style.display = '';
-    warn.innerHTML = `<div class="al al-warn">${missing} SKU${missing>1?'s have':' has'} no price in the loaded price list. Prices and totals will show "—" for those items.</div>`;
-  } else {
-    warn.style.display = 'none';
-  }
-
-  renderQuoteTable();
-  const scopeTxt = quoteScopeLabel ? ` from "${quoteScopeLabel}"` : '';
-  toast(`✓ Loaded ${quoteRows.length} SKU${quoteRows.length !== 1 ? 's' : ''}${scopeTxt}${missing ? ' (' + missing + ' unpriced)' : ''}`);
+  const stillThere = prev && (isBuiltIn(prev) || !!findCustomCol(prev));
+  selectedPartner = stillThere ? prev : '';
+  sel.value = selectedPartner;
 }
+
+// ── BUILD THE QUOTE ───────────────────────────────────────────────────────────
 
 function applyTerm(sku, term) {
   if (!sku || !term || term === 'DD') return sku;
   return String(sku).replace(/-DD$/i, `-${term}`);
 }
 
-// ── RENDER QUOTE ──────────────────────────────────────────────────────────────
+function buildQuote() {
+  const cartData = loadedCart || [];
+  const term = loadedMeta?.term || 'DD';
+  quoteScopeLabel = sectionLabel(cartData, quoteScope);
+  quoteRows = []; quoteLayout = [];
 
-// Single-letter categories that share a matrix row with another letter
-const CAT_GROUP_MAP = {'C':'C/S','S':'C/S','I':'I/J','J':'I/J'};
-
-function resolveMatrixCat(cat) {
-  if (discountMatrix[cat]) return cat;
-  return CAT_GROUP_MAP[cat] || cat;
-}
-
-function getEffectiveDisc(row) {
-  if (row.excOverride !== null && row.excOverride !== '' && row.excOverride !== undefined) {
-    const v = parseFloat(row.excOverride);
-    return isNaN(v) ? null : v;
-  }
-  if (!selectedPartner) return null;
-  const matrixCat = resolveMatrixCat(row.cat);
-  const cr = discountMatrix[matrixCat];
-  if (!cr) return null;
-  const v = cr[selectedPartner];
-  if (v === '' || v === null || v === undefined) return null;
-  const n = parseFloat(v);
-  return isNaN(n) ? null : n;
-}
-
-function renderQuoteTable() {
-  const tbody = el('q-tbody');
-  const tfoot = el('q-tfoot');
-  tbody.innerHTML = '';
-
-  let totList = 0, totDisc = 0, hasAnyList = false, hasAnyDisc = false;
-
-  quoteRows.forEach((row, i) => {
-    const disc     = getEffectiveDisc(row);
-    const lp       = row.listPrice;
-    const lineList = lp !== null ? lp * row.qty : null;
-    const unitDisc = (lp !== null && disc !== null) ? lp * (1 - disc / 100) : null;
-    const lineDisc = (lp !== null && disc !== null) ? lineList * (1 - disc / 100) : null;
-
-    if (lineList !== null) { totList += lineList; hasAnyList = true; }
-    if (lineDisc !== null) { totDisc += lineDisc; hasAnyDisc = true; }
-
-    const matrixDisc = (() => {
-      if (!selectedPartner) return null;
-      const cr = discountMatrix[resolveMatrixCat(row.cat)];
-      if (!cr) return null;
-      const v = cr[selectedPartner];
-      if (v === '' || v === null || v === undefined) return null;
-      const n = parseFloat(v);
-      return isNaN(n) ? null : n;
-    })();
-
-    const isOverridden = row.excOverride !== null && row.excOverride !== '' && row.excOverride !== undefined;
-    const excVal       = isOverridden ? row.excOverride : '';
-    const placeholder  = matrixDisc !== null && !isOverridden ? `${matrixDisc.toFixed(1)}` : '';
-
-    const tr = document.createElement('tr');
-    tr.className = 'qr';
-    tr.innerHTML = `
-      <td style="text-align:center;color:var(--textm);font-size:11px">${i + 1}</td>
-      <td class="sku-cell">${esc(row.sku)}</td>
-      <td style="max-width:300px;min-width:160px">${esc(row.desc)}</td>
-      <td class="r">${row.qty}</td>
-      <td><span class="catbadge" title="${esc(catTitle(row.cat || ''))}">${esc(row.cat || '—')}</span></td>
-      <td class="r">${lp !== null ? fmt(lp) : '<span class="no-p">—</span>'}</td>
-      <td class="r">${lineList !== null ? fmt(lineList) : '<span class="no-p">—</span>'}</td>
-      <td class="r" style="padding:3px 5px">
-        <input type="text" inputmode="decimal" class="exc-inp${isOverridden ? ' ov' : ''}"
-          placeholder="${esc(placeholder)}"
-          value="${esc(String(excVal))}"
-          data-matrix-disc="${matrixDisc !== null ? matrixDisc : ''}"
-          title="Click to edit — defaults to partner-type discount, type to override"
-          onfocus="onExcFocus(${i}, this)"
-          onblur="onExcBlur(${i}, this)"
-          oninput="onExcInput(${i}, this.value, this)">
-      </td>
-      <td class="r">${unitDisc !== null ? fmt(unitDisc) : '<span class="no-p">—</span>'}</td>
-      <td class="r">${lineDisc !== null ? fmt(lineDisc) : '<span class="no-p">—</span>'}</td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  tfoot.innerHTML = `<tr>
-    <td colspan="5" style="text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--textm);font-weight:700">Totals</td>
-    <td></td>
-    <td class="r">${hasAnyList ? fmt(totList) : '—'}</td>
-    <td></td>
-    <td></td>
-    <td class="r">${hasAnyDisc ? fmt(totDisc) : '—'}</td>
-  </tr>`;
-
-  updateExpNote();
-}
-
-function onExcFocus(idx, inputEl) {
-  // If the field is empty but a matrix discount is showing as a placeholder,
-  // prefill with that value so the user can select it and type over it.
-  if (inputEl.value === '' && inputEl.dataset.matrixDisc !== '') {
-    inputEl.value = inputEl.dataset.matrixDisc;
-  }
-  // Defer select() — calling it inside focus from a click would be undone
-  // by the click placing the caret. setTimeout lets the click finish first.
-  setTimeout(() => {
-    try { inputEl.select(); } catch(e) {}
-  }, 0);
-}
-
-function onExcBlur(idx, inputEl) {
-  // If the value is identical to the matrix-derived default, treat it as
-  // "not overridden" so the cell goes back to placeholder display and the
-  // override flag clears.
-  const v = inputEl.value.trim();
-  const md = inputEl.dataset.matrixDisc;
-  if (v === '' || (md !== '' && parseFloat(v) === parseFloat(md))) {
-    quoteRows[idx].excOverride = null;
-    inputEl.value = '';
-    inputEl.classList.remove('ov');
-    updateQuoteRowTotals(idx, inputEl);
-  }
-}
-
-function onExcInput(idx, val, inputEl) {
-  quoteRows[idx].excOverride = val === '' ? null : val;
-  updateQuoteRowTotals(idx, inputEl);
-}
-
-function updateQuoteRowTotals(changedIdx, inputEl) {
-  const tbody = el('q-tbody');
-  if (!tbody) return;
-  let totList = 0, totDisc = 0, hasAnyList = false, hasAnyDisc = false;
-
-  quoteRows.forEach((row, i) => {
-    const disc     = getEffectiveDisc(row);
-    const lp       = row.listPrice;
-    const lineList = lp !== null ? lp * row.qty : null;
-    const unitDisc = (lp !== null && disc !== null) ? lp * (1 - disc / 100) : null;
-    const lineDisc = (lp !== null && disc !== null) ? lineList * (1 - disc / 100) : null;
-
-    if (lineList !== null) { totList += lineList; hasAnyList = true; }
-    if (lineDisc !== null) { totDisc += lineDisc; hasAnyDisc = true; }
-
-    const tr = tbody.rows[i];
-    if (!tr) return;
-    tr.cells[8].innerHTML = unitDisc !== null ? fmt(unitDisc) : '<span class="no-p">—</span>';
-    tr.cells[9].innerHTML = lineDisc !== null ? fmt(lineDisc) : '<span class="no-p">—</span>';
-
-    if (i === changedIdx && inputEl) {
-      const isOverridden = row.excOverride !== null && row.excOverride !== '' && row.excOverride !== undefined;
-      inputEl.classList.toggle('ov', isOverridden);
+  let curKey = '__pre__', pendingSec = null;
+  for (let ci = 0; ci < cartData.length; ci++) {
+    const e = cartData[ci];
+    if (!e) continue;
+    if (e._type === 'group') {
+      curKey = 'sec_' + ci;
+      pendingSec = quoteScope === '__all__' ? {type:'sec', key:curKey, label:(e.label || '').trim() || 'Untitled section'} : null;
+      continue;
     }
+    if (quoteScope !== '__all__' && curKey !== quoteScope) continue;
+    if (!Array.isArray(e.rows)) continue;
+
+    const g = {type:'prod', label:(e.label || '').trim() || e.product || 'Product', product:e.product || '', items:[]};
+    let head = null;
+    e.rows.forEach((r, ri) => {
+      if (r.section !== undefined) { head = String(r.section || '').trim(); return; }
+      if (!r.sku || r.kind === 'note') return;
+      const kind = r._kindOverride !== undefined ? r._kindOverride : r.kind;
+      if (kind === 'excl') return;
+      if (head) g.items.push({head});
+      head = null;
+      const sku = applyTerm(r.sku, term);
+      g.items.push({q: quoteRows.length});
+      quoteRows.push({
+        key: ci + ':' + ri, sku, desc: r.desc || '',
+        qty: (typeof r.qty === 'number' && r.qty > 0) ? r.qty : 1,
+        cat: catMap.get(sku) || catMap.get(r.sku) || '',
+        listPrice: priceMap.get(sku) ?? priceMap.get(r.sku) ?? null,
+        note: r.note || '', opt: kind === 'opt'
+      });
+    });
+    if (g.items.some(it => it.q !== undefined)) {
+      if (pendingSec) { quoteLayout.push(pendingSec); pendingSec = null; }
+      quoteLayout.push(g);
+    }
+  }
+  renderQuote();
+}
+
+// The discount a line gets: one typed for it, else the partner type's rate.
+function discOf(q) { return overrides.has(q.key) ? overrides.get(q.key) : rateFor(q.cat); }
+function lineNums(q) {
+  const d = discOf(q), lp = q.listPrice;
+  const list = lp !== null ? lp * q.qty : null;
+  const each = lp !== null ? (d !== null ? lp * (1 - d / 100) : lp) : null;
+  return {d, list, each, net: each !== null ? each * q.qty : null};
+}
+function sums(idxs) {
+  let list = 0, net = 0, priced = 0;
+  for (const i of idxs) {
+    const n = lineNums(quoteRows[i]);
+    if (n.list !== null) { list += n.list; net += n.net; priced++; }
+  }
+  return {list, net, priced};
+}
+
+// ── DRAW THE QUOTE ────────────────────────────────────────────────────────────
+
+function renderQuote() {
+  renderNotices();
+  const wrap = el('quote');
+  if (!quoteRows.length) {
+    wrap.innerHTML = ''; wrap.hidden = true;
+    showEmpty();
+    setFoot(false);
+    return;
+  }
+  el('q-empty').hidden = true;
+  wrap.hidden = false;
+  const sel = !!selectedPartner;
+  let h = '';
+  for (const g of quoteLayout) {
+    if (g.type === 'sec') {
+      h += `<div class="q-sec" data-sec="${g.key}"><h2>${esc(g.label)}</h2><span class="q-sec-tot"></span></div>`;
+      continue;
+    }
+    const n = g.items.filter(it => it.q !== undefined).length;
+    const meta = [g.product && g.product !== g.label ? g.product : '', `${n} line${n !== 1 ? 's' : ''}`].filter(Boolean).join(' · ');
+    h += `<section class="qg" aria-label="${esc(g.label)}">
+      <div class="qgh"><div class="qgh-t"><div class="qgh-n">${esc(g.label)}</div><div class="qgh-m">${esc(meta)}</div></div>
+        <div class="qgh-tot"><span class="qgh-net"></span><span class="qgh-list"></span></div></div>
+      <div class="qh" aria-hidden="true"><span>Part number</span><span class="c">Qty</span><span class="c" title="Price list category">Cat.</span><span class="r c-list">List price</span><span class="r c-disc">Discount</span><span class="r c-net">Net price</span><span class="r">Net total</span></div>`;
+    for (const it of g.items) {
+      if (it.head !== undefined) { h += `<div class="q-head">${esc(it.head)}</div>`; continue; }
+      h += rowHtml(it.q, sel);
+    }
+    h += '</section>';
+  }
+  wrap.innerHTML = h;
+  refreshNumbers();
+}
+
+function rowHtml(i, sel) {
+  const q = quoteRows[i];
+  const cat = q.cat
+    ? `<span class="cat" title="${esc(catTitle(q.cat))}">${esc(q.cat)}</span>`
+    : `<span class="cat none" title="No category in the price list">—</span>`;
+  const lp = q.listPrice !== null ? fmt(q.listPrice) : '';
+  return `<div class="qr" data-q="${i}">
+    <div class="c-main">
+      <span class="sk">${esc(q.sku)}</span>
+      ${q.desc ? `<span class="q-desc">${esc(q.desc)}</span>` : ''}
+      ${q.note ? `<span class="q-note">${IC.note}<span>${esc(q.note)}</span></span>` : ''}
+      ${q.opt ? `<span class="q-tags"><span class="tag tag-opt">Optional</span></span>` : ''}
+      <span class="qr-m">${q.listPrice !== null ? `${q.qty} × ${lp}` : `${q.qty} × <span class="np">No price</span>`}${q.cat ? ` · Cat. ${esc(q.cat)}` : ''}<span class="dchip"></span></span>
+    </div>
+    <div class="c-qty">${q.qty}</div>
+    <div class="c-cat">${cat}</div>
+    <div class="c-list">${q.listPrice !== null ? lp : '<span class="np">No price</span>'}</div>
+    <div class="c-disc"><span class="qd"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Discount % for ${esc(q.sku)}"><span class="pct">%</span><button type="button" class="rst" title="Back to the partner type's rate" aria-label="Use the partner type's rate for ${esc(q.sku)}">${IC.reset}</button></span></div>
+    <div class="c-net"></div>
+    <div class="c-tot"></div>
+    <button type="button" class="qr-open" aria-label="Set the discount for ${esc(q.sku)}">${IC.chev}</button>
+  </div>`;
+}
+
+const pctTxt = n => String(Math.round(n * 100) / 100);
+
+// Updates every number on the page in place, leaving a field being typed in alone.
+function refreshNumbers() {
+  const rate = q => rateFor(q.cat);
+  document.querySelectorAll('#quote .qr').forEach(row => {
+    const i = +row.dataset.q, q = quoteRows[i], n = lineNums(q);
+    const ov = overrides.has(q.key);
+    const inp = row.querySelector('.qd input');
+    if (inp !== document.activeElement) {
+      inp.value = n.d !== null ? pctTxt(n.d) : '';
+      inp.classList.remove('bad');
+    }
+    inp.placeholder = '—';
+    inp.classList.toggle('ov', ov);
+    const r = rate(q);
+    inp.title = ov ? (r !== null ? `Typed for this line. ${colLabel(selectedPartner)}'s rate is ${pctTxt(r)}%.` : 'Typed for this line.')
+                   : (r !== null ? `${colLabel(selectedPartner)} rate for category ${q.cat}` : 'No rate applies. Type a discount for this line.');
+    row.querySelector('.rst').classList.toggle('on', ov);
+    row.querySelector('.c-net').textContent = n.each !== null ? fmt(n.each) : '';
+    row.querySelector('.c-tot').innerHTML = n.net !== null ? fmt(n.net) : '<span class="np">No price</span>';
+    const chip = row.querySelector('.dchip');
+    chip.className = 'dchip' + (ov ? ' ov' : n.d === null ? ' none' : '');
+    chip.textContent = n.d !== null ? `−${pctTxt(n.d)}%` : 'No discount';
   });
 
-  const tfoot = el('q-tfoot');
-  if (tfoot && tfoot.rows[0]) {
-    tfoot.rows[0].cells[2].innerHTML = hasAnyList ? fmt(totList) : '—';
-    tfoot.rows[0].cells[5].innerHTML = hasAnyDisc ? fmt(totDisc) : '—';
+  // Product and section subtotals
+  let secEl = null, secIdx = [];
+  const flushSec = () => { if (secEl) secEl.querySelector('.q-sec-tot').textContent = moneyOrDash(sums(secIdx)); };
+  const cards = [...document.querySelectorAll('#quote .qg')];
+  let ci = 0;
+  for (const g of quoteLayout) {
+    if (g.type === 'sec') { flushSec(); secEl = document.querySelector(`#quote .q-sec[data-sec="${g.key}"]`); secIdx = []; continue; }
+    const idx = g.items.filter(it => it.q !== undefined).map(it => it.q);
+    secIdx.push(...idx);
+    const card = cards[ci++];
+    if (!card) continue;
+    const s = sums(idx);
+    card.querySelector('.qgh-net').textContent = moneyOrDash(s);
+    card.querySelector('.qgh-list').textContent = s.priced && Math.abs(s.list - s.net) > 0.004 ? `List ${fmt(s.list)}` : '';
+  }
+  flushSec();
+  renderFoot();
+}
+function moneyOrDash(s) { return s.priced ? fmt(s.net) : '—'; }
+
+// ── TYPED DISCOUNTS ───────────────────────────────────────────────────────────
+
+function readPct(raw) {
+  const v = String(raw).trim();
+  if (v === '') return {empty:true};
+  const n = parsePct(v);
+  if (n === null || n < 0 || n > 100) return {bad:true};
+  return {n};
+}
+// While typing: apply anything valid straight away.
+function onDiscType(inp) {
+  const i = +inp.closest('.qr').dataset.q, q = quoteRows[i];
+  const r = readPct(inp.value);
+  inp.classList.toggle('bad', !!r.bad);
+  // an invalid entry (red) leaves the line on the partner type's rate until it's fixed
+  if (r.bad || r.empty) overrides.delete(q.key); else overrides.set(q.key, r.n);
+  refreshNumbers();
+}
+// On leaving the field: the rate itself, an empty field or a bad value all
+// mean "use the partner type's rate".
+function onDiscDone(inp) {
+  const row = inp.closest('.qr');
+  if (!row) return;
+  const q = quoteRows[+row.dataset.q];
+  const r = readPct(inp.value);
+  if (r.bad || r.empty || (overrides.has(q.key) && overrides.get(q.key) === rateFor(q.cat))) overrides.delete(q.key);
+  inp.classList.remove('bad');
+  setTimeout(() => { refreshNumbers(); renderNotices(); }, 0);
+}
+function clearOverride(i) {
+  const q = quoteRows[i];
+  overrides.delete(q.key);
+  refreshNumbers(); renderNotices();
+}
+
+// ── NOTICES ───────────────────────────────────────────────────────────────────
+
+function notice(kind, html, acts = []) {
+  return `<div class="nt nt-${kind}">${IC[kind === 'warn' ? 'warn' : 'info']}<div class="nt-txt">${html}${acts.length ? `<div class="nt-acts">${acts.map(a => `<button type="button" class="nt-btn" onclick="${a[1]}">${a[0]}</button>`).join('')}</div>` : ''}</div></div>`;
+}
+
+function renderNotices() {
+  const out = [];
+  let need = false;
+  if (!hasPriceList) {
+    out.push(notice('warn', '<strong>No price list loaded.</strong> Without one there are no prices or categories, so rates can\'t apply. Add a price list in FabricBOM; the SFDC export works either way.'));
+  } else if (quoteRows.length) {
+    if (!catMap.size) {
+      out.push(notice('warn', 'This price list has no <strong>Category</strong> column, so discount rates can\'t be matched. Type a discount for each line instead.'));
+    } else if (!anyRates()) {
+      out.push(notice('info', '<strong>No discount rates yet.</strong> Import your partner rate CSV, or enter the rates for your partner type.', [['Import CSV', "el('csv-file').click()"], ['Enter rates', 'goEnterRates()']]));
+    } else if (!selectedPartner) {
+      need = true;
+      out.push(notice('info', 'Choose a <strong>partner type</strong> above to apply its discount rates.'));
+    } else {
+      const label = esc(colLabel(selectedPartner));
+      const missing = [...new Set(quoteRows.filter(q => q.cat && !overrides.has(q.key) && rateFor(q.cat) === null).map(q => resolveMatrixCat(q.cat)))];
+      if (!ratesSetIn(selectedPartner)) {
+        out.push(notice('warn', `<strong>${label}</strong> has no rates yet, so every line is at list price.`, [['Enter rates', 'goEnterRates()'], ['Import CSV', "el('csv-file').click()"]]));
+      } else if (missing.length) {
+        const n = quoteRows.filter(q => q.cat && !overrides.has(q.key) && rateFor(q.cat) === null).length;
+        out.push(notice('warn', `<strong>${label}</strong> has no rate for category ${missing.map(esc).join(', ')}, so ${n === 1 ? 'that line is' : `those ${n} lines are`} at list price.`, [['Enter rates', 'goEnterRates()']]));
+      }
+      const nocat = quoteRows.filter(q => q.listPrice !== null && !q.cat && !overrides.has(q.key)).length;
+      if (nocat) out.push(notice('info', `${nocat === 1 ? '1 part number has' : `${nocat} part numbers have`} no category in the price list, so no rate applies. Type a discount for ${nocat === 1 ? 'it' : 'them'} on the line.`));
+    }
+    const unp = quoteRows.filter(q => q.listPrice === null);
+    if (unp.length) {
+      const names = [...new Set(unp.map(q => q.sku))];
+      const shown = names.slice(0, 3).map(s => `<code>${esc(s)}</code>`).join(', ') + (names.length > 3 ? ` and ${names.length - 3} more` : '');
+      out.push(notice('warn', `${names.length === 1 ? 'This part number isn\'t' : 'These part numbers aren\'t'} in the price list, so ${names.length === 1 ? 'it has' : 'they have'} no price: ${shown}.`));
+    }
+  }
+  el('notes').innerHTML = out.join('');
+  el('partner-wrap').classList.toggle('need', need);
+}
+
+function showEmpty() {
+  const e = el('q-empty');
+  const cur = loadedSrcVal === '__current__';
+  const hasSaved = el('src-sel').options.length > 1;
+  if (quoteScopeLabel) {
+    el('qe-h').textContent = `"${quoteScopeLabel}" has nothing to quote`;
+    el('qe-p').textContent = 'Every line in this section is excluded, or it has no part numbers. Pick another section, or Entire BOM.';
+  } else if (cur && !loadedCart.some(x => quotableCount(x))) {
+    el('qe-h').textContent = loadedCart.length ? 'Nothing to quote in the current BOM' : 'The current BOM is empty';
+    el('qe-p').textContent = (loadedCart.length ? 'Every line is excluded, or there are no part numbers yet. ' : 'Add part numbers to your BOM first. ')
+      + (hasSaved ? 'You can also pick a saved BOM above.' : '');
+  } else {
+    el('qe-h').textContent = 'Nothing to quote in this BOM';
+    el('qe-p').textContent = 'Every line is excluded, or it has no part numbers.';
+  }
+  e.hidden = false;
+}
+
+// ── TOTALS BAR AND EXPORT ─────────────────────────────────────────────────────
+
+function setFoot(on) {
+  el('foot').hidden = !on;
+  if (!on) closeExp();
+  document.documentElement.style.setProperty('--foot-h', on ? el('foot').offsetHeight + 'px' : '0px');
+}
+
+function renderFoot() {
+  setFoot(true);
+  const all = quoteRows.map((_, i) => i);
+  const s = sums(all);
+  const nodisc = quoteRows.filter(q => discOf(q) === null).length;
+  const n = quoteRows.length;
+  const who = selectedPartner ? colLabel(selectedPartner) : '';
+  el('f-info').innerHTML = `${n} line${n !== 1 ? 's' : ''}${quoteScopeLabel ? ` in ${esc(quoteScopeLabel)}` : ''}${who ? ` · ${esc(who)}` : ''}`;
+  if (!s.priced) {
+    el('f-list').textContent = '—';
+    el('f-disc').textContent = '—';
+    el('f-net').textContent = '—';
+    el('f-sub').textContent = 'No prices';
+  } else {
+    const off = s.list - s.net;
+    const pct = s.list > 0 ? off / s.list * 100 : 0;
+    el('f-list').textContent = fmt(s.list);
+    el('f-disc').textContent = off > 0.004 ? `−${fmt(off)} (${pct.toFixed(1)}%)` : '—';
+    el('f-net').textContent = fmt(s.net);
+    el('f-sub').innerHTML = off > 0.004 ? `List ${fmt(s.list)} · <b>−${pct.toFixed(1)}%</b>` : `List price · ${n} line${n !== 1 ? 's' : ''}`;
+  }
+  const f = el('exp-foot');
+  if (nodisc) {
+    f.className = 'menu-f warn';
+    f.textContent = nodisc === n
+      ? `No line has a discount here, so every line exports with a ${SFDC_DEFAULT_DISC}% Disti Discount.`
+      : `${nodisc} line${nodisc !== 1 ? 's have' : ' has'} no discount here, so ${nodisc !== 1 ? 'they export' : 'it exports'} with a ${SFDC_DEFAULT_DISC}% Disti Discount.`;
+  } else {
+    f.className = 'menu-f';
+    f.textContent = 'A CSV with the part number for that region, quantity, Disti Discount and line notes.';
   }
 }
 
-function onPartnerChange() {
-  selectedPartner = el('partner-sel').value;
-  renderMatrix();   // re-render so customer column appears, swaps, or disappears
-  if (quoteRows.length) renderQuoteTable();
+function toggleExp() { el('exp-menu').hidden ? openExp() : closeExp(true); }
+function openExp() {
+  el('exp-menu').hidden = false;
+  el('dim').hidden = false;
+  el('foot').classList.add('menu-on');
+  el('exp-btn').setAttribute('aria-expanded', 'true');
+  el('exp-menu').querySelector('button').focus({preventScroll:true});
+}
+function closeExp(refocus) {
+  if (el('exp-menu').hidden) return;
+  el('exp-menu').hidden = true;
+  el('dim').hidden = true;
+  el('foot').classList.remove('menu-on');
+  el('exp-btn').setAttribute('aria-expanded', 'false');
+  if (refocus) el('exp-btn').focus({preventScroll:true});
 }
 
-function highlightMatrixCol() {
-  document.querySelectorAll('#dmt th, #dmt td').forEach(c => c.classList.remove('ph-col'));
-  if (!selectedPartner) return;
-  const cols = visibleCols();
-  const colIdx = cols.findIndex(c => c.key === selectedPartner);
-  if (colIdx < 0) return;
-  document.querySelectorAll('#dmt tr').forEach(row => {
-    const cells = row.querySelectorAll('th, td');
-    if (cells[colIdx + 1]) cells[colIdx + 1].classList.add('ph-col');
-  });
-}
-
-function updateExpNote() {
-  const parts = [];
-  if (selectedPartner) {
-    const custom = findCustomCol(selectedPartner);
-    parts.push(custom && custom.type === 'customer'
-      ? `${custom.name} discount schedule (customer)`
-      : `${colLabel(selectedPartner)} discount schedule`);
+function exportSFDC(region) {
+  closeExp(true);
+  if (!quoteRows.length) { toast('Nothing to export'); return; }
+  const rows = [['UID','Quantity','Disti Discount','Quote Line Item Notes']];
+  for (const q of quoteRows) {
+    if (!q.sku) continue;
+    const d = discOf(q);
+    const noteText = (q.note && q.note.trim()) ? q.note.trim() : ' ';
+    rows.push([`${q.sku}${region}`, q.qty ?? 1, d !== null ? d : SFDC_DEFAULT_DISC, noteText]);
   }
-  if (quoteScopeLabel) parts.push(`section "${quoteScopeLabel}" only`);
-  el('exp-note').textContent = parts.length ? '· ' + parts.join(' · ') : '';
+  const csv = rows.map(r => r.map(c => String(c).replace(/,/g,'')).join(',')).join('\r\n');
+  const slug = quoteScopeLabel ? '_' + quoteScopeLabel.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) : '';
+  dl(new Blob([csv], {type:'text/csv;charset=utf-8;'}), `SFDC_${region}${slug}_${new Date().toISOString().slice(0,10)}.csv`);
+  toast(`✓ Exported for SFDC ${region} · ${rows.length - 1} line${rows.length !== 2 ? 's' : ''}${quoteScopeLabel ? ' from ' + quoteScopeLabel : ''}`);
 }
 
-// ── DISCOUNT MATRIX ───────────────────────────────────────────────────────────
+// ── PHONE: ONE LINE'S DISCOUNT ────────────────────────────────────────────────
+
+let _ds = null, _dsT = 0;
+function openDSheet(i) {
+  const q = quoteRows[i];
+  if (!q) return;
+  clearTimeout(_dsT);
+  _ds = {i, ret: document.activeElement};
+  el('ds-sku').textContent = q.sku;
+  el('ds-desc').textContent = q.desc;
+  el('ds-desc').hidden = !q.desc;
+  el('ds-ctx').textContent = [q.listPrice !== null ? `${q.qty} × ${fmt(q.listPrice)} list` : `${q.qty} × no price`, q.cat ? `Category ${q.cat}` : 'No category'].join(' · ');
+  const inp = el('ds-in');
+  const d = discOf(q);
+  inp.value = d !== null ? pctTxt(d) : '';
+  inp.classList.remove('bad');
+  const s = el('dsheet');
+  s.classList.remove('out');
+  s.hidden = false;
+  dsRefresh();
+  s.querySelector('.sh-box').focus({preventScroll:true});
+}
+function dsRefresh() {
+  const q = quoteRows[_ds.i], n = lineNums(q), r = rateFor(q.cat), ov = overrides.has(q.key);
+  el('ds-each').textContent = n.each !== null ? fmt(n.each) : '—';
+  el('ds-total').textContent = n.net !== null ? fmt(n.net) : '—';
+  const who = selectedPartner ? colLabel(selectedPartner) : '';
+  el('ds-rate').textContent = ov ? 'Typed for this line.'
+    : r !== null ? `${who}'s rate for category ${q.cat}.`
+    : who ? `${who} has no rate for ${q.cat ? 'category ' + q.cat : 'this line'}.` : 'Choose a partner type to use its rates.';
+  const b = el('ds-reset');
+  b.hidden = !ov;
+  b.textContent = r !== null ? `Use ${who}'s ${pctTxt(r)}%` : 'Clear';
+}
+function dsSet(n) {
+  const q = quoteRows[_ds.i];
+  if (n === null) overrides.delete(q.key); else overrides.set(q.key, n);
+  refreshNumbers(); dsRefresh();
+}
+function dsInput(v) {
+  const r = readPct(v);
+  el('ds-in').classList.toggle('bad', !!r.bad);
+  dsSet(r.bad || r.empty ? null : r.n);
+}
+function dsStep(by) {
+  const q = quoteRows[_ds.i];
+  const cur = discOf(q) ?? 0;
+  const n = Math.min(100, Math.max(0, Math.round((cur + by) * 100) / 100));
+  el('ds-in').value = pctTxt(n);
+  el('ds-in').classList.remove('bad');
+  dsSet(n);
+}
+function dsBlur() {
+  if (!_ds) return;
+  const q = quoteRows[_ds.i];
+  const r = readPct(el('ds-in').value);
+  if (r.bad) { overrides.delete(q.key); }
+  if (overrides.has(q.key) && overrides.get(q.key) === rateFor(q.cat)) overrides.delete(q.key);
+  const d = discOf(q);
+  el('ds-in').value = d !== null ? pctTxt(d) : '';
+  el('ds-in').classList.remove('bad');
+  refreshNumbers(); dsRefresh();
+}
+function dsReset() {
+  const q = quoteRows[_ds.i];
+  overrides.delete(q.key);
+  const d = discOf(q);
+  el('ds-in').value = d !== null ? pctTxt(d) : '';
+  refreshNumbers(); dsRefresh();
+}
+function closeDSheet() {
+  const s = el('dsheet');
+  if (s.hidden || !_ds) return;
+  dsBlur();
+  const {i, ret} = _ds;
+  _ds = null;
+  s.classList.add('out');
+  _dsT = setTimeout(() => { s.hidden = true; s.classList.remove('out'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 220);
+  renderNotices();
+  const row = document.querySelector(`#quote .qr[data-q="${i}"] .qr-open`);
+  (ret && ret.isConnected && ret !== document.body ? ret : row)?.focus({preventScroll:true});
+}
+
+// ── DISCOUNT RATES ────────────────────────────────────────────────────────────
 
 function emptyMatrix() {
   const m = {};
@@ -1000,28 +1398,24 @@ function loadColumns() {
     try { legacy = JSON.parse(localStorage.getItem(LS_CUSTOMERS) || '[]'); } catch(e) {}
     raw = (Array.isArray(legacy) ? legacy : []).map(n => ({name: n, type: 'customer'}));
   }
-
   const seen = new Set();
   customCols = [];
   for (const c of raw) {
     const name = typeof c === 'string' ? c.trim() : String(c?.name ?? '').trim();
     if (!name) continue;
     const lower = name.toLowerCase();
-    if (seen.has(lower)) continue;                     // drop duplicates
+    if (seen.has(lower)) continue;
     if (PARTNERS.some(p => p.key === lower || p.label.toLowerCase() === lower)) continue;
     seen.add(lower);
     customCols.push({name, type: c?.type === 'partner' ? 'partner' : 'customer'});
   }
-
   try { showAllCustomers = localStorage.getItem(LS_SHOWALL) !== '0'; } catch(e) {}
-  const cb = el('showall-cb');
-  if (cb) cb.checked = showAllCustomers;
+  el('showall-cb').checked = showAllCustomers;
 }
 
 function saveColumns() {
   localStorage.setItem(LS_COLUMNS, JSON.stringify(customCols));
-  // Keep the legacy key in sync so an older cached copy of this page still
-  // sees the named accounts.
+  // Keep the legacy key in sync so an older cached copy of this page still sees the named accounts.
   localStorage.setItem(LS_CUSTOMERS, JSON.stringify(customerCols().map(c => c.name)));
 }
 
@@ -1032,6 +1426,7 @@ function loadMatrix() {
   } catch(e) {
     discountMatrix = emptyMatrix();
   }
+  if (!discountMatrix || typeof discountMatrix !== 'object') discountMatrix = emptyMatrix();
   seedMatrixCols();
 }
 
@@ -1039,73 +1434,65 @@ function loadMatrix() {
 function seedMatrixCols() {
   for (const cat of CATEGORIES) {
     if (!discountMatrix[cat]) discountMatrix[cat] = {};
-    for (const col of allCols()) {
-      if (discountMatrix[cat][col.key] === undefined) discountMatrix[cat][col.key] = '';
-    }
+    for (const col of allCols()) if (discountMatrix[cat][col.key] === undefined) discountMatrix[cat][col.key] = '';
   }
 }
 
-function saveMatrix() {
-  localStorage.setItem(LS_MATRIX, JSON.stringify(discountMatrix));
+function saveMatrix() { localStorage.setItem(LS_MATRIX, JSON.stringify(discountMatrix)); }
+
+function catCell(cat) {
+  const info = CAT_INFO[cat];
+  return `<span class="cat-l">${esc(cat)}</span>${info ? `<span class="cat-n">${esc(info.name)}</span>` : ''}`;
 }
 
 function renderMatrix() {
+  // Desktop: every column side by side
   const cols = visibleCols();
-  const tbl  = el('dmt');
-  let h = '<thead><tr><th class="catcol">Category</th>';
-  cols.forEach(col => {
-    if (isBuiltIn(col.key)) {
-      h += `<th>${esc(col.label)}</th>`;
-      return;
-    }
-    const kind = COL_TYPES[col.type] || COL_TYPES.customer;
-    h += `<th>
-      <div class="col-hd">
-        <span class="col-name">${esc(col.label)}</span>
-        <button class="cust-edit" data-col="${esc(col.key)}" title="Rename or re-type ${esc(col.label)}">✎</button>
-        <button class="cust-del" data-col="${esc(col.key)}" title="Remove ${esc(col.label)}">×</button>
-      </div>
-      <span class="col-kind">${esc(kind)}</span>
-    </th>`;
-  });
+  let h = '<thead><tr><th class="cat-h">Category</th>';
+  for (const col of cols) {
+    const on = col.key === selectedPartner ? ' class="on"' : '';
+    if (isBuiltIn(col.key)) { h += `<th${on}>${esc(col.label)}</th>`; continue; }
+    h += `<th${on}><span class="col-hd"><span>${esc(col.label)}</span>`
+       + `<button type="button" class="cc-btn" data-col="${esc(col.key)}" title="Rename ${esc(col.label)}" aria-label="Rename ${esc(col.label)}">${IC.edit}</button>`
+       + `<button type="button" class="cc-btn rm" data-col="${esc(col.key)}" title="Remove ${esc(col.label)}" aria-label="Remove ${esc(col.label)}">${IC.rm}</button></span>`
+       + `<span class="col-kind">${esc(COL_TYPES[col.type] || COL_TYPES.customer)}</span></th>`;
+  }
   h += '</tr></thead><tbody>';
   for (const cat of CATEGORIES) {
-    const info = CAT_INFO[cat];
-    const catCell = info
-      ? `<td class="catlbl" title="${esc(catTitle(cat))}"><span class="cat-letter">${esc(cat)}</span><span class="cat-desc">${esc(info.name)}</span></td>`
-      : `<td class="catlbl">${esc(cat)}</td>`;
-    h += `<tr>${catCell}`;
-    cols.forEach(col => {
+    h += `<tr><td class="cat-c" title="${esc(catTitle(cat))}">${catCell(cat)}</td>`;
+    for (const col of cols) {
       const v = discountMatrix[cat]?.[col.key] ?? '';
-      h += `<td><input type="text" inputmode="decimal"
-        value="${esc(String(v))}" placeholder="—"
-        data-cat="${esc(cat)}" data-partner="${esc(col.key)}"
-        title="${esc(cat)} · ${esc(col.label)} discount %"></td>`;
-    });
+      h += `<td${col.key === selectedPartner ? ' class="on"' : ''}><input type="text" inputmode="decimal" value="${esc(String(v))}" placeholder="—" data-cat="${esc(cat)}" data-partner="${esc(col.key)}" aria-label="${esc(col.label)}, category ${esc(cat)}, discount %"></td>`;
+    }
     h += '</tr>';
   }
-  h += '</tbody>';
-  tbl.innerHTML = h;
-  highlightMatrixCol();
-  renderColControls();
+  el('dmt').innerHTML = h + '</tbody>';
+
+  // Phone: one column at a time
+  const all = allCols();
+  if (!all.some(c => c.key === dmlCol)) dmlCol = selectedPartner || PARTNERS[0].key;
+  const sel = el('dml-col');
+  sel.innerHTML = all.map(c => `<option value="${esc(c.key)}">${esc(c.label)}${c.type === 'customer' ? ' (customer)' : ''}</option>`).join('');
+  sel.value = dmlCol;
+  renderDml();
+
+  const custs = customerCols();
+  el('showall-wrap').hidden = !custs.length;
+  el('showall-cb').checked = showAllCustomers;
 }
 
-// Column counter + the "show all customers" toggle above the table.
-function renderColControls() {
-  const custs  = customerCols();
-  const extras = customPartnerCols();
-  const wrap   = el('showall-wrap');
-  const cb     = el('showall-cb');
-  if (cb) cb.checked = showAllCustomers;
-  if (wrap) wrap.style.display = custs.length ? '' : 'none';
-
-  const parts = [`${PARTNERS.length + extras.length} partner type${PARTNERS.length + extras.length !== 1 ? 's' : ''}`];
-  if (custs.length) {
-    const hidden = showAllCustomers ? 0 : custs.filter(c => c.name !== selectedPartner).length;
-    parts.push(`${custs.length} customer column${custs.length !== 1 ? 's' : ''}${hidden ? ` (${hidden} hidden)` : ''}`);
-  }
-  el('col-count').textContent = parts.join(' · ');
+function renderDml() {
+  const col = allCols().find(c => c.key === dmlCol);
+  if (!col) return;
+  el('dml-acts').innerHTML = isBuiltIn(col.key) ? '' :
+    `<button type="button" class="cc-btn" data-col="${esc(col.key)}" aria-label="Rename ${esc(col.label)}">${IC.edit}</button>` +
+    `<button type="button" class="cc-btn rm" data-col="${esc(col.key)}" aria-label="Remove ${esc(col.label)}">${IC.rm}</button>`;
+  el('dml-rows').innerHTML = CATEGORIES.map(cat => {
+    const v = discountMatrix[cat]?.[col.key] ?? '';
+    return `<div class="dml-row"><span class="cat-t">${catCell(cat)}</span><input type="text" inputmode="decimal" class="dml-in" value="${esc(String(v))}" placeholder="—" data-cat="${esc(cat)}" data-partner="${esc(col.key)}" aria-label="${esc(col.label)}, category ${esc(cat)}, discount %"><span class="dml-pct">%</span></div>`;
+  }).join('');
 }
+function onDmlCol() { dmlCol = el('dml-col').value; renderDml(); }
 
 function onShowAllChange() {
   showAllCustomers = el('showall-cb').checked;
@@ -1113,26 +1500,66 @@ function onShowAllChange() {
   renderMatrix();
 }
 
-function onMatrixCell(cat, partnerKey, val) {
+function onMatrixCell(cat, key, val, src) {
   if (!discountMatrix[cat]) discountMatrix[cat] = {};
-  discountMatrix[cat][partnerKey] = val;
+  discountMatrix[cat][key] = val;
   saveMatrix();
-  updateMatrixSummary();
-  if (quoteRows.length) renderQuoteTable();
+  // keep the other view (table or list) in step without redrawing the one being typed in
+  document.querySelectorAll(`input[data-cat="${CSS.escape(cat)}"][data-partner="${CSS.escape(key)}"]`).forEach(i => { if (i !== src) i.value = val; });
+  updateRatesSummary();
+  populatePartnerSelect();
+  renderQuote();
 }
 
-// ── COLUMN CRUD ───────────────────────────────────────────────────────────────
+function updateRatesSummary() {
+  const cols = allCols();
+  let txt;
+  if (selectedPartner) {
+    const n = ratesSetIn(selectedPartner);
+    txt = `${colLabel(selectedPartner)}: ${n ? `${n} of ${CATEGORIES.length} categories set` : 'no rates yet'}`;
+  } else {
+    const filled = cols.filter(c => ratesSetIn(c.key)).length;
+    txt = filled ? `Rates set for ${filled} of ${cols.length} partner types` : 'No rates yet';
+  }
+  el('rates-sum').textContent = txt;
+}
+
+function toggleRates() { el('rates-body').hidden ? openRates() : closeRates(); }
+function openRates() {
+  el('rates-body').hidden = false;
+  el('rates-head').setAttribute('aria-expanded', 'true');
+}
+function closeRates() {
+  el('rates-body').hidden = true;
+  el('rates-head').setAttribute('aria-expanded', 'false');
+}
+
+// From a notice: open the rates on the chosen partner type's first empty cell.
+function goEnterRates() {
+  const key = selectedPartner || PARTNERS[0].key;
+  dmlCol = key;
+  openRates();
+  renderMatrix();
+  const phone = getComputedStyle(el('dml')).display !== 'none';
+  const scope = phone ? el('dml-rows') : el('dmt');
+  const need = [...new Set(quoteRows.filter(q => q.cat && rateFor(q.cat, key) === null).map(q => resolveMatrixCat(q.cat)))];
+  const inputs = [...scope.querySelectorAll(`input[data-partner="${CSS.escape(key)}"]`)];
+  const target = inputs.find(i => need.includes(i.dataset.cat)) || inputs.find(i => i.value === '') || inputs[0];
+  el('rates').scrollIntoView({block:'start', behavior:'smooth'});
+  if (target) setTimeout(() => target.focus({preventScroll:true}), 350);
+}
+
+// ── COLUMNS ───────────────────────────────────────────────────────────────────
 
 // Applies every side effect of a column list change in one place.
 function afterColumnChange() {
   seedMatrixCols();
   saveColumns();
   saveMatrix();
-  renderMatrix();
-  updateMatrixSummary();
   populatePartnerSelect();
-  if (quoteRows.length) renderQuoteTable();
-  updateExpNote();
+  renderMatrix();
+  updateRatesSummary();
+  renderQuote();
 }
 
 // Names double as matrix keys and CSV headers, so they must be unique, free of
@@ -1141,27 +1568,25 @@ function validateColName(raw, exceptName) {
   const name = String(raw || '').trim().replace(/\s+/g, ' ');
   if (!name)                       return {ok:false, error:'Enter a column name.'};
   if (name.length > MAX_COL_NAME)  return {ok:false, error:`Keep the name under ${MAX_COL_NAME} characters.`};
-  if (/[,"\r\n]/.test(name))       return {ok:false, error:'Commas and quotes are not allowed — they break the CSV export.'};
-
+  if (/[,"\r\n]/.test(name))       return {ok:false, error:'Commas and quotes aren\'t allowed, because they break the CSV.'};
   const lower = name.toLowerCase();
-  if (lower === 'category_code')   return {ok:false, error:'"category_code" is reserved for the CSV key column.'};
+  if (lower === 'category_code')   return {ok:false, error:'"category_code" is reserved for the CSV\'s key column.'};
   if (PARTNERS.some(p => p.key === lower.replace(/\s+/g,'_') || p.label.toLowerCase() === lower))
-    return {ok:false, error:`"${name}" is a built-in partner type — pick a different name.`};
+    return {ok:false, error:`"${name}" is a built-in partner type. Pick a different name.`};
   if (customCols.some(c => c.name.toLowerCase() === lower && c.name !== exceptName))
-    return {ok:false, error:`A column named "${name}" already exists.`};
-
+    return {ok:false, error:`There's already a column named "${name}".`};
   return {ok:true, name};
 }
 
 function openAddCol() {
   colFormEdit = null;
-  openMatrix();
+  openRates();
   el('colform-lbl').textContent  = 'Column name';
   el('colform-name').value       = '';
   el('colform-type').value       = 'customer';
   el('colform-save').textContent = 'Add column';
   clearColFormErr();
-  el('colform').style.display = '';
+  el('colform').hidden = false;
   el('colform-name').focus();
 }
 
@@ -1169,43 +1594,28 @@ function openEditCol(name) {
   const col = findCustomCol(name);
   if (!col) return;
   colFormEdit = col.name;
-  openMatrix();
+  openRates();
   el('colform-lbl').textContent  = `Rename "${col.name}"`;
   el('colform-name').value       = col.name;
   el('colform-type').value       = col.type;
-  el('colform-save').textContent = 'Save changes';
+  el('colform-save').textContent = 'Save';
   clearColFormErr();
-  el('colform').style.display = '';
+  el('colform').hidden = false;
   el('colform-name').focus();
   el('colform-name').select();
 }
 
-function closeColForm() {
-  el('colform').style.display = 'none';
-  colFormEdit = null;
-  clearColFormErr();
-}
-
-function clearColFormErr() {
-  el('colform-err').style.display = 'none';
-}
-
-function colFormErr(msg) {
-  const d = el('colform-err');
-  d.textContent = msg;
-  d.style.display = 'block';   // the class hides it by default
-}
-
+function closeColForm() { el('colform').hidden = true; colFormEdit = null; clearColFormErr(); }
+function clearColFormErr() { el('colform-err').hidden = true; }
+function colFormErr(msg) { const d = el('colform-err'); d.textContent = msg; d.hidden = false; }
 function onColFormKey(e) {
   if (e.key === 'Enter')  { e.preventDefault(); saveColForm(); }
   if (e.key === 'Escape') { e.preventDefault(); closeColForm(); }
 }
-
 function saveColForm() {
   const type = el('colform-type').value === 'partner' ? 'partner' : 'customer';
   const res  = validateColName(el('colform-name').value, colFormEdit);
   if (!res.ok) { colFormErr(res.error); return; }
-
   colFormEdit === null ? addColumn(res.name, type) : updateColumn(colFormEdit, res.name, type);
   closeColForm();
 }
@@ -1216,12 +1626,12 @@ function addColumn(name, type) {
     if (!discountMatrix[cat]) discountMatrix[cat] = {};
     discountMatrix[cat][name] = '';
   }
-  // A new customer column is invisible while "show all" is off — turn it on so
-  // the rates can be filled in straight away.
+  // A new customer column is hidden while "show all" is off; turn it on so the rates can be filled in.
   if (type === 'customer' && !showAllCustomers && name !== selectedPartner) {
     showAllCustomers = true;
     try { localStorage.setItem(LS_SHOWALL, '1'); } catch(e) {}
   }
+  dmlCol = name;
   afterColumnChange();
   toast(`✓ Added ${COL_TYPES[type].toLowerCase()} column "${name}"`);
 }
@@ -1230,7 +1640,6 @@ function addColumn(name, type) {
 function updateColumn(oldName, newName, type) {
   const col = findCustomCol(oldName);
   if (!col) return;
-
   const renamed = oldName !== newName;
   if (renamed) {
     for (const cat of CATEGORIES) {
@@ -1239,130 +1648,61 @@ function updateColumn(oldName, newName, type) {
       row[newName] = row[oldName] ?? '';
       delete row[oldName];
     }
-    if (selectedPartner === oldName) selectedPartner = newName;
+    if (selectedPartner === oldName) {
+      selectedPartner = newName;
+      try { localStorage.setItem(LS_PARTNER, newName); } catch(e) {}
+    }
+    if (dmlCol === oldName) dmlCol = newName;
   }
   col.name = newName;
   col.type = type;
-
-  afterColumnChange();   // repopulates the dropdown and restores the selection
-  toast(renamed ? `✓ Renamed "${oldName}" → "${newName}"` : `✓ Updated "${newName}"`);
+  afterColumnChange();
+  toast(renamed ? `✓ Renamed "${oldName}" to "${newName}"` : `✓ Updated "${newName}"`);
 }
 
 function deleteColumn(name) {
   const col = findCustomCol(name);
   if (!col) return;
-  const set = CATEGORIES.filter(cat => (discountMatrix[cat]?.[name] ?? '') !== '').length;
-  const warn = set ? `\n\n${set} discount rate${set !== 1 ? 's' : ''} will be lost.` : '';
+  const set = ratesSetIn(name);
+  const warn = set ? `\n\nIts ${set} rate${set !== 1 ? 's' : ''} will be lost.` : '';
   if (!confirm(`Remove the "${name}" column?${warn}`)) return;
-
   customCols = customCols.filter(c => c.name !== name);
-  for (const cat of CATEGORIES) {
-    if (discountMatrix[cat]) delete discountMatrix[cat][name];
-  }
+  for (const cat of CATEGORIES) if (discountMatrix[cat]) delete discountMatrix[cat][name];
   if (selectedPartner === name) {
     selectedPartner = '';
-    el('partner-sel').value = '';
+    try { localStorage.setItem(LS_PARTNER, ''); } catch(e) {}
   }
   if (colFormEdit === name) closeColForm();
-
   afterColumnChange();
   toast(`Removed "${name}"`);
 }
 
-function updateMatrixSummary() {
-  const cols   = allCols();
-  const filled = CATEGORIES.reduce((n, cat) =>
-    n + cols.filter(c => (discountMatrix[cat]?.[c.key] ?? '') !== '').length, 0);
-  const total  = CATEGORIES.length * cols.length;
-  el('matrix-summary').textContent = filled ? `${filled} of ${total} rates set` : '';
-}
-
-// Rebuilds the partner-type dropdown: built-in tiers and any custom partner
-// types first, then named accounts in their own group.
-function populatePartnerSelect() {
-  const sel  = el('partner-sel');
-  const prev = selectedPartner;
-  sel.innerHTML = '';
-
-  const blank = document.createElement('option');
-  blank.value = '';
-  blank.textContent = '— Select —';
-  sel.appendChild(blank);
-
-  const addGroup = (label, items) => {
-    if (!items.length) return;
-    const grp = document.createElement('optgroup');
-    grp.label = label;
-    for (const it of items) {
-      const opt = document.createElement('option');
-      opt.value = it.value;
-      opt.textContent = it.text;
-      grp.appendChild(opt);
-    }
-    sel.appendChild(grp);
-  };
-
-  addGroup('Partner Types', [
-    ...PARTNERS.map(p => ({value: p.key, text: p.selLabel || p.label})),
-    ...customPartnerCols().map(c => ({value: c.name, text: c.name}))
-  ]);
-  addGroup('Customers',
-    [...customerCols()].sort((a, b) => a.name.localeCompare(b.name))
-      .map(c => ({value: c.name, text: c.name})));
-
-  // Keep the current selection if that column still exists.
-  const stillThere = prev && (isBuiltIn(prev) || !!findCustomCol(prev));
-  selectedPartner = stillThere ? prev : '';
-  sel.value = selectedPartner;
-}
-
-function toggleMatrix() {
-  const body = el('matrix-body');
-  body.style.display === 'none' ? openMatrix() : closeMatrix();
-}
-function openMatrix() {
-  el('matrix-body').style.display = '';
-  el('mcv').classList.add('open');
-}
-function closeMatrix() {
-  el('matrix-body').style.display = 'none';
-  el('mcv').classList.remove('open');
-}
-
 function resetMatrix() {
-  if (!confirm('Reset all discount rates and remove all custom columns?')) return;
+  if (!confirm('Clear every discount rate and remove all extra columns?')) return;
   customCols      = [];
   selectedPartner = '';
-  el('partner-sel').value = '';
+  try { localStorage.setItem(LS_PARTNER, ''); } catch(e) {}
   closeColForm();
   discountMatrix  = emptyMatrix();
   afterColumnChange();
-  toast('Discount matrix reset');
+  toast('Discount rates cleared');
 }
 
 function exportMatrix() {
   const cols  = allCols();
   const lines = ['category_code,' + cols.map(c => c.label).join(',')];
   for (const cat of CATEGORIES) {
-    const key  = cat.replace('/','_');
     const vals = cols.map(c => discountMatrix[cat]?.[c.key] ?? '');
-    lines.push(key + ',' + vals.join(','));
+    lines.push(cat.replace('/','_') + ',' + vals.join(','));
   }
   dl(new Blob([lines.join('\r\n')], {type:'text/csv;charset=utf-8;'}), 'partner_rate_matrix.csv');
-  toast('✓ Matrix exported as CSV');
+  toast('✓ Rates exported as partner_rate_matrix.csv');
 }
 
 // ── CSV IMPORT ────────────────────────────────────────────────────────────────
 
-function onMatrixDrop(e) {
-  e.preventDefault();
-  el('csv-dz').classList.remove('over');
-  const f = e.dataTransfer.files[0];
-  if (f) importMatrixFile(f);
-}
-
 function onMatrixFileChosen(inp) {
-  if (inp.files[0]) importMatrixFile(inp.files[0]);
+  if (inp.files[0]) { openRates(); importMatrixFile(inp.files[0]); }
   inp.value = '';
 }
 
@@ -1371,25 +1711,20 @@ function importMatrixFile(file) {
   reader.onload = e => {
     try {
       const result = parseMatrixCSV(e.target.result);
-      if (!result.ok) { showMatrixMsg(result.error, 'al-warn'); return; }
-
-      // Columns the file introduced that aren't known yet arrive as customers;
-      // their type can be changed afterwards from the column header.
-      for (const n of (result.newCols || [])) {
-        if (!findCustomCol(n)) customCols.push({name: n, type: 'customer'});
-      }
-
+      if (!result.ok) { showMatrixMsg(result.error, 'bad'); return; }
+      // Columns the file introduced arrive as customers; the type can be changed afterwards.
+      for (const n of (result.newCols || [])) if (!findCustomCol(n)) customCols.push({name: n, type: 'customer'});
       for (const [cat, vals] of Object.entries(result.data)) {
         if (!discountMatrix[cat]) discountMatrix[cat] = {};
         Object.assign(discountMatrix[cat], vals);
       }
       afterColumnChange();
       const added = (result.newCols || []).length;
-      showMatrixMsg(`✓ Imported ${result.rowCount} categories from ${file.name}` +
-        (added ? ` · added ${added} customer column${added !== 1 ? 's' : ''}` : ''), 'al-ok');
-      toast(`✓ Matrix imported: ${file.name}`);
+      showMatrixMsg(`✓ Imported ${result.rowCount} categor${result.rowCount !== 1 ? 'ies' : 'y'} from ${file.name}` +
+        (added ? `, and added ${added} customer column${added !== 1 ? 's' : ''}` : '') + '.', 'ok');
+      toast(`✓ Rates imported from ${file.name}`);
     } catch(err) {
-      showMatrixMsg('Parse error: ' + err.message, 'al-warn');
+      showMatrixMsg('That file couldn\'t be read: ' + err.message, 'bad');
     }
   };
   reader.readAsText(file);
@@ -1397,46 +1732,36 @@ function importMatrixFile(file) {
 
 function showMatrixMsg(text, cls) {
   const d = el('matrix-msg');
-  d.className = 'al ' + cls;
+  d.className = 'msg ' + cls;
   d.textContent = text;
-  d.style.display = '';
+  d.hidden = false;
 }
 
 function parseMatrixCSV(text) {
-  const lines = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n')
-    .map(l => l.split(',').map(c => c.trim()));
+  const lines = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(l => l.split(',').map(c => c.trim()));
   const valid = lines.filter(l => l.some(c => c));
-  if (!valid.length) return {ok:false, error:'Empty file'};
+  if (!valid.length) return {ok:false, error:'That file is empty.'};
 
-  const origHdrs = valid[0];                               // original casing
+  const origHdrs = valid[0];
   const hdrs     = origHdrs.map(h => h.toLowerCase());
   const catIdx   = hdrs.indexOf('category_code');
-  if (catIdx < 0) return {ok:false, error:'Missing "category_code" column header'};
+  if (catIdx < 0) return {ok:false, error:'That file has no "category_code" column, so it isn\'t a partner rate CSV.'};
 
-  const cols    = [];
-  const newCols = [];        // headers that match neither a partner type nor an existing column
-  const seen    = new Set(); // guards against a header repeated inside one file
+  const cols = [], newCols = [], seen = new Set();
   for (let i = 0; i < hdrs.length; i++) {
     if (i === catIdx) continue;
     const header = origHdrs[i].trim();
     if (!header) continue;
-    const rawKey = hdrs[i].replace(/\s+/g,'_');
-    const matched = PARTNERS.find(p =>
-      p.key === rawKey ||
-      p.key.replace('_','') === rawKey.replace('_','') ||
-      p.label.toLowerCase().replace(/[\s/]+/g,'_') === rawKey
-    );
-    if (matched) {
-      cols.push({idx:i, partnerKey: matched.key});
-      continue;
-    }
-    // Not a built-in — reuse an existing custom column when the header matches
-    // one (ignoring case) so a round-tripped file doesn't duplicate it.
+    // "Expert / Global", "expert_global" and "ExpertGlobal" are all the same partner type
+    const flat = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const matched = PARTNERS.find(p => flat(p.key) === flat(header) || flat(p.label) === flat(header));
+    if (matched) { cols.push({idx:i, partnerKey: matched.key}); continue; }
+    // Reuse an existing custom column when the header matches one, so a round trip doesn't duplicate it.
     const existing = customCols.find(c => c.name.toLowerCase() === header.toLowerCase());
     let name = existing ? existing.name : null;
     if (!name) {
       const v = validateColName(header);
-      if (!v.ok) continue;                   // unusable header — leave that column out
+      if (!v.ok) continue;
       name = v.name;
     }
     if (seen.has(name.toLowerCase())) continue;
@@ -1451,34 +1776,12 @@ function parseMatrixCSV(text) {
     const cells  = valid[r];
     const rawCat = cells[catIdx] || '';
     if (!rawCat) continue;
-    const catDisplay = CAT_CSV_MAP[rawCat] || CAT_CSV_MAP[rawCat.toUpperCase()] || rawCat.replace('_','/');
-    data[catDisplay] = {};
-    for (const col of cols) {
-      data[catDisplay][col.partnerKey] = cells[col.idx] ?? '';
-    }
+    const cat = CAT_CSV_MAP[rawCat] || CAT_CSV_MAP[rawCat.toUpperCase()] || rawCat.replace('_','/');
+    data[cat] = {};
+    for (const col of cols) data[cat][col.partnerKey] = cells[col.idx] ?? '';
     rowCount++;
   }
   return {ok:true, data, rowCount, newCols};
-}
-
-// ── SFDC EXPORT ───────────────────────────────────────────────────────────────
-
-function exportSFDC(region) {
-  if (!quoteRows.length) { toast('No quote rows to export'); return; }
-  const rows = [['UID','Quantity','Disti Discount','Quote Line Item Notes']];
-  for (const row of quoteRows) {
-    if (!row.sku) continue;
-    const disc     = getEffectiveDisc(row);
-    const distiDisc = disc !== null ? disc : 28;
-    const noteText = (row.note && row.note.trim()) ? row.note.trim() : ' ';
-    rows.push([`${row.sku}${region}`, row.qty ?? 1, distiDisc, noteText]);
-  }
-  const csv = rows.map(r => r.map(c => String(c).replace(/,/g,'')).join(',')).join('\r\n');
-  const slug = quoteScopeLabel
-    ? '_' + quoteScopeLabel.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)
-    : '';
-  dl(new Blob([csv], {type:'text/csv;charset=utf-8;'}), `SFDC_${region}${slug}_${new Date().toISOString().slice(0,10)}.csv`);
-  toast(`✓ SFDC-${region} exported (${rows.length - 1} rows)${quoteScopeLabel ? ' — ' + quoteScopeLabel : ''}`);
 }
 
 // ── UTILITIES ─────────────────────────────────────────────────────────────────
@@ -1486,9 +1789,7 @@ function exportSFDC(region) {
 function el(id) { return document.getElementById(id); }
 
 function esc(s) {
-  return String(s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function fmt(n) {
@@ -1501,6 +1802,7 @@ function dl(blob, name) {
   a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
 let _toastTmr;
