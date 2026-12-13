@@ -315,8 +315,19 @@
   .ds-tot:first-of-type{margin-top:14px;padding-top:12px;border-top:1px solid var(--line2);}
   .ds-tot strong{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums;}
   .ds-tot.big strong{font-size:18px;}
+  .nr-p{font-size:15px;line-height:1.5;color:var(--label);}
+  .nr-acts{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .nr-opt{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--input);border-radius:10px;background:#fff;text-align:left;cursor:pointer;transition:background .12s,border-color .12s;}
+  .nr-opt:hover{background:#F7F8FA;border-color:#AEB5C3;}
+  .nr-opt:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+  .nr-ic{width:40px;height:40px;border-radius:10px;background:#FDECEA;color:var(--link);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .nr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .nr-t b{font-size:15px;color:var(--text);}
+  .nr-t > span{font-size:13px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere;}
+  .nr-chev{flex-shrink:0;color:var(--icon);}
+  @media (max-width:600px){ .nr-acts{margin-top:8px;} .nr-opt{gap:12px;padding:11px 12px;} .nr-ic{width:36px;height:36px;} }
   .sh-foot{display:flex;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);}
-  .sh-foot .tb-primary{margin-left:auto;min-width:120px;height:48px;font-size:15px;}
+  .sh-foot .tb-btn{margin-left:auto;min-width:120px;height:48px;font-size:15px;}
 
   @keyframes sheet-up{from{transform:translateY(100%);}}
   @keyframes sheet-down{to{transform:translateY(100%);}}
@@ -368,14 +379,14 @@
     <p id="qe-p"></p>
   </div>
 
-  <section class="rates" id="rates" aria-label="Discount rates">
+  <section class="rates" id="rates" aria-label="Discount rate matrix">
     <button type="button" class="rates-head" id="rates-head" aria-expanded="false" aria-controls="rates-body" onclick="toggleRates()">
       <svg class="rh-ic" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2 7h14M7 7v9" stroke="currentColor" stroke-width="1.4"/></svg>
-      <span class="rh-t"><span class="rh-n">Discount rates</span><span class="rh-s" id="rates-sum"></span></span>
+      <span class="rh-t"><span class="rh-n">Discount rate matrix</span><span class="rh-s" id="rates-sum"></span></span>
       <svg class="rh-chev" width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="rates-body" id="rates-body" hidden>
-      <p class="rates-intro">The discount % for each price list category, by partner type. The quote uses the column for the partner type you pick above. Rates save automatically in this browser.</p>
+      <p class="rates-intro">A discount % for each price list category, with one column per partner type. The quote uses the column for the partner type you pick above. Rates save automatically in this browser.</p>
       <div class="rates-tools">
         <button type="button" class="tb-btn tb-sm" onclick="el('csv-file').click()">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 9V1.5M4 4.5l3-3 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.5 9.5v2a1 1 0 001 1h9a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -478,6 +489,31 @@
       <div class="ds-tot big"><span>Net total</span><strong id="ds-total"></strong></div>
     </div>
     <div class="sh-foot"><button type="button" class="tb-btn tb-primary" onclick="closeDSheet()">Done</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="nr" role="dialog" aria-modal="true" aria-labelledby="nr-title" aria-describedby="nr-p" hidden onclick="if(event.target===this)closeNeedRates()">
+  <div class="sh-box" tabindex="-1">
+    <div class="sh-head">
+      <h3 id="nr-title">No discount rate matrix yet</h3>
+      <button type="button" class="sh-x" aria-label="Close" onclick="closeNeedRates()"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="sh-body">
+      <p class="nr-p" id="nr-p"></p>
+      <div class="nr-acts">
+        <button type="button" class="nr-opt" onclick="nrImport()">
+          <span class="nr-ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13v2.5A1.5 1.5 0 004.5 17h11a1.5 1.5 0 001.5-1.5V13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="nr-t"><b>Import a rate CSV</b><span>Your partner rate CSV, or one exported from FabricBOM</span></span>
+          <svg class="nr-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1.5 1.5L6.5 7l-5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="nr-opt" onclick="nrCreate()">
+          <span class="nr-ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h14M8 8v9" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="nr-t"><b id="nr-create-t">Enter the rates</b><span>Type a % for each category</span></span>
+          <svg class="nr-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1.5 1.5L6.5 7l-5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sh-foot"><button type="button" class="tb-btn" onclick="closeNeedRates()">Not now</button></div>
   </div>
 </div>
 
@@ -696,6 +732,7 @@ function bindEvents() {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+      if (!el('nr').hidden) { closeNeedRates(); return; }
       if (!el('dsheet').hidden) { closeDSheet(); return; }
       if (!el('exp-menu').hidden) { closeExp(true); return; }
     }
@@ -913,7 +950,36 @@ function onPartnerChange() {
   renderMatrix();
   updateRatesSummary();
   renderQuote();
+  if (selectedPartner && !ratesSetIn(selectedPartner)) openNeedRates();
 }
+
+// ── "THIS PARTNER TYPE NEEDS RATES" ───────────────────────────────────────────
+// Picking a partner type with no rates would otherwise just leave the quote at
+// list price, so say why and offer the two ways to get rates.
+let _nrT = 0;
+function openNeedRates() {
+  const who = colLabel(selectedPartner);
+  const none = !anyRates();
+  el('nr-title').textContent = none ? 'No discount rate matrix yet' : `${who} has no rates yet`;
+  el('nr-p').innerHTML = none
+    ? 'Partner discounts come from a <strong>discount rate matrix</strong>: a discount % for each category and partner type. You don\'t have one yet, so this quote stays at list price.'
+    : `Your <strong>discount rate matrix</strong> has nothing in the <strong>${esc(who)}</strong> column, so this quote stays at list price.`;
+  el('nr-create-t').textContent = `Enter ${who}'s rates`;
+  clearTimeout(_nrT);
+  const d = el('nr');
+  d.classList.remove('out');
+  d.hidden = false;
+  d.querySelector('.sh-box').focus({preventScroll:true});
+}
+function closeNeedRates(then) {
+  const d = el('nr');
+  if (d.hidden) return;
+  d.classList.add('out');
+  _nrT = setTimeout(() => { d.hidden = true; d.classList.remove('out'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 220);
+  if (then) then(); else el('partner-sel').focus({preventScroll:true});
+}
+function nrImport() { closeNeedRates(); el('csv-file').click(); }
+function nrCreate() { closeNeedRates(() => goEnterRates()); }
 
 // Partner types first, then named accounts. A column with no rates says so,
 // so picking it isn't a surprise.
@@ -1175,7 +1241,7 @@ function renderNotices() {
     if (!catMap.size) {
       out.push(notice('warn', 'This price list has no <strong>Category</strong> column, so discount rates can\'t be matched. Type a discount for each line instead.'));
     } else if (!anyRates()) {
-      out.push(notice('info', '<strong>No discount rates yet.</strong> Import your partner rate CSV, or enter the rates for your partner type.', [['Import CSV', "el('csv-file').click()"], ['Enter rates', 'goEnterRates()']]));
+      out.push(notice('info', '<strong>No discount rate matrix yet.</strong> Partner discounts need one: import your rate CSV, or enter a discount % for each category.', [['Import CSV', "el('csv-file').click()"], ['Enter rates', 'goEnterRates()']]));
     } else if (!selectedPartner) {
       need = true;
       out.push(notice('info', 'Choose a <strong>partner type</strong> above to apply its discount rates.'));
@@ -1183,7 +1249,7 @@ function renderNotices() {
       const label = esc(colLabel(selectedPartner));
       const missing = [...new Set(quoteRows.filter(q => q.cat && !overrides.has(q.key) && rateFor(q.cat) === null).map(q => resolveMatrixCat(q.cat)))];
       if (!ratesSetIn(selectedPartner)) {
-        out.push(notice('warn', `<strong>${label}</strong> has no rates yet, so every line is at list price.`, [['Enter rates', 'goEnterRates()'], ['Import CSV', "el('csv-file').click()"]]));
+        out.push(notice('warn', `<strong>${label}</strong> has no rates in your discount rate matrix yet, so every line is at list price.`, [['Enter rates', 'goEnterRates()'], ['Import CSV', "el('csv-file').click()"]]));
       } else if (missing.length) {
         const n = quoteRows.filter(q => q.cat && !overrides.has(q.key) && rateFor(q.cat) === null).length;
         out.push(notice('warn', `<strong>${label}</strong> has no rate for category ${missing.map(esc).join(', ')}, so ${n === 1 ? 'that line is' : `those ${n} lines are`} at list price.`, [['Enter rates', 'goEnterRates()']]));
