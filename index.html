@@ -335,6 +335,28 @@
   .plc-note,.plc-empty{margin:0;padding:12px 8px 6px;font-size:12.5px;line-height:1.45;color:#6B7589;}
   .plc-more{display:block;margin:12px auto 0;padding:8px 16px;border:1px solid #DDE1E9;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#2A2F3A;cursor:pointer;}
   .plc-more:hover{border-color:#8A93A8;}
+  /* The BOM's price history (from the Project total) */
+  #bph{position:fixed;inset:0;z-index:690;background:rgba(20,24,32,.5);display:flex;align-items:center;justify-content:center;padding:16px;}
+  #bph[hidden]{display:none;}
+  .bph-box{width:min(560px,100%);}
+  .bph-box .skc-body{padding-bottom:18px;}
+  .bph-sec{margin-top:18px;}
+  .bph-sec .plc-note{padding:2px 0 4px;}
+  .bph-list{margin:2px -8px 0;}
+  .bph-list .plc-row:last-child{border-bottom:0;}
+  .bph-list .plc-desc{white-space:normal;}
+  .plc-pct.hx-flat{font-weight:400;}
+  .bph-empty{margin:10px 0 4px;font-size:13px;line-height:1.5;color:#4A5168;}
+  @media (max-width:600px){
+    #bph{align-items:flex-end;padding:0;}
+    #bph:not([hidden]){animation:dim-in .3s ease;}
+    .bph-box{width:100%;max-height:88vh;border-radius:16px 16px 0 0;}
+    #bph:not([hidden]) .bph-box{animation:sheet-up .34s cubic-bezier(.32,.72,0,1);}
+    .bph-box .skc-body{padding-bottom:calc(18px + env(safe-area-inset-bottom));}
+    #bph .skc-x{width:44px;height:44px;}
+    .bph-list{margin:2px -4px 0;}
+    .bph-list .plc-row{min-height:52px;}
+  }
   @media (max-width:600px){
     #plc{align-items:flex-end;padding:0;}
     #plc:not([hidden]){animation:dim-in .3s ease;}
@@ -773,16 +795,25 @@
   }
 
   /* Totals bar */
-  #bom-foot{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #DDE1E9;box-shadow:0 -4px 16px rgba(30,36,48,.06);flex-shrink:0;}
+  #bom-foot{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #DDE1E9;box-shadow:0 -4px 16px rgba(30,36,48,.06);flex-shrink:0;container-type:inline-size;}
   #bom-foot[hidden]{display:none;}
   .bf-inner{max-width:calc(var(--pb-max) + 2 * var(--pb-pad));margin:0 auto;box-sizing:border-box;padding:12px var(--pb-pad);display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:56px;}
-  .bf-counts{flex:1 1 auto;font-size:14px;color:var(--pb-label);}
+  .bf-counts{flex:1 1 0;min-width:180px;font-size:14px;color:var(--pb-label);}   /* wraps its own text before the totals wrap */
+  .bf-counts > span{white-space:nowrap;}
   .bf-warn{color:#8A5300;font-weight:600;}
   .bf-excl{font-size:14px;color:var(--pb-muted);}
   .bf-excl strong{color:var(--pb-label);font-variant-numeric:tabular-nums;}
-  .bf-total{display:flex;align-items:baseline;gap:10px;margin-left:auto;}
+  .bf-total{display:flex;align-items:baseline;gap:10px;margin:-6px -10px;padding:6px 10px;border:0;border-radius:8px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .12s;}
+  .bf-total:hover{background:#F2F4F7;}
+  .bf-total:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:1px;}
   .bf-total-lbl{font-size:14px;font-weight:600;}
   .bf-total strong{font-size:22px;font-variant-numeric:tabular-nums;}
+  .bf-chg{align-self:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 8px;border-radius:10px;background:#EEF0F4;}
+  .bf-chg[hidden]{display:none;}
+  .bf-chg.hx-up{background:#E6F4EC;}
+  .bf-chg.hx-down{background:#FDECEA;}
+  .bf-chg span{font-weight:400;color:var(--pb-muted);}
+  @container (max-width:1160px){ .bf-chg span{display:none;} }
   .bf-n{display:none;}
   .bf-noprice{font-size:14px;color:var(--pb-muted);}
   [hidden].bf-excl,[hidden].bf-total,[hidden].bf-noprice{display:none;}
@@ -790,7 +821,10 @@
     .bf-inner{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:4px 12px;}
     #bom-foot.priced .bf-inner{flex-wrap:nowrap;}
     #bom-foot.priced .bf-counts{display:none;}
-    .bf-total{order:1;flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:0;min-width:0;margin-left:0;}
+    .bf-total{order:1;flex:1 1 auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 8px;min-width:0;margin:-4px 0 -4px -8px;padding:4px 8px;}
+    .bf-total strong{grid-column:1 / -1;grid-row:2;}
+    .bf-chg{justify-self:start;font-size:12px;padding:1px 7px;}
+    .bf-total.has-chg .bf-n,.bf-chg span{display:none;}
     .bf-total-lbl{font-size:13px;font-weight:400;color:var(--pb-muted);}
     .bf-n{display:inline;}
     .bf-excl{order:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:13px;line-height:1.35;}
@@ -863,7 +897,7 @@
     #ri-modal.out .ri-box{animation:fade-out .15s ease forwards;}
   }
   @media (prefers-reduced-motion:reduce){
-    #ri-modal.on .ri-box,#skc:not([hidden]) .skc-box,#plc:not([hidden]) .plc-box,
+    #ri-modal.on .ri-box,#skc:not([hidden]) .skc-box,#plc:not([hidden]) .plc-box,#bph:not([hidden]) .bph-box,
     #copy-menu.on,#project-menu.on,#add-menu.on,#act-menu.on,#kind-popover.on{animation:fade-in .15s ease!important;}
     #ri-modal.out .ri-box{animation:fade-out .12s ease forwards!important;}
   }
@@ -1127,7 +1161,7 @@
 
   @media print {
     body{background:#fff;overflow:auto;height:auto;}
-    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal,#skc,#plc,#notif-panel{display:none!important;}
+    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal,#skc,#plc,#bph,#notif-panel,.bf-chg{display:none!important;}
     #main{display:block;}
     #pbv{display:block!important;overflow:visible;}
     .pbv-inner{padding:0;max-width:none;gap:16px;}
@@ -1229,6 +1263,16 @@
     <div class="plc-tabs" id="plc-tabs" role="tablist" aria-label="Changes"></div>
     <div class="plc-filter"><input id="plc-q" type="search" placeholder="Filter by part number or description" aria-label="Filter the changes" oninput="renderPlcList()" autocomplete="off" spellcheck="false"></div>
     <div class="skc-body plc-list" id="plc-list" role="tabpanel"></div>
+  </div>
+</div>
+
+<div id="bph" role="dialog" aria-modal="true" aria-labelledby="bph-title" aria-describedby="bph-sub" hidden onclick="if(event.target===this)closeBomHistory()">
+  <div class="skc-box bph-box">
+    <div class="skc-head">
+      <div class="skc-hd"><div class="plc-eye">Price history</div><div class="plc-title" id="bph-title">This BOM</div><div class="plc-sub" id="bph-sub"></div></div>
+      <button type="button" class="skc-x" onclick="closeBomHistory()" aria-label="Close">&times;</button>
+    </div>
+    <div class="skc-body" id="bph-body"></div>
   </div>
 </div>
 
@@ -1440,7 +1484,7 @@
         <div class="bf-inner">
           <span class="bf-counts" id="bf-counts"></span>
           <span class="bf-excl" id="bf-excl" hidden><span>Without optional<span class="bf-wide"> items</span></span> <strong id="bf-excl-val"></strong></span>
-          <span class="bf-total" id="bf-total" hidden><span class="bf-total-lbl">Project total<span class="bf-n" id="bf-n"></span></span><strong id="bf-total-val"></strong></span>
+          <button type="button" class="bf-total" id="bf-total" hidden onclick="openBomHistory()" title="See how this BOM's list price changed across your price lists"><span class="bf-total-lbl">Project total<span class="bf-n" id="bf-n"></span></span><strong id="bf-total-val"></strong><span class="bf-chg" id="bf-chg" hidden></span></button>
           <span class="bf-noprice" id="bf-noprice" hidden>No price list loaded<span class="bf-wide">, so prices and totals are hidden</span> · <button type="button" class="ph-link bf-upload" onclick="pickPriceList()">Upload a price list</button></span>
         </div>
       </div>
@@ -3488,8 +3532,9 @@ async function renderGroups() {
     if (st.hasOpt) gHasOpt = true;
   }
   const prodCount = stats.size;
+  // each item wraps whole when the bar is tight
   document.getElementById('bf-counts').innerHTML =
-    `${_plural(prodCount, 'product')} · ${_plural(totL, 'line item')} · ${totQ.toLocaleString()} units/licenses · ` +
+    `<span>${_plural(prodCount, 'product')}</span> · <span>${_plural(totL, 'line item')}</span> · <span>${totQ.toLocaleString()} units/licenses</span> · ` +
     `<span class="${term === 'DD' ? 'bf-warn' : ''}">${TERM_TEXT[term] || term}</span>`;
   const priced = hasPricing && gValid;
   foot.hidden = false;
@@ -3500,6 +3545,7 @@ async function renderGroups() {
   document.getElementById('bf-excl').hidden = !(priced && gHasOpt);
   document.getElementById('bf-excl-val').textContent = priced && gHasOpt ? fmtMoney(gExcl) : '';
   document.getElementById('bf-noprice').hidden = hasPricing;
+  bphTag(priced);
   if (isReadOnly()) applyReadOnlyToDOM();
   // For the notification bell: part numbers the price list doesn't have.
   let npCount = 0, npFirst = null, npGone = 0;
@@ -4779,7 +4825,7 @@ function closeSkuCard() {
   m.hidden = true;
   const A = _skcFrom && _skcAnchor();
   _skcFrom = null;
-  if (document.getElementById('plc').hidden) document.body.classList.remove('skc-open');
+  _cardsClosed();
   _hxTok++; _hx = null;
   const ret = _skc && _skc.ret;
   const after = () => {
@@ -5056,11 +5102,26 @@ function hxRender() {
 function hxDraw() {
   const el = document.getElementById('hx-chart');
   if (!el || !_hx) return;
-  const W = el.clientWidth;
+  const series = _hxSeries(_hx.sku), f = _hxFacts(series);
+  Object.assign(_hx, { el, pts: f.pts, gaps: _hx.lists.filter((m, i) => !series[i]), newIn: f.newIn, gid: 'hx-g', live: document.getElementById('hx-live') });
+  hxChartDraw(_hx);
+}
+function hxShow(i) { hxChartShow(_hx, i); }
+function hxKey(e) { hxChartKey(_hx, e); }
+
+// ── PRICE CHART (drawn for the part number card and the BOM's price history) ──
+// c: { el (the .hx-chart box, with a .hx-tip inside), lists (every loaded list,
+// oldest first), pts ([{ m, price }] where there is a price), gaps (lists to
+// mark as missing), newIn (the list it first appeared in, or null), gid (an id
+// for the fill), live (where to announce the point), act (the point shown) }.
+// Drawing adds P, W, H and col to c.
+function hxChartDraw(c) {
+  const el = c.el;
+  const W = el && el.clientWidth;
   if (!W) return;              // inside a closed "All details": drawn when it opens
-  const L = _hx.lists, series = _hxSeries(_hx.sku), f = _hxFacts(series);
-  if (!f.pts.length) { el.querySelectorAll('svg').forEach(s => s.remove()); return; }
-  const prices = f.pts.map(p => p.price);
+  if (!c.pts.length) { el.querySelectorAll('svg').forEach(s => s.remove()); return; }
+  const L = c.lists, first = c.pts[0], last = c.pts[c.pts.length - 1];
+  const prices = c.pts.map(p => p.price);
   const mn = Math.min(...prices), mx = Math.max(...prices);
   const gv = [...new Set(mx === mn ? [mx] : [mx, (mx + mn) / 2, mn])], gl = _hxAxisLabels(gv);
   const H = W < 380 ? 150 : 168, pl = 8, pt = 22, pb = 24;
@@ -5072,18 +5133,18 @@ function hxDraw() {
   if (plSamePrice(lo, hi)) { const k = Math.max(hi * 0.1, 1); lo -= k; hi += k; } else { const k = (hi - lo) * 0.2; lo -= k; hi += k; }
   lo = Math.max(0, lo);
   const Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
-  const P = f.pts.map(p => ({ x: X(_plWhen(p.m)), y: Y(p.price), p }));
-  const col = HX_COL[_hxDir(f.start.price, f.last.price)];
+  const P = c.pts.map(p => ({ x: X(_plWhen(p.m)), y: Y(p.price), p }));
+  const col = HX_COL[_hxDir(first.price, last.price)];
   const base = H - pb;
   const grid = gv.map((v, i) =>
     `<line x1="${pl}" x2="${W - pr + 6}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#EEF0F4"/>` +
     `<text x="${W - 2}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end" class="hx-ax">${gl[i]}</text>`).join('');
   const path = _hxPath(P);
-  const area = P.length > 1 ? `<path d="${path}L${P[P.length - 1].x.toFixed(1)},${base}L${P[0].x.toFixed(1)},${base}Z" fill="url(#hx-g)"/>` : '';
-  // lists without this part number: hollow marks on the axis
-  const gaps = series.map((p, i) => p ? '' : `<circle cx="${X(_plWhen(L[i])).toFixed(1)}" cy="${base}" r="3" fill="#fff" stroke="#C8CDD9" stroke-width="1.5"><title>Not in ${h(plList(L[i]))}</title></circle>`).join('');
+  const area = P.length > 1 ? `<path d="${path}L${P[P.length - 1].x.toFixed(1)},${base}L${P[0].x.toFixed(1)},${base}Z" fill="url(#${c.gid})"/>` : '';
+  // lists without a price: hollow marks on the axis
+  const gaps = (c.gaps || []).map(m => `<circle cx="${X(_plWhen(m)).toFixed(1)}" cy="${base}" r="3" fill="#fff" stroke="#C8CDD9" stroke-width="1.5"><title>Not in ${h(plList(m))}</title></circle>`).join('');
   let isNew = '';
-  if (f.newIn) {
+  if (c.newIn) {
     const nx = P[0].x, right = nx > W - pr - 34;
     isNew = `<line x1="${nx.toFixed(1)}" x2="${nx.toFixed(1)}" y1="${pt - 8}" y2="${base}" stroke="#1F4E9C" stroke-dasharray="3 3" opacity=".55"/>` +
       `<text x="${(nx + (right ? -5 : 5)).toFixed(1)}" y="${pt - 9}" text-anchor="${right ? 'end' : 'start'}" class="hx-nl">New</text>`;
@@ -5091,39 +5152,40 @@ function hxDraw() {
   const dots = P.map((q, i) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${i === P.length - 1 ? 4.5 : 3.2}" fill="${i === P.length - 1 ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`).join('');
   const lab = (t, anchor) => `<text x="${X(t).toFixed(1)}" y="${H - 6}" text-anchor="${anchor}" class="hx-ax">${h(fmtPlDate(t, true))}</text>`;
   const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">` +
-    `<defs><linearGradient id="hx-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".2"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>` +
+    `<defs><linearGradient id="${c.gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".2"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>` +
     grid + `<line x1="${pl}" x2="${W - pr + 6}" y1="${base}" y2="${base}" stroke="#DDE1E9"/>` +
     lab(t0, 'start') + (t1 !== t0 ? lab(t1, 'end') : '') +
     area + isNew + (P.length > 1 ? `<path d="${path}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
     gaps + dots +
-    `<g id="hx-x" visibility="hidden"><line y1="${pt - 4}" y2="${base}" stroke="#2A2F3A" stroke-opacity=".35"/><circle r="6" fill="${col}" fill-opacity=".18"/><circle r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/></g>` +
+    `<g class="hx-x" visibility="hidden"><line y1="${pt - 4}" y2="${base}" stroke="#2A2F3A" stroke-opacity=".35"/><circle r="6" fill="${col}" fill-opacity=".18"/><circle r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/></g>` +
     `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" class="hx-hit"/></svg>`;
   el.querySelectorAll('svg').forEach(s => s.remove());
   el.insertAdjacentHTML('afterbegin', svg);
-  Object.assign(_hx, { P, W, H, col });
+  Object.assign(c, { P, W, H, col });
+  if (c.act == null) c.act = -1;
   const hit = el.querySelector('.hx-hit');
   const near = e => {
     const r = el.getBoundingClientRect(), x = e.clientX - r.left;
     let best = 0;
     P.forEach((q, i) => { if (Math.abs(q.x - x) < Math.abs(P[best].x - x)) best = i; });
-    hxShow(best);
+    hxChartShow(c, best);
   };
   hit.addEventListener('pointermove', near);
   hit.addEventListener('pointerdown', near);
-  hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hxShow(-1); });
-  if (_hx.act >= 0) hxShow(Math.min(_hx.act, P.length - 1));
+  hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hxChartShow(c, -1); });
+  if (c.act >= 0) hxChartShow(c, Math.min(c.act, P.length - 1));
 }
 // Point i of the chart: crosshair, its price, and the change from it to today.
-function hxShow(i) {
-  if (!_hx || !_hx.P) return;
-  const g = document.getElementById('hx-x'), tip = document.getElementById('hx-tip');
+function hxChartShow(c, i) {
+  if (!c || !c.P || !c.el) return;
+  const g = c.el.querySelector('.hx-x'), tip = c.el.querySelector('.hx-tip');
   if (!g || !tip) return;
-  _hx.act = i;
+  c.act = i;
   if (i < 0) { g.setAttribute('visibility', 'hidden'); tip.hidden = true; return; }
-  const P = _hx.P, q = P[i], cur = P[P.length - 1];
+  const P = c.P, q = P[i], cur = P[P.length - 1];
   g.setAttribute('visibility', 'visible');
   g.querySelector('line').setAttribute('x1', q.x); g.querySelector('line').setAttribute('x2', q.x);
-  g.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); });
+  g.querySelectorAll('circle').forEach(cc => { cc.setAttribute('cx', q.x); cc.setAttribute('cy', q.y); });
   const m = q.p.m, when = m.effTime != null ? fmtPlDate(m.effTime) : `Uploaded ${fmtPlDate(Date.parse(m.uploadedAt))}`;
   let line3 = '';
   if (i === P.length - 1) {
@@ -5139,22 +5201,21 @@ function hxShow(i) {
   tip.hidden = false;
   const tw = tip.offsetWidth, th = tip.offsetHeight;
   let left = q.x - tw / 2, top = q.y - th - 12;
-  left = Math.max(0, Math.min(left, _hx.W - tw));
+  left = Math.max(0, Math.min(left, c.W - tw));
   if (top < 0) top = q.y + 14;
   tip.style.left = left + 'px'; tip.style.top = top + 'px';
-  const live = document.getElementById('hx-live');
-  if (live) live.textContent = tip.textContent;
+  if (c.live) c.live.textContent = tip.textContent;
 }
-function hxKey(e) {
-  if (!_hx || !_hx.P) return;
-  const n = _hx.P.length, a = _hx.act < 0 ? n - 1 : _hx.act;
+function hxChartKey(c, e) {
+  if (!c || !c.P) return;
+  const n = c.P.length, a = c.act < 0 ? n - 1 : c.act;
   const k = { ArrowLeft: a - 1, ArrowRight: a + 1, Home: 0, End: n - 1 }[e.key];
   if (k === undefined) return;
   e.preventDefault();
-  hxShow(Math.max(0, Math.min(n - 1, k)));
+  hxChartShow(c, Math.max(0, Math.min(n - 1, k)));
 }
 let _hxResize = 0;
-window.addEventListener('resize', () => { clearTimeout(_hxResize); _hxResize = setTimeout(() => { if (_hx) hxDraw(); }, 120); });
+window.addEventListener('resize', () => { clearTimeout(_hxResize); _hxResize = setTimeout(() => { if (_hx) hxDraw(); if (_bph) bphDraw(); }, 120); });
 
 // ── WHAT CHANGED (a price list against the one before it) ────────────────────
 let _plc = null;
@@ -5184,7 +5245,7 @@ function closePlChanges() {
   const m = document.getElementById('plc');
   if (m.hidden) return;
   m.hidden = true;
-  if (document.getElementById('skc').hidden) document.body.classList.remove('skc-open');
+  _cardsClosed();
   const ret = _plc && _plc.ret;
   _plc = null;
   if (ret && ret.isConnected && ret.focus) ret.focus();
@@ -5243,6 +5304,189 @@ function renderPlcList() {
 document.addEventListener('keydown', e => {
   // the part number card's own Escape (capture phase) stops this when it's open on top
   if (e.key === 'Escape' && !document.getElementById('plc').hidden) closePlChanges();
+});
+
+// The page stays put while any card is open.
+function _cardsClosed() {
+  if (['skc', 'plc', 'bph'].every(id => document.getElementById(id).hidden)) document.body.classList.remove('skc-open');
+}
+
+// ── BOM PRICE HISTORY (from the Project total) ───────────────────────────────
+// The BOM at list price in each loaded price list. Like for like: every list's
+// total counts only the part numbers priced in all of them, so a model that's
+// new this year doesn't look like a price rise. Lines are counted the way the
+// Project total counts them (the project term, everything but excluded lines).
+let _bph = null, _bphTagTok = 0;
+function bphLines() {
+  const by = new Map();
+  for (const entry of cart) {
+    if (entry._type === 'group') continue;
+    for (const r of rowsWithTerm(entry.rows || [])) {
+      if (r.section !== undefined || !r.sku || typeof r.qty !== 'number' || !r.qty) continue;
+      const kind = r._kindOverride !== undefined ? r._kindOverride : r.kind;
+      if (kind === 'excl') continue;
+      const sku = String(r.sku).trim().toUpperCase();
+      const x = by.get(sku) || { sku, qty: 0, desc: '' };
+      x.qty += r.qty;
+      if (!x.desc) x.desc = String(r.desc || '').trim();
+      by.set(sku, x);
+    }
+  }
+  return [...by.values()];
+}
+// Every loaded list that still has its compact copy, oldest first.
+async function bphLists() {
+  const lists = plSorted();
+  if (lists.length < 2) return { lists, snaps: [] };
+  const snaps = await Promise.all(lists.map(m => getPlSnap(m.id).catch(() => null)));
+  const keep = lists.map((m, i) => [m, snaps[i]]).filter(x => x[1]);
+  return { lists: keep.map(x => x[0]), snaps: keep.map(x => x[1]) };
+}
+function bphCalc(lists, snaps) {
+  const n = lists.length;
+  const rows = bphLines().map(l => ({ ...l, prices: snaps.map(sn => { const j = _plFind(sn, l.sku); return j < 0 ? null : sn.prices[j]; }) }));
+  const priced = rows.filter(r => r.prices[n - 1] != null);          // in today's Project total
+  const basket = priced.filter(r => r.prices.every(p => p != null));
+  const out = priced.filter(r => !basket.includes(r));
+  const totals = lists.map((m, i) => basket.reduce((t, r) => t + r.prices[i] * r.qty, 0));
+  const todayAll = priced.reduce((t, r) => t + r.prices[n - 1] * r.qty, 0);
+  const movers = basket.filter(r => !plSamePrice(r.prices[0], r.prices[n - 1]))
+    .map(r => ({ ...r, was: r.prices[0], now: r.prices[n - 1], d: (r.prices[n - 1] - r.prices[0]) * r.qty }))
+    .sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+  return { lists, rows, priced, basket, out, totals, todayAll, movers };
+}
+// Why a part number isn't in the like-for-like total.
+function _bphWhy(r, lists) {
+  const n = lists.length, first = r.prices.findIndex(p => p != null);
+  const miss = r.prices.map((p, i) => p == null ? i : -1).filter(i => i >= 0);
+  if (first > 0 && miss.every(i => i < first)) return `New in ${plList(lists[first])}`;
+  return miss.length === 1 ? `Not in ${plList(lists[miss[0]])}` : `Not in ${miss.length} of the ${n} lists`;
+}
+const _bphMoney = v => (v < 0 ? '−' : '+') + fmtMoney(Math.abs(v));
+const _bphSince = m => m.effTime != null ? fmtPlDate(m.effTime, true) : 'the first list';
+
+// The change tag next to the Project total.
+async function bphTag(priced) {
+  const tok = ++_bphTagTok;
+  const tag = document.getElementById('bf-chg'), btn = document.getElementById('bf-total');
+  if (!tag || !btn) return;
+  let d = null;
+  if (priced && plSorted().length > 1) {
+    try {
+      const { lists, snaps } = await bphLists();
+      if (tok !== _bphTagTok) return;
+      if (lists.length > 1) d = bphCalc(lists, snaps);
+    } catch (_) { /* history is extra */ }
+  }
+  if (tok !== _bphTagTok) return;
+  if (!d || !d.basket.length) { tag.hidden = true; btn.classList.remove('has-chg'); return; }
+  const a = d.totals[0], b = d.totals[d.totals.length - 1], dir = _hxDir(a, b);
+  tag.className = `bf-chg hx-${dir}`;
+  tag.innerHTML = `${dir === 'flat' ? 'No change' : fmtPct(_hxDelta(a, b))}<span> since ${h(_bphSince(d.lists[0]))}</span>`;
+  tag.hidden = false;
+  btn.classList.add('has-chg');
+}
+
+async function openBomHistory() {
+  const m = document.getElementById('bph');
+  const ret = document.activeElement;
+  let d = null, lists = plSorted();
+  try {
+    if (lists.length > 1) {
+      const got = await bphLists();
+      lists = got.lists;
+      if (lists.length > 1) d = bphCalc(got.lists, got.snaps);
+    }
+  } catch (e) {
+    toast('⚠ Could not read the earlier price lists: ' + e.message);
+    return;
+  }
+  const cust = (document.getElementById('pi-cust').value || '').trim();
+  document.getElementById('bph-title').textContent = cust || 'This BOM';
+  const span = d ? `${d.lists.length} price lists, ${fmtPlDate(_plWhen(d.lists[0]), true)} to ${fmtPlDate(_plWhen(d.lists[d.lists.length - 1]), true)}` : '';
+  document.getElementById('bph-sub').textContent = `At list price${span ? ' · ' + span : ''}`;
+  // the chart's state (see hxChartDraw), plus what the panel shows
+  _bph = { d, ret, more: false, lists: d ? d.lists : [], pts: d && d.basket.length ? d.totals.map((v, i) => ({ m: d.lists[i], price: v })) : null, gaps: [], newIn: null, gid: 'bph-g', act: -1 };
+  bphRender(d);
+  document.getElementById('bph-body').scrollTop = 0;
+  m.hidden = false;
+  document.body.classList.add('skc-open');
+  bphDraw();
+  setTimeout(() => {
+    const f = document.getElementById('bph-chart') || m.querySelector('.skc-x');
+    if (f && !m.hidden) f.focus({ preventScroll: true });
+  }, 30);
+}
+function closeBomHistory() {
+  const m = document.getElementById('bph');
+  if (m.hidden) return;
+  m.hidden = true;
+  _cardsClosed();
+  const ret = _bph && _bph.ret;
+  _bph = null;
+  if (ret && ret.isConnected && ret.focus) ret.focus({ preventScroll: true });
+}
+function bphDraw() {
+  const el = document.getElementById('bph-chart');
+  if (!el || !_bph || !_bph.pts) return;
+  _bph.el = el;
+  _bph.live = document.getElementById('bph-live');
+  hxChartDraw(_bph);
+}
+function bphMore() { if (!_bph || !_bph.d) return; _bph.more = true; bphRender(_bph.d); bphDraw(); }
+
+function bphRender(d) {
+  const body = document.getElementById('bph-body');
+  if (!d) {
+    body.innerHTML = `<p class="hx-hint"><b>Price history</b> for this BOM appears once you’ve loaded more than one price list. <button type="button" class="ph-link" onclick="closeBomHistory();showSettings('pricing')">Add earlier lists in Settings</button></p>`;
+    return;
+  }
+  const L = d.lists, n = L.length, first = L[0];
+  const row = (r, right, sub) => `<button type="button" class="plc-row" data-sku="${h(r.sku)}" onclick="openSkuCard(this.dataset.sku,{exact:true})" title="Open its card"><span class="plc-l"><span class="plc-sku">${h(r.sku)}</span><span class="plc-desc">${h(sub)}</span></span><span class="plc-r">${right}</span></button>`;
+  let html = '';
+  if (d.basket.length) {
+    const a = d.totals[0], b = d.totals[n - 1], dir = _hxDir(a, b);
+    let head = `<b class="hx-now">${h(fmtMoney(b))}</b>`;
+    head += dir === 'flat' ? `<span class="hx-vs">same as ${h(plList(first))}</span>`
+      : `<b class="hx-d hx-${dir}">${fmtPct(_hxDelta(a, b))}</b><span class="hx-vs">${h(_bphMoney(b - a))} since ${h(_bphSince(first))}</span>`;
+    if (n > 2) {
+      const p = d.totals[n - 2], d2 = _hxDir(p, b);
+      head += `<span class="hx-vs hx-since">${d2 === 'flat' ? 'Same as' : `<b class="hx-${d2}">${fmtPct(_hxDelta(p, b))}</b> vs`} ${h(plList(L[n - 2]))}</span>`;
+    }
+    const label = `This BOM's like-for-like list price: ` + L.map((m, i) => `${m.effTime != null ? fmtPlDate(m.effTime) : 'undated list'} ${fmtMoney(d.totals[i])}`).join('; ');
+    const nb = d.basket.length, np = d.priced.length;
+    let cap = d.out.length
+      ? `Like for like: the ${nb} of ${np} part numbers priced in all ${n} lists. The ${d.out.length === 1 ? 'other one isn’t' : `other ${d.out.length} aren’t`} counted (below), so today’s figure is ${fmtMoney(d.todayAll - b)} under the Project total.`
+      : `Every part number in this BOM${np > 1 ? `, all ${np} of them,` : ''} is priced in all ${n} lists, so this is the Project total in each.`;
+    html += `<div class="hx-head">${head}</div>` +
+      `<div class="hx-chart" id="bph-chart" tabindex="0" role="img" aria-label="${h(label)}" onkeydown="hxChartKey(_bph,event)"><div class="hx-tip" hidden></div></div>` +
+      `<p class="hx-cap">${h(cap)} <span class="hx-help"><span class="hx-hover">Point at the line</span><span class="hx-touch">Tap or drag along the line</span> to see each list’s total and how it compares with today.</span></p>` +
+      `<span class="sr-only" id="bph-live" aria-live="polite"></span>`;
+    // What moved the total most, in dollars
+    const SHOW = 5, mv = _bph && _bph.more ? d.movers : d.movers.slice(0, SHOW);
+    html += `<div class="bph-sec" id="bph-movers"><div class="hx-ttl">Biggest changes since ${h(_bphSince(first))}</div>`;
+    if (!d.movers.length) html += `<p class="plc-note">No part number in this BOM changed price across these lists.</p>`;
+    else {
+      html += `<div class="bph-list">` + mv.map(r => {
+        const dir = r.d > 0 ? 'up' : 'down';
+        return row(r, `<b class="plc-p">${h(_bphMoney(r.d))}</b><span class="plc-pct hx-${dir}">${fmtPct(_hxDelta(r.was, r.now))}</span>`,
+          `Qty ${r.qty.toLocaleString()} · ${fmtMoney(r.was)} → ${fmtMoney(r.now)} each`);
+      }).join('') + `</div>`;
+      if (mv.length < d.movers.length) html += `<button type="button" class="plc-more" onclick="bphMore()">Show all ${d.movers.length}</button>`;
+    }
+    html += `</div>`;
+  } else {
+    html += `<p class="bph-empty">None of the part numbers in this BOM are priced in all ${n} price lists you’ve loaded, so there’s nothing to compare like for like.</p>`;
+  }
+  if (d.out.length) {
+    html += `<div class="bph-sec" id="bph-out"><div class="hx-ttl">Not counted</div>` +
+      `<p class="plc-note">${d.out.length === 1 ? 'This part number isn’t' : 'These part numbers aren’t'} priced in every list, so ${d.out.length === 1 ? 'it’s' : 'they’re'} left out to keep the comparison fair.</p>` +
+      `<div class="bph-list">` + d.out.map(r => row(r, `<span class="plc-p">${h(fmtMoney(r.prices[n - 1] * r.qty))}</span>`, `Qty ${r.qty.toLocaleString()} · ${_bphWhy(r, L)}`)).join('') + `</div></div>`;
+  }
+  body.innerHTML = html;
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !document.getElementById('bph').hidden && document.getElementById('skc').hidden) closeBomHistory();
 });
 
 // ── NOTIFICATIONS ────────────────────────────────────────────────────────────
