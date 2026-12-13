@@ -192,6 +192,10 @@
   .skc-x{flex-shrink:0;width:36px;height:36px;border:0;border-radius:8px;background:none;color:#6B7589;font-size:22px;line-height:1;cursor:pointer;}
   .skc-x:hover{background:#EEF0F4;color:#2A2F3A;}
   .skc-body{flex:1;min-height:0;overflow-y:auto;padding:0 20px 14px;}
+  .skc-from{display:flex;align-items:center;gap:7px;margin:0 0 10px;padding:7px 10px;border-radius:8px;background:#F1F5FB;color:#3D5A80;font-size:12.5px;line-height:1.35;}
+  .skc-from svg{flex-shrink:0;}
+  .skc-from span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .skc-from b{font-weight:700;}
   .skc-d1{margin:0;font-size:14px;line-height:1.45;color:#2A2F3A;}
   .skc-d2{margin:6px 0 0;font-size:13px;line-height:1.45;color:#6B7589;}
   .skc-lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A93A8;margin-bottom:6px;}
@@ -228,6 +232,7 @@
   .skr-sku{font:600 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1F4E9C;overflow-wrap:anywhere;}
   .skr-d{font-size:12.5px;line-height:1.35;color:#6B7589;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .skr-d b{color:#C0392B;font-weight:600;}
+  .skr-in{font-style:normal;font-weight:600;color:#1E7A45;}
   .skr-p{font-size:12.5px;font-weight:600;color:#2A2F3A;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;}
   .skr-add{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #DDE1E9;border-radius:8px;background:#fff;color:#4A5168;cursor:pointer;padding:0;}
   .skr-add svg{width:13px;height:13px;}
@@ -667,6 +672,10 @@
   .bi:hover .row-grip,.bi:hover .bi-ic{color:var(--pb-label);}
   .bi-main{min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:16px;}
   .bi .sk{font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:#1A4E82;line-height:20px;white-space:normal;overflow-wrap:anywhere;}
+  /* a part number in the price list opens its card */
+  .bi .sk-link{align-self:flex-start;max-width:100%;margin:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .12s;}
+  .bi .sk-link:hover{text-decoration-color:currentColor;}
+  .bi .sk-link:focus-visible{outline:2px solid #EE3124;outline-offset:2px;border-radius:2px;}
   .bi-desc{font-size:14px;color:var(--pb-label);line-height:1.4;overflow-wrap:anywhere;}
   .bi-term{font-size:13px;color:var(--pb-muted);line-height:1.4;}
   .bi-gone{color:#8A5300;}
@@ -729,6 +738,7 @@
   }
   /* Phone-width product cards: stacked rows; tap a row to edit it */
   @container bom (max-width:639px){
+    .bi .sk-link{pointer-events:none;}   /* the tap edits the row; its sheet has Details */
     .bgh{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;grid-template-areas:"name name kebab" "meta total kebab";column-gap:8px;row-gap:0;padding:6px 4px 10px 16px;align-items:center;}
     .bgh .drag-handle,.bg-edit{display:none;}
     .bgh-text{display:contents;}
@@ -861,7 +871,11 @@
   .ri-head h3{flex:1;margin:0;font-size:17px;font-weight:700;}
   .ri-x{width:44px;height:44px;border:none;background:none;border-radius:8px;color:#4A5168;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .ri-body{padding:4px 20px 12px;display:flex;flex-direction:column;gap:6px;}
-  .ri-sku{font-family:'Courier New',monospace;font-size:16px;font-weight:700;color:#1A4E82;overflow-wrap:anywhere;}
+  .ri-skurow{display:flex;align-items:center;gap:10px;}
+  .ri-sku{flex:1;min-width:0;font-family:'Courier New',monospace;font-size:16px;font-weight:700;color:#1A4E82;overflow-wrap:anywhere;}
+  .ri-det{flex-shrink:0;display:inline-flex;align-items:center;gap:2px;height:36px;margin:-6px -6px -6px 0;padding:0 8px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:600;color:#C0392B;cursor:pointer;}
+  .ri-det[hidden]{display:none;}
+  .ri-det:hover{background:#FDECEA;}
   .ri-desc{font-size:15px;color:#4A5168;line-height:1.4;}
   .ri-ctx{font-size:13px;color:#6B7589;}
   .ri-lbl{font-size:14px;font-weight:600;color:#4A5168;margin-top:12px;}
@@ -1740,7 +1754,7 @@
       <button type="button" class="ri-x" onclick="closeRowSheet(true)" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="ri-body">
-      <div class="ri-sku" id="ri-sku"></div>
+      <div class="ri-skurow"><div class="ri-sku" id="ri-sku"></div><button type="button" class="ri-det" id="ri-det" onclick="riDetails()" hidden>Details<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div class="ri-desc" id="ri-desc"></div>
       <div class="ri-ctx" id="ri-ctx"></div>
       <label class="ri-lbl" for="ri-qty">Quantity</label>
@@ -3371,7 +3385,9 @@ async function renderGroups() {
     const termNote = x.gone ? _goneNote(x.gone) : _termNote(entry.id, i, entry.rows[i] && entry.rows[i].sku, r, term);
     return `<div class="bi${kcls}${excl ? ' is-excl' : ''}" data-ridx="${i}" onclick="rowTap(event,${entry.id},${i})">` +
       `<span class="bi-grip">${gripBtn(entry.id, i, r.sku || 'line item')}</span>` +
-      `<div class="bi-main"><span class="sk">${h(r.sku || '')}</span>` +
+      `<div class="bi-main">${_inPriceList(r.sku)
+        ? `<button type="button" class="sk sk-link" onclick="openRowCard(${entry.id},${i})" title="Show ${name} details">${h(r.sku)}</button>`
+        : `<span class="sk">${h(r.sku || '')}</span>`}` +
         (r.desc ? `<span class="bi-desc">${h(r.desc)}</span>` : '') +
         termNote +
         `<span class="bi-m"><span>${mText}</span>${tag}</span>` +
@@ -3571,6 +3587,9 @@ function openRowSheet(entryId, idx) {
   const info = _rowInfo.get(`${entryId}:${idx}`) || {};
   _riState = { entryId, i: idx };
   document.getElementById('ri-sku').textContent = info.sku || r.sku || '';
+  const det = document.getElementById('ri-det');
+  det.hidden = !_inPriceList(info.sku || r.sku);
+  det.setAttribute('aria-label', `Show ${info.sku || r.sku || 'part number'} details`);
   document.getElementById('ri-desc').textContent = info.desc || r.desc || '';
   const ctx = [info.productName, info.subHeading].filter(Boolean);
   if (info.hasPricing && !isNaN(info.unit)) ctx.push(`${fmtMoney(info.unit)} each`);
@@ -3656,6 +3675,14 @@ function closeRowSheet(apply) {
   _riHide();
   _riState = null;
   if (changed) renderGroups();
+}
+// The part number's card, from the edit sheet: keeps what was changed here,
+// and anything added from the card goes under this line.
+function riDetails() {
+  if (!_riState) return;
+  const { entryId, i } = _riState;
+  closeRowSheet(true);
+  openRowCard(entryId, i);
 }
 function riMove(d) {
   if (!_riState) return;
@@ -4293,6 +4320,11 @@ async function loadPriceIndex() {
   _skuSearch = null;   // rebuilt on the next search
   return true;
 }
+// Does the price list have this part number (a -DD one: in any term)?
+function _inPriceList(sku) {
+  const s = String(sku || '').trim().toUpperCase();
+  return !!(s && _plBySku && (_plBySku.has(s) || (/-DD$/.test(s) && _termIdx && _termIdx.has(s))));
+}
 // List price of a part number (raw text from the price list), or undefined.
 function plPrice(sku) { const hit = _plBySku && _plBySku.get(String(sku || '').trim().toUpperCase()); return hit ? hit.price : undefined; }
 // The one term the price list sells this part number in, or '' when it has
@@ -4634,18 +4666,27 @@ function famCardHtml(sku) {
   const n = f.hw.length + f.bdl.length + f.svc.length;
   if (n < 2) return '';
   const ro = isReadOnly();
+  // how many of each are in the BOM: in the product the card came from, or anywhere
+  const from = _skcFromLine(), A = from && _skcAnchor();
+  const inBom = new Map();
+  for (const e of A ? [A.entry] : cart) for (const r of (e && !e._type && e.rows) || []) {
+    if (r.section !== undefined || !r.sku) continue;
+    const s = String(r.sku).trim().toUpperCase(), k = skuTermOf(s) ? _termKey(s) : s;
+    inBom.set(k, (inBom.get(k) || 0) + (Number(r.qty) || 0));
+  }
+  const where = from ? `under ${from.shown}` : 'to the end of the BOM';
   const row = x => {
-    const on = x.k === self;
+    const on = x.k === self, have = inBom.get(x.k);
     return `<div class="skr${on ? ' on' : ''}"${on ? ' aria-current="true"' : ` role="button" tabindex="0" data-sku="${h(x.k)}" onclick="openSkuCard(this.dataset.sku)" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click();}"`} title="${h(x.k)}${x.label.full ? ' — ' + h(x.label.full) : ''}">` +
-      `<span class="skr-l"><span class="skr-sku">${h(x.k)}</span><span class="skr-d">${on ? '<b>This one</b> · ' : ''}${h(x.label.short || x.label.full || '')}</span></span>` +
+      `<span class="skr-l"><span class="skr-sku">${h(x.k)}</span><span class="skr-d">${on ? '<b>This one</b> · ' : have ? `<i class="skr-in">In BOM ×${h(have.toLocaleString())}</i> · ` : ''}${h(x.label.short || x.label.full || '')}</span></span>` +
       `<span class="skr-p">${h(_skuPriceLabel(x.k))}</span>` +
       (on ? '<span class="skr-add skr-self" aria-hidden="true"></span>'
-        : `<button type="button" class="skr-add" aria-label="Add ${h(x.k)} to the BOM" title="${ro ? 'This BOM is read-only' : 'Add to the end of the BOM'}"${ro ? ' disabled' : ''} onclick="event.stopPropagation();quickAddSku(this.closest('.skr').dataset.sku,1,this)">${SKR_PLUS}</button>`) +
+        : `<button type="button" class="skr-add" aria-label="Add ${h(x.k)} ${h(where)}" title="${ro ? 'This BOM is read-only' : 'Add ' + h(where)}"${ro ? ' disabled' : ''} onclick="event.stopPropagation();famAdd(this.closest('.skr').dataset.sku,this)">${SKR_PLUS}</button>`) +
       `</div>`;
   };
   const pt = getCurrentTerm();
-  const termNote = f.bdl.length || f.svc.length
-    ? `<p class="skr-note">List prices${pt !== 'DD' && TERM_WORD[pt] ? ` for the project’s ${h(TERM_WORD[pt])}` : ''}. Open one for its details; <b>+</b> adds it to the BOM.</p>` : '';
+  const termNote = `<p class="skr-note">${f.bdl.length || f.svc.length ? `List prices${pt !== 'DD' && TERM_WORD[pt] ? ` for the project’s ${h(TERM_WORD[pt])}` : ''}. ` : ''}` +
+    (from ? `<b>+</b> adds it under ${h(from.shown)}${from.qty > 1 ? `, ×${h(from.qty.toLocaleString())} to match` : ''}.` : `Open one for its details; <b>+</b> adds it to the BOM.`) + `</p>`;
   return `<details class="skc-rel" id="skc-rel"${_famOpen ? ' open' : ''} ontoggle="_famOpen=this.open">` +
     `<summary><span>Goes with ${h(f.name)}</span><span class="skr-n">${n.toLocaleString()}</span></summary>${termNote}` +
     FAM_SECTIONS.filter(([k]) => sec[k].length).map(([k, t]) => `<div class="skr-sec"><div class="skr-h">${t}</div>${sec[k].map(row).join('')}</div>`).join('') +
@@ -4678,7 +4719,10 @@ function openSkuCard(rawSku, opts) {
   // moving to another part number from inside the card keeps where focus goes back to
   const wasOpen = !document.getElementById('skc').hidden;
   const ret = wasOpen && _skc ? _skc.ret : document.activeElement;
-  if (!wasOpen) _famOpen = false;   // "Goes with" stays open only while moving between its part numbers
+  if (!wasOpen) {
+    _famOpen = false;   // "Goes with" stays open only while moving between its part numbers
+    _skcFrom = (opts && opts.from) || null;   // the BOM line it was opened from: adds go under it
+  }
   _skc = { sku: addSku };
   const showSku = multi && !exact ? _withTerm(sku, 'DD') : sku;
   document.getElementById('skc-sku').textContent = showSku;
@@ -4686,7 +4730,11 @@ function openSkuCard(rawSku, opts) {
   document.getElementById('skc-chips').innerHTML = [fam, typ].filter(Boolean).map(x => `<span class="skc-chip">${h(x)}</span>`).join('');
   const desc1 = multi && !exact ? _qaDesc(_withTerm(sku, 'DD')) || hit.desc : hit.desc;
   const desc2 = String(row['Description #2'] || '').trim();
-  let html = `<p class="skc-d1">${h(desc1 || '')}</p>` + (desc2 ? `<p class="skc-d2">${h(desc2)}</p>` : '') +
+  const from = _skcFromLine();
+  let html = (from ? `<p class="skc-from">${SKC_FROM_IC}<span>${from.self
+      ? `In this BOM <b>×${h(from.qty.toLocaleString())}</b> · ${h(from.group)}`
+      : `Adds go under <b>${h(from.shown)}</b> · ${h(from.group)}`}</span></p>` : '') +
+    `<p class="skc-d1">${h(desc1 || '')}</p>` + (desc2 ? `<p class="skc-d2">${h(desc2)}</p>` : '') +
     `<button type="button" class="skc-tick" id="skc-tick" hidden onclick="skcShowHistory()"></button>`;
   if (multi) {
     html += `<div class="skc-terms"><div class="skc-lbl">List price by term</div>` + versions.map(t => {
@@ -4713,9 +4761,11 @@ function openSkuCard(rawSku, opts) {
   // Price history follows the highlighted row (the project's term, or this exact part number)
   const chartSku = exact || !multi ? sku : detailSku;
   if (hist) hxInit(multi ? versions.map(t => _withTerm(sku, t)) : [sku], chartSku);
-  document.getElementById('skc-qty').value = 1;
+  // from a BOM line, another part number starts at that line's quantity (one per device)
+  document.getElementById('skc-qty').value = from && !from.self ? from.qty : 1;
   document.getElementById('skc-add').disabled = isReadOnly();
-  document.getElementById('skc-add').title = isReadOnly() ? 'This BOM is read-only' : 'Adds it at the end of the BOM';
+  document.getElementById('skc-add').title = isReadOnly() ? 'This BOM is read-only'
+    : from ? (from.self ? 'Adds more to this line' : `Adds it under ${from.shown}`) : 'Adds it at the end of the BOM';
   const m = document.getElementById('skc');
   _skc.ret = ret;
   document.getElementById('skc-body').scrollTop = 0;
@@ -4727,11 +4777,22 @@ function closeSkuCard() {
   const m = document.getElementById('skc');
   if (m.hidden) return;
   m.hidden = true;
+  const A = _skcFrom && _skcAnchor();
+  _skcFrom = null;
   if (document.getElementById('plc').hidden) document.body.classList.remove('skc-open');
   _hxTok++; _hx = null;
   const ret = _skc && _skc.ret;
-  if (ret && ret.isConnected && ret.focus) ret.focus();
-  _flushFlash();
+  const after = () => {
+    if (ret && ret.isConnected && ret.focus) ret.focus();
+    else if (A) {   // the BOM was redrawn after an add: back to the same line's part number
+      const b = document.querySelector(`.bg[data-id="${A.entry.id}"] .bi[data-ridx="${A.i}"] .sk-link`);
+      if (b) b.focus({ preventScroll: true });
+    }
+    _flushFlash();
+  };
+  const pending = _skcRendered;
+  _skcRendered = null;
+  if (pending && pending.then) pending.then(after, after); else after();
 }
 function skcQty(d) {
   const i = document.getElementById('skc-qty');
@@ -4740,7 +4801,101 @@ function skcQty(d) {
 function skcAdd() {
   if (!_skc) return;
   const qty = parseInt(document.getElementById('skc-qty').value, 10) || 1;
-  if (quickAddSku(_skc.sku, qty)) closeSkuCard();
+  if (_skcFrom ? addUnderLine(_skc.sku, qty) : quickAddSku(_skc.sku, qty)) closeSkuCard();
+}
+
+// ── CARD OPENED FROM A BOM LINE ──────────────────────────────────────────────
+// Click a part number in the BOM (on a phone: Details in its edit sheet) for
+// its card. Anything added from that card, including from Goes with, goes
+// right under that line in the same product, at the line's quantity.
+let _skcFrom = null;   // { entryId, i, sku (as stored) } while such a card is open
+let _skcRendered = null;   // the BOM redraw after an add, so closing waits for the new lines
+const SKC_FROM_IC = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+function openRowCard(entryId, i) {
+  const entry = cart.find(c => c.id === entryId);
+  const stored = entry && entry.rows && entry.rows[i];
+  if (!stored || stored.section !== undefined) return;
+  const info = _rowInfo.get(`${entryId}:${i}`) || {};
+  const shown = String(info.sku || stored.sku || '').trim().toUpperCase();
+  openSkuCard(shown, { exact: !!stored.keepTerm, from: { entryId, i, sku: stored.sku } });
+}
+// The line the card was opened from, as it is now (it may have moved), or null.
+function _skcAnchor() {
+  const a = _skcFrom;
+  const entry = a && cart.find(c => c.id === a.entryId);
+  if (!entry || !entry.rows) return null;
+  let i = entry.rows[a.i] && entry.rows[a.i].sku === a.sku ? a.i : entry.rows.findIndex(r => r.section === undefined && r.sku === a.sku);
+  if (i < 0) return null;
+  a.i = i;
+  return { entry, i, row: entry.rows[i] };
+}
+function _skcFromLine() {
+  const A = _skcAnchor();
+  if (!A || !_skc) return null;
+  const { sku: store, keep } = _qaStoredSku(_skc.sku);
+  return {
+    self: String(A.row.sku || '').toUpperCase() === store && !!A.row.keepTerm === keep,
+    qty: Math.max(1, Number(A.row.qty) || 1),
+    shown: rowsWithTerm([A.row])[0].sku || A.row.sku,
+    group: A.entry.label || A.entry.product || 'this product',
+  };
+}
+// Adds a part number under the line the card came from. The same part number
+// already in that product gets more instead of a second line.
+function addUnderLine(rawSku, qty, btn) {
+  if (isReadOnly()) { toast('This BOM is read-only. Turn off Read-only to add part numbers.'); return false; }
+  const A = _skcAnchor();
+  if (!A) return quickAddSku(rawSku, qty, btn);
+  const { entry, i: ai } = A;
+  const sku = String(rawSku || '').trim().toUpperCase();
+  qty = Math.max(1, parseInt(qty, 10) || 1);
+  const { sku: store, keep } = _qaStoredSku(sku);
+  const same = r => r.section === undefined && String(r.sku || '').toUpperCase() === store && !!r.keepTerm === keep;
+  let i = same(entry.rows[ai]) ? ai : entry.rows.findIndex(same);
+  const had = i >= 0;
+  if (had) entry.rows[i].qty = (Number(entry.rows[i].qty) || 0) + qty;
+  else {
+    // under the line, after what was already added there from the same model
+    const fam = famOf(entry.rows[ai].sku);
+    let at = ai + 1;
+    while (fam && at < entry.rows.length && entry.rows[at].section === undefined && famOf(entry.rows[at].sku) === fam) at++;
+    const row = { sku: store, desc: _qaDesc(store), qty, kind: 'req', note: '' };
+    if (keep) row.keepTerm = true;
+    entry.rows.splice(at, 0, row);
+    for (const f of _flashQ) if (f.id === entry.id && f.i >= at) f.i++;
+    i = at;
+  }
+  saveCart(); markDirty(); updateBadges();
+  _flashQ.push({ id: entry.id, i });   // highlighted when the card closes
+  _skcRendered = renderGroups();
+  if (btn) {
+    btn.classList.add('done');
+    clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove('done'), 1200);
+  }
+  const shown = rowsWithTerm([entry.rows[i]])[0].sku;
+  const n = entry.rows[i].qty;
+  const under = rowsWithTerm([entry.rows[ai]])[0].sku;
+  toast(had ? `✓ ${shown} is now ×${n.toLocaleString()}${i === ai ? '' : ' in ' + (entry.label || entry.product || 'this product')}`
+    : `✓ ${shown}${n > 1 ? ' ×' + n.toLocaleString() : ''} added under ${under}`, { undo: true });
+  _famRefresh(sku);
+  return true;
+}
+// "+" in Goes with: under the BOM line the card came from, or at the end of the BOM.
+function famAdd(sku, btn) {
+  const from = _skcFromLine();
+  return from ? addUnderLine(sku, from.qty, btn) : quickAddSku(sku, 1, btn);
+}
+// Redraws Goes with after an add, so "In BOM" counts stay right.
+function _famRefresh(doneSku) {
+  const el = document.getElementById('skc-rel');
+  if (!el || !_skc || document.getElementById('skc').hidden) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = famCardHtml(_skc.sku);
+  const nu = tmp.firstElementChild;
+  if (!nu) return;
+  el.replaceWith(nu);
+  const b = doneSku && nu.querySelector(`.skr[data-sku="${CSS.escape(String(doneSku).toUpperCase())}"] .skr-add`);
+  if (b) { b.classList.add('done'); b._t = setTimeout(() => b.classList.remove('done'), 1200); }
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.getElementById('skc').hidden) { e.stopPropagation(); closeSkuCard(); }
