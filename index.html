@@ -795,25 +795,19 @@
   }
 
   /* Totals bar */
-  #bom-foot{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #DDE1E9;box-shadow:0 -4px 16px rgba(30,36,48,.06);flex-shrink:0;container-type:inline-size;}
+  #bom-foot{position:sticky;bottom:0;z-index:15;background:#fff;border-top:1px solid #DDE1E9;box-shadow:0 -4px 16px rgba(30,36,48,.06);flex-shrink:0;}
   #bom-foot[hidden]{display:none;}
   .bf-inner{max-width:calc(var(--pb-max) + 2 * var(--pb-pad));margin:0 auto;box-sizing:border-box;padding:12px var(--pb-pad);display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:56px;}
-  .bf-counts{flex:1 1 0;min-width:180px;font-size:14px;color:var(--pb-label);}   /* wraps its own text before the totals wrap */
+  .bf-counts{flex:1 1 auto;font-size:14px;color:var(--pb-label);}
   .bf-counts > span{white-space:nowrap;}
   .bf-warn{color:#8A5300;font-weight:600;}
   .bf-excl{font-size:14px;color:var(--pb-muted);}
   .bf-excl strong{color:var(--pb-label);font-variant-numeric:tabular-nums;}
-  .bf-total{display:flex;align-items:baseline;gap:10px;margin:-6px -10px;padding:6px 10px;border:0;border-radius:8px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .12s;}
+  .bf-total{display:flex;align-items:baseline;gap:10px;margin:-6px -10px -6px auto;padding:6px 10px;border:0;border-radius:8px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .12s;}
   .bf-total:hover{background:#F2F4F7;}
   .bf-total:focus-visible{outline:2px solid rgba(238,49,36,.75);outline-offset:1px;}
   .bf-total-lbl{font-size:14px;font-weight:600;}
   .bf-total strong{font-size:22px;font-variant-numeric:tabular-nums;}
-  .bf-chg{align-self:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 8px;border-radius:10px;background:#EEF0F4;}
-  .bf-chg[hidden]{display:none;}
-  .bf-chg.hx-up{background:#E6F4EC;}
-  .bf-chg.hx-down{background:#FDECEA;}
-  .bf-chg span{font-weight:400;color:var(--pb-muted);}
-  @container (max-width:1160px){ .bf-chg span{display:none;} }
   .bf-n{display:none;}
   .bf-noprice{font-size:14px;color:var(--pb-muted);}
   [hidden].bf-excl,[hidden].bf-total,[hidden].bf-noprice{display:none;}
@@ -821,10 +815,7 @@
     .bf-inner{padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:4px 12px;}
     #bom-foot.priced .bf-inner{flex-wrap:nowrap;}
     #bom-foot.priced .bf-counts{display:none;}
-    .bf-total{order:1;flex:1 1 auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 8px;min-width:0;margin:-4px 0 -4px -8px;padding:4px 8px;}
-    .bf-total strong{grid-column:1 / -1;grid-row:2;}
-    .bf-chg{justify-self:start;font-size:12px;padding:1px 7px;}
-    .bf-total.has-chg .bf-n,.bf-chg span{display:none;}
+    .bf-total{order:1;flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:0;min-width:0;margin:-4px 0 -4px -8px;padding:4px 8px;}
     .bf-total-lbl{font-size:13px;font-weight:400;color:var(--pb-muted);}
     .bf-n{display:inline;}
     .bf-excl{order:2;display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:13px;line-height:1.35;}
@@ -1161,7 +1152,7 @@
 
   @media print {
     body{background:#fff;overflow:auto;height:auto;}
-    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal,#skc,#plc,#bph,#notif-panel,.bf-chg{display:none!important;}
+    #top-bar,#sidebar,#ch,#toast,#pfw,#copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover,#sheet-backdrop,#ri-modal,#skc,#plc,#bph,#notif-panel{display:none!important;}
     #main{display:block;}
     #pbv{display:block!important;overflow:visible;}
     .pbv-inner{padding:0;max-width:none;gap:16px;}
@@ -1484,7 +1475,7 @@
         <div class="bf-inner">
           <span class="bf-counts" id="bf-counts"></span>
           <span class="bf-excl" id="bf-excl" hidden><span>Without optional<span class="bf-wide"> items</span></span> <strong id="bf-excl-val"></strong></span>
-          <button type="button" class="bf-total" id="bf-total" hidden onclick="openBomHistory()" title="See how this BOM's list price changed across your price lists"><span class="bf-total-lbl">Project total<span class="bf-n" id="bf-n"></span></span><strong id="bf-total-val"></strong><span class="bf-chg" id="bf-chg" hidden></span></button>
+          <button type="button" class="bf-total" id="bf-total" hidden onclick="openBomHistory()" title="Price history"><span class="bf-total-lbl">Project total<span class="bf-n" id="bf-n"></span></span><strong id="bf-total-val"></strong></button>
           <span class="bf-noprice" id="bf-noprice" hidden>No price list loaded<span class="bf-wide">, so prices and totals are hidden</span> · <button type="button" class="ph-link bf-upload" onclick="pickPriceList()">Upload a price list</button></span>
         </div>
       </div>
@@ -3545,7 +3536,6 @@ async function renderGroups() {
   document.getElementById('bf-excl').hidden = !(priced && gHasOpt);
   document.getElementById('bf-excl-val').textContent = priced && gHasOpt ? fmtMoney(gExcl) : '';
   document.getElementById('bf-noprice').hidden = hasPricing;
-  bphTag(priced);
   if (isReadOnly()) applyReadOnlyToDOM();
   // For the notification bell: part numbers the price list doesn't have.
   let npCount = 0, npFirst = null, npGone = 0;
@@ -5312,11 +5302,13 @@ function _cardsClosed() {
 }
 
 // ── BOM PRICE HISTORY (from the Project total) ───────────────────────────────
+// Only shown when someone clicks the Project total: nothing on the BOM itself
+// hints at a price rise, since customers may see the screen.
 // The BOM at list price in each loaded price list. Like for like: every list's
 // total counts only the part numbers priced in all of them, so a model that's
 // new this year doesn't look like a price rise. Lines are counted the way the
 // Project total counts them (the project term, everything but excluded lines).
-let _bph = null, _bphTagTok = 0;
+let _bph = null;
 function bphLines() {
   const by = new Map();
   for (const entry of cart) {
@@ -5364,28 +5356,6 @@ function _bphWhy(r, lists) {
 }
 const _bphMoney = v => (v < 0 ? '−' : '+') + fmtMoney(Math.abs(v));
 const _bphSince = m => m.effTime != null ? fmtPlDate(m.effTime, true) : 'the first list';
-
-// The change tag next to the Project total.
-async function bphTag(priced) {
-  const tok = ++_bphTagTok;
-  const tag = document.getElementById('bf-chg'), btn = document.getElementById('bf-total');
-  if (!tag || !btn) return;
-  let d = null;
-  if (priced && plSorted().length > 1) {
-    try {
-      const { lists, snaps } = await bphLists();
-      if (tok !== _bphTagTok) return;
-      if (lists.length > 1) d = bphCalc(lists, snaps);
-    } catch (_) { /* history is extra */ }
-  }
-  if (tok !== _bphTagTok) return;
-  if (!d || !d.basket.length) { tag.hidden = true; btn.classList.remove('has-chg'); return; }
-  const a = d.totals[0], b = d.totals[d.totals.length - 1], dir = _hxDir(a, b);
-  tag.className = `bf-chg hx-${dir}`;
-  tag.innerHTML = `${dir === 'flat' ? 'No change' : fmtPct(_hxDelta(a, b))}<span> since ${h(_bphSince(d.lists[0]))}</span>`;
-  tag.hidden = false;
-  btn.classList.add('has-chg');
-}
 
 async function openBomHistory() {
   const m = document.getElementById('bph');
