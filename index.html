@@ -297,7 +297,9 @@
   .plc-more:hover{border-color:#8A93A8;}
   @media (max-width:600px){
     #plc{align-items:flex-end;padding:0;}
+    #plc:not([hidden]){animation:dim-in .3s ease;}
     .plc-box{width:100%;height:88vh;border-radius:16px 16px 0 0;}
+    #plc:not([hidden]) .plc-box{animation:sheet-up .34s cubic-bezier(.32,.72,0,1);}
     .plc-tabs{gap:4px;padding:4px 12px 10px;}
     .plc-tab{padding:7px 8px;}
     .plc-tab b{font-size:15px;}
@@ -315,7 +317,9 @@
   .skc-add{flex:1;height:40px;justify-content:center;}
   @media (max-width:600px){
     #skc{align-items:flex-end;padding:0;}
+    #skc:not([hidden]){animation:dim-in .3s ease;}
     .skc-box{width:100%;max-height:88vh;border-radius:16px 16px 0 0;}
+    #skc:not([hidden]) .skc-box{animation:sheet-up .34s cubic-bezier(.32,.72,0,1);}
     .skc-x{width:44px;height:44px;}
     .skc-qty button{width:44px;height:44px;}
     .skc-qty input{height:44px;font-size:16px;}
@@ -794,9 +798,30 @@
 
   /* Phone: edit-one-line-item sheet */
   #ri-modal{display:none;position:fixed;inset:0;z-index:650;background:rgba(20,24,32,.5);align-items:flex-end;justify-content:center;}
-  #ri-modal.on{display:flex;}
+  #ri-modal.on,#ri-modal.out{display:flex;}
   .ri-box{background:#fff;width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 32px rgba(0,0,0,.2);color:#2A2F3A;outline:none;}
   @media (min-width:601px){ #ri-modal{align-items:center;} .ri-box{border-radius:12px;} }
+  /* Sheets slide up from the bottom and back down; the page behind dims with them */
+  @keyframes sheet-up{from{transform:translateY(100%);}}
+  @keyframes sheet-down{to{transform:translateY(100%);}}
+  @keyframes dim-in{from{background-color:rgba(20,24,32,0);}}
+  @keyframes dim-out{to{background-color:rgba(20,24,32,0);}}
+  @keyframes fade-in{from{opacity:0;}}
+  @keyframes fade-out{to{opacity:0;}}
+  @keyframes pop-in{from{opacity:0;transform:translateY(10px) scale(.98);}}
+  #ri-modal.on{animation:dim-in .3s ease;}
+  #ri-modal.on .ri-box{animation:sheet-up .34s cubic-bezier(.32,.72,0,1);}
+  #ri-modal.out{animation:dim-out .22s ease forwards;pointer-events:none;}
+  #ri-modal.out .ri-box{animation:sheet-down .22s cubic-bezier(.4,0,1,1) forwards;}
+  @media (min-width:601px){
+    #ri-modal.on .ri-box{animation:pop-in .2s ease-out;}
+    #ri-modal.out .ri-box{animation:fade-out .15s ease forwards;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #ri-modal.on .ri-box,#skc:not([hidden]) .skc-box,#plc:not([hidden]) .plc-box,
+    #copy-menu.on,#project-menu.on,#add-menu.on,#act-menu.on,#kind-popover.on{animation:fade-in .15s ease!important;}
+    #ri-modal.out .ri-box{animation:fade-out .12s ease forwards!important;}
+  }
   .ri-head{display:flex;align-items:center;gap:8px;padding:10px 6px 2px 20px;}
   .ri-head h3{flex:1;margin:0;font-size:17px;font-weight:700;}
   .ri-x{width:44px;height:44px;border:none;background:none;border-radius:8px;color:#4A5168;display:flex;align-items:center;justify-content:center;cursor:pointer;}
@@ -986,7 +1011,8 @@
   @media (max-width:600px){
     #copy-menu,#project-menu,#add-menu,#act-menu,#kind-popover{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:85vh;max-height:85dvh;overflow-y:auto;border:none;border-radius:16px 16px 0 0;padding:4px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(0,0,0,.22);}
     #copy-menu::before,#project-menu::before,#add-menu::before,#act-menu::before,#kind-popover::before{content:'';display:block;width:36px;height:4px;border-radius:2px;background:#D5D9E1;margin:6px auto 4px;}
-    #sheet-backdrop.on{display:block;}
+    #sheet-backdrop.on{display:block;animation:fade-in .3s ease;}
+    #copy-menu.on,#project-menu.on,#add-menu.on,#act-menu.on,#kind-popover.on{animation:sheet-up .32s cubic-bezier(.32,.72,0,1);}
     .pm-phone{display:flex!important;}
     .dm-item,.kp-item{min-height:48px;font-size:16px;padding:8px 20px;gap:14px;}
     .dm-item.dm-rich{padding:10px 20px;}
@@ -3523,8 +3549,23 @@ function openRowSheet(entryId, idx) {
   document.getElementById('ri-note').value = r.note || '';
   _riUpdateMove();
   updateRiTotal();
-  document.getElementById('ri-modal').classList.add('on');
-  document.querySelector('#ri-modal .ri-box').focus();
+  const m = document.getElementById('ri-modal');
+  clearTimeout(_riHideT);
+  m.classList.remove('out');
+  m.classList.add('on');
+  m.querySelector('.ri-box').scrollTop = 0;
+  m.querySelector('.ri-box').focus({ preventScroll: true });
+}
+// Slides the sheet back down, then takes it off the page. It stops taking
+// taps straight away, so a quick tap on another row opens that one.
+let _riHideT = 0;
+function _riHide() {
+  const m = document.getElementById('ri-modal');
+  if (!m.classList.contains('on')) return;
+  m.classList.remove('on');
+  m.classList.add('out');
+  clearTimeout(_riHideT);
+  _riHideT = setTimeout(() => m.classList.remove('out'), 260);
 }
 function _riUpdateMove() {
   if (!_riState) return;
@@ -3577,7 +3618,7 @@ function applyRowSheet() {
 function closeRowSheet(apply) {
   if (!_riState) return;
   const changed = apply ? applyRowSheet() : false;
-  document.getElementById('ri-modal').classList.remove('on');
+  _riHide();
   _riState = null;
   if (changed) renderGroups();
 }
@@ -3599,7 +3640,7 @@ function riRemove() {
   if (!_riState) return;
   const { entryId, i } = _riState;
   if (removeRow(entryId, i)) {
-    document.getElementById('ri-modal').classList.remove('on');
+    _riHide();
     _riState = null;
   }
 }
@@ -4507,7 +4548,7 @@ document.addEventListener('keydown', e => {
 // below their prices, so it never shows a price that wasn't on a list.
 let _hx = null, _hxTok = 0;
 const HX_COL = { up: '#1E8E4E', down: '#C62828', flat: '#5B6B8C' };
-function _hxDir(a, b) { return b > a ? 'up' : b < a ? 'down' : 'flat'; }
+function _hxDir(a, b) { return plSamePrice(a, b) ? 'flat' : b > a ? 'up' : 'down'; }
 // Axis labels: as short as they can be while still telling the values apart.
 const _HX_AXIS = [
   v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v).toLocaleString('en-US'),
@@ -4633,7 +4674,7 @@ function hxRender() {
       const dir = _hxDir(f.prev.price, f.last.price);
       head += dir === 'flat' ? `<span class="hx-vs">same as ${h(plList(f.prev.m))}</span>`
         : `<b class="hx-d hx-${dir}">${fmtPct(_hxDelta(f.prev.price, f.last.price))}</b><span class="hx-vs">vs ${h(plList(f.prev.m))}</span>`;
-      if (f.pts.length > 2 && f.start.price !== f.prev.price) {
+      if (f.pts.length > 2 && !plSamePrice(f.start.price, f.prev.price)) {
         const d2 = _hxDir(f.start.price, f.last.price);
         head += `<span class="hx-vs hx-since"><b class="hx-${d2}">${fmtPct(_hxDelta(f.start.price, f.last.price))}</b> since ${h(fmtPlDate(_plWhen(f.start.m), true))}</span>`;
       }
@@ -4667,7 +4708,8 @@ function hxDraw() {
   const t0 = _plWhen(L[0]), t1 = _plWhen(L[L.length - 1]);
   const X = t => t1 === t0 ? (pl + W - pr) / 2 : pl + (t - t0) / (t1 - t0) * (W - pl - pr);
   let lo = mn, hi = mx;
-  if (hi === lo) { const k = Math.max(hi * 0.1, 1); lo -= k; hi += k; } else { const k = (hi - lo) * 0.2; lo -= k; hi += k; }
+  // a cent's wobble draws flat, not as a cliff
+  if (plSamePrice(lo, hi)) { const k = Math.max(hi * 0.1, 1); lo -= k; hi += k; } else { const k = (hi - lo) * 0.2; lo -= k; hi += k; }
   lo = Math.max(0, lo);
   const Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
   const P = f.pts.map(p => ({ x: X(_plWhen(p.m)), y: Y(p.price), p }));
@@ -4815,9 +4857,17 @@ function renderPlcList() {
   let items = _plc.d[k];
   if (q) items = items.filter(x => x.sku.includes(q) || String(x.desc || '').toUpperCase().includes(q));
   const money = v => v == null ? 'No price' : fmtMoney(v);
+  // with whole-dollar prices on, $62.40 → $62.10 would read "$62 → $62": show the cents then
+  const pair = (a, b) => {
+    const x = money(a), y = money(b);
+    if (x !== y || a == null || b == null) return [x, y];
+    const c = v => '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return [c(a), c(b)];
+  };
   const row = x => {
+    const [was, now] = k === 'up' || k === 'down' ? pair(x.was, x.now) : [];
     const right = k === 'up' || k === 'down'
-      ? `<span class="plc-p"><s>${money(x.was)}</s> → <b>${money(x.now)}</b></span><span class="plc-pct hx-${k}">${fmtPct(x.pct)}</span>`
+      ? `<span class="plc-p"><s>${was}</s> → <b>${now}</b></span><span class="plc-pct hx-${k}">${fmtPct(x.pct)}</span>`
       : k === 'added' ? `<span class="plc-p"><b>${money(x.now)}</b></span><span class="hx-new">New</span>`
       : `<span class="plc-p">was <b>${money(x.was)}</b></span>`;
     const inner = `<span class="plc-l"><span class="plc-sku">${h(x.sku)}</span><span class="plc-desc">${h(x.desc || '')}</span></span><span class="plc-r">${right}</span>`;
@@ -6610,7 +6660,8 @@ function _plSync(recIn) {
     }
     if (rec.histId && index.lists.some(m => m.id === rec.histId)) {
       _plIdx = index.inUse === rec.histId ? index : { ...index, inUse: rec.histId, changes: null };
-      if (_plIdx !== index) await _plUpdateChanges().catch(() => {});
+      const oldCounts = index.changes && index.changes.v !== PL_CHANGES_V;
+      if (_plIdx !== index || oldCounts) await _plUpdateChanges().catch(() => {});
       return rec;
     }
     const meta = _plMetaFrom(d, rec.source && rec.source.filename, d.uploadedAt || new Date().toISOString());
@@ -6642,6 +6693,15 @@ function plGoneInfo(sku) {
 }
 
 // A list against the one before it (by date): prices up and down, new and removed part numbers.
+// Two prices count as the same when the change is too small to show as 0.1%:
+// files can differ by a cent, or by float noise in an XLSX cell, and listing
+// "$62 → $62 · 0.0%" as a price change only confuses.
+function plSamePrice(a, b) {
+  if (a == null || b == null) return a == b;
+  const d = Math.abs(b - a);
+  return d < 0.005 || (a > 0 && d / a < 0.0005);
+}
+const PL_CHANGES_V = 2;   // bump when the counting rules change, so stored counts are redone
 async function plDiff(id) {
   const lists = plSorted();
   const i = lists.findIndex(m => m.id === id);
@@ -6657,7 +6717,7 @@ async function plDiff(id) {
     else if (x >= a.skus.length || sb < sa) { added.push({ sku: sb, desc: b.descs[y], now: b.prices[y] }); y++; }
     else {
       const p0 = a.prices[x], p1 = b.prices[y];
-      if (p0 != null && p1 != null && p0 !== p1) (p1 > p0 ? up : down).push({ sku: sb, desc: b.descs[y], was: p0, now: p1, pct: p0 ? (p1 - p0) / p0 * 100 : null });
+      if (p0 != null && p1 != null && !plSamePrice(p0, p1)) (p1 > p0 ? up : down).push({ sku: sb, desc: b.descs[y], was: p0, now: p1, pct: p0 ? (p1 - p0) / p0 * 100 : null });
       x++; y++;
     }
   }
@@ -6667,7 +6727,7 @@ async function plDiff(id) {
 async function _plUpdateChanges() {
   if (!_plIdx) return;
   const d = _plIdx.inUse ? await plDiff(_plIdx.inUse) : null;
-  const changes = d ? { id: _plIdx.inUse, prevId: d.prev.id, up: d.up.length, down: d.down.length, added: d.added.length, removed: d.removed.length } : null;
+  const changes = d ? { v: PL_CHANGES_V, id: _plIdx.inUse, prevId: d.prev.id, up: d.up.length, down: d.down.length, added: d.added.length, removed: d.removed.length } : null;
   _plIdx = { ..._plIdx, changes };
   if (_plIdx.lists.length) await _plTx([{ put: _plIdx }]).catch(() => {});
 }
