@@ -71,7 +71,7 @@
 <meta name="build-timestamp" content="2026-05-21T12:00:00Z"/>
 <meta name="build-id" content="fortiauthenticator-bomgen-20260521-180000"/>
 <title>FortiAuthenticator BOM Generator — FabricBOM</title>
-<meta name="description" content="Build a FortiAuthenticator Bill of Materials for FabricBOM. Configure deployment type, user count, and add-on licenses, then add the result to your Project BOM.">
+<meta name="description" content="Build a FortiAuthenticator Bill of Materials for FabricBOM. Configure deployment type, user count, and add-on licenses, then add the result to your BOM.">
 <meta name="robots" content="noindex">
 <style>
 :root{--forti-red:#EE3124;--forti-border:#DDE1E9;--forti-bg:#F2F4F7;--forti-white:#FFFFFF;--forti-text:#2A2F3A;--forti-text-secondary:#6B7589;--forti-text-muted:#9BA5BA;--forti-section-header:#F7F9FC;--forti-input-border:#C8CDD9;--forti-table-head:#EEF1F6;--forti-table-stripe:#F7F9FC;--forti-info-bg:#EEF3FF;--forti-info-border:#B8CBF5;--forti-info-text:#3557A5;--forti-warn-bg:#FFF8EE;--forti-warn-border:#F5D9A0;--forti-warn-text:#8A5800}
@@ -531,7 +531,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
   <!-- §3f Action Buttons -->
   <div class="btn-row">
     <button class="btn-primary" data-fb-role="preview-bom" onclick="generateBOM()">Preview BOM</button>
-    <button class="btn-green" data-fb-role="add-to-project" onclick="addToProjectBOM()">Add to Project BOM</button>
+    <button class="btn-green" data-fb-role="add-to-project" onclick="addToProjectBOM()">Add to BOM</button>
     <button data-fb-role="reset-form" onclick="resetForm()">Reset</button>
     <span id="smsg" class="smsg" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
   </div>
@@ -548,7 +548,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
       </div>
       <div class="card-body" style="padding:0;overflow-x:auto">
         <table id="bom-preview-table" class="bom-table" data-fb-role="preview-table">
-          <caption class="visually-hidden">Preview of the FortiAuthenticator BOM rows that will be added to the Project BOM.</caption>
+          <caption class="visually-hidden">Preview of the FortiAuthenticator BOM rows that will be added to the BOM.</caption>
           <thead><tr>
             <th scope="col">Part Number</th>
             <th scope="col">Description</th>
@@ -583,7 +583,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
 <section id="panel-examples" role="tabpanel" aria-labelledby="tab-examples" data-fb-role="panel" class="tab-panel" hidden>
 
   <div class="callout info" role="note" style="margin-bottom:14px">
-    These examples come directly from the FortiAuthenticator Ordering Guide (FAC-OG-R21-20260519). Adjust quantities as needed, then click <strong>Add Example to Project BOM</strong>. Examples do not affect the Builder form.
+    These examples come directly from the FortiAuthenticator Ordering Guide (FAC-OG-R21-20260519). Adjust quantities as needed, then click <strong>Add Example to BOM</strong>. Examples do not affect the Builder form.
   </div>
 
   <!-- Example 1: Small Office Hardware -->
@@ -597,7 +597,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex1-hw"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex1-hw" onclick="addExampleToProjectBOM('ex1-hw')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex1-hw" onclick="addExampleToProjectBOM('ex1-hw')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex1-hw" onclick="resetExample('ex1-hw')">Reset Example</button>
         <span class="smsg" id="emsg-ex1-hw" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -615,7 +615,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex2-vms"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex2-vms" onclick="addExampleToProjectBOM('ex2-vms')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex2-vms" onclick="addExampleToProjectBOM('ex2-vms')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex2-vms" onclick="resetExample('ex2-vms')">Reset Example</button>
         <span class="smsg" id="emsg-ex2-vms" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -633,7 +633,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex3-cld"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex3-cld" onclick="addExampleToProjectBOM('ex3-cld')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex3-cld" onclick="addExampleToProjectBOM('ex3-cld')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex3-cld" onclick="resetExample('ex3-cld')">Reset Example</button>
         <span class="smsg" id="emsg-ex3-cld" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -651,7 +651,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex1-vms"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex1-vms" onclick="addExampleToProjectBOM('ex1-vms')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex1-vms" onclick="addExampleToProjectBOM('ex1-vms')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex1-vms" onclick="resetExample('ex1-vms')">Reset Example</button>
         <span class="smsg" id="emsg-ex1-vms" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -669,7 +669,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex1-cld"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex1-cld" onclick="addExampleToProjectBOM('ex1-cld')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex1-cld" onclick="addExampleToProjectBOM('ex1-cld')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex1-cld" onclick="resetExample('ex1-cld')">Reset Example</button>
         <span class="smsg" id="emsg-ex1-cld" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -687,7 +687,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex4-vms"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex4-vms" onclick="addExampleToProjectBOM('ex4-vms')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex4-vms" onclick="addExampleToProjectBOM('ex4-vms')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex4-vms" onclick="resetExample('ex4-vms')">Reset Example</button>
         <span class="smsg" id="emsg-ex4-vms" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -705,7 +705,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}
         <tbody id="ex-tbody-ex4-hw"></tbody>
       </table>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="btn-green" data-fb-role="add-example" data-example-id="ex4-hw" onclick="addExampleToProjectBOM('ex4-hw')">Add Example to Project BOM</button>
+        <button class="btn-green" data-fb-role="add-example" data-example-id="ex4-hw" onclick="addExampleToProjectBOM('ex4-hw')">Add Example to BOM</button>
         <button data-fb-role="reset-example" data-example-id="ex4-hw" onclick="resetExample('ex4-hw')">Reset Example</button>
         <span class="smsg" id="emsg-ex4-hw" data-fb-role="status" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
@@ -1229,7 +1229,7 @@ function addToProjectBOM() {
       meta:    _lastMeta
     }, '*');
     const s = document.getElementById('smsg');
-    s.textContent = '✓ Added to Project BOM.';
+    s.textContent = '✓ Added to BOM.';
     s.style.color = '#2E7D32';
   }
   return true;
@@ -1460,7 +1460,7 @@ function addExampleToProjectBOM(exId) {
   if (!hasContent) { emsg.textContent = 'Set at least one quantity above zero.'; emsg.style.color = '#C0392B'; return false; }
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({ type:'FABRICBOM_ADD', product:'FortiAuthenticator', label:`FortiAuthenticator — Example: ${ex.title}`, rows: cartRowsFrom(rows), meta:{ source:'example', exampleId:exId } }, '*');
-    emsg.textContent = '✓ Added to Project BOM.';
+    emsg.textContent = '✓ Added to BOM.';
     emsg.style.color = '#2E7D32';
   }
   return true;

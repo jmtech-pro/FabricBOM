@@ -419,7 +419,7 @@ table.bom-table tbody tr:nth-child(even) td{background:var(--forti-table-stripe)
   <div class="card-body">
     <div class="btn-row">
       <button class="btn-primary" onclick="generateBOM()">Preview BOM</button>
-      <button class="btn-success" onclick="addToProjectBOM()">Add to Project BOM</button>
+      <button class="btn-success" onclick="addToProjectBOM()">Add to BOM</button>
       <button class="btn-secondary" onclick="resetForm()">Reset</button>
       <span id="smsg"></span>
     </div>
@@ -763,7 +763,7 @@ function renderBOM() {
   });
 }
 
-// ── Add to Project BOM ───────────────────────────────────────────────────────
+// ── Add to BOM ───────────────────────────────────────────────────────
 function addToProjectBOM() {
   if (!generateBOM()) return;
   window.parent.postMessage({
@@ -774,7 +774,7 @@ function addToProjectBOM() {
     meta:    _lastMeta,
   }, '*');
   const msg = document.getElementById('smsg');
-  msg.textContent = '✓ Added to Project BOM';
+  msg.textContent = '✓ Added to BOM';
   setTimeout(() => msg.textContent = '', 3000);
 }
 

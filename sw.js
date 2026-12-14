@@ -12,7 +12,7 @@
 // '/' at a domain root, '/a/b/app/' from a nested path. Never hardcoded.
 const SCOPE_DIR = new URL('./', self.location).pathname;
 
-const VERSION = 'v1.0.3.3.8';
+const VERSION = 'v1.0.3.3.34';
 
 // The directory is percent-encoded so it cannot contain the '|' delimiter.
 // That keeps namespaces of nested installs disjoint as string prefixes: a root
@@ -112,8 +112,14 @@ const SHELL = [
 ];
 
 self.addEventListener('install', event => {
+  // cache: 'reload' goes past the browser's own HTTP cache. Without it, a page
+  // the browser fetched minutes ago (GitHub Pages lets it keep one for up to
+  // 10 minutes) lands in the new version's cache and is served until the next
+  // release, so an update could show an old page next to a new one.
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then(cache => cache.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -144,17 +150,21 @@ function isOwnAsset(url) {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
-  if (!isOwnAsset(new URL(request.url))) return; // fall through to the network
+  const url = new URL(request.url);
+  if (!isOwnAsset(url)) return; // fall through to the network
+  const hasSearch = !!url.search;
 
   event.respondWith(
     // Match against OUR cache by name. caches.match() on the global consults
     // every cache on the ORIGIN and answers from the first one holding the URL,
     // which may well be another app's copy.
     caches.open(CACHE).then(cache =>
-      cache.match(request).then(cached => {
+      // A query string (Search price list's ?q=…) is read by the page itself,
+      // so serve the cached page for it and don't cache one copy per query.
+      cache.match(request, hasSearch ? { ignoreSearch: true } : undefined).then(cached => {
         if (cached) return cached;
         return fetch(request).then(response => {
-          if (response && response.status === 200 && response.type === 'basic') {
+          if (!hasSearch && response && response.status === 200 && response.type === 'basic') {
             cache.put(request, response.clone());
           }
           return response;

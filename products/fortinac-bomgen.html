@@ -341,7 +341,7 @@
       <div class="form-group">
         <label>FortiCare / License Term</label>
         <input type="hidden" id="f-term" value="DD">
-        <div style="font-size:11px;color:var(--forti-text-secondary);padding:6px 9px;background:var(--forti-section-header);border:1px solid var(--forti-input-border);border-radius:3px;">Term is set on the <strong>Project BOM</strong> (1 yr / 3 yr / 5 yr). SKUs emit <code>-DD</code> co-term by default.</div>
+        <div style="font-size:11px;color:var(--forti-text-secondary);padding:6px 9px;background:var(--forti-section-header);border:1px solid var(--forti-input-border);border-radius:3px;">Term is set on the <strong>BOM</strong> (1 yr / 3 yr / 5 yr). SKUs emit <code>-DD</code> co-term by default.</div>
       </div>
     </div>
 
@@ -424,7 +424,7 @@
     </button>
     <button class="btn btn-primary" onclick="addToProjectBOM()" style="background:#2E7D32;border-color:#2E7D32;">
       <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1v8M3.5 6l3 3 3-3" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Add to Project BOM
+      Add to BOM
     </button>
     <button class="btn btn-secondary" onclick="resetForm()">
       <svg viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5a5 5 0 1 0 1.2-3.2L1.5 2v3h3" stroke="#6B7589" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -605,7 +605,7 @@ function addToProjectBOM() {
   if (!generateBOM()) return;
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({ type:'FORTIBOM_ADD', product:'FortiNAC', label:_lastLabel, rows:_lastRows, meta:_lastMeta }, '*');
-    document.getElementById('status-msg').textContent = '✓ Added to Project BOM.';
+    document.getElementById('status-msg').textContent = '✓ Added to BOM.';
     document.getElementById('status-msg').style.color = '#2E7D32';
   }
 }
@@ -623,7 +623,7 @@ function generateBOM() {
   const licType    = document.getElementById('f-lic-type').value;
   const licTier    = document.getElementById('f-lic-tier').value;
   const endpoints  = parseInt(document.getElementById('f-endpoints').value, 10) || 0;
-  const termMonths = 0; // Term controlled at Project BOM level — SKUs always emit -DD
+  const termMonths = 0; // Term controlled at BOM level — SKUs always emit -DD
   const rmaChecks  = [...document.querySelectorAll('input[name="rma"]:checked')].map(e => e.value);
   const incPS      = document.getElementById('f-ps').checked;
   const psDays     = parseInt(document.getElementById('f-ps-days').value, 10) || 1;

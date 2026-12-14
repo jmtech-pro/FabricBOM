@@ -438,7 +438,7 @@
       <span class="ni-label">Editing Items</span>
     </a>
     <a class="ni" href="#group-headers" onclick="closeSidebar()">
-      <span class="ni-label">Group Headers</span>
+      <span class="ni-label">Sections</span>
     </a>
     <a class="ni" href="#editing-project-info" onclick="closeSidebar()">
       <span class="ni-label">Project Information</span>
@@ -447,7 +447,7 @@
       <span class="ni-label">Saving a BOM</span>
     </a>
     <a class="ni" href="#opening" onclick="closeSidebar()">
-      <span class="ni-label">Opening Saved Projects</span>
+      <span class="ni-label">Opening Saved BOMs</span>
     </a>
     <a class="ni" href="#restoring" onclick="closeSidebar()">
       <span class="ni-label">Restoring a Version</span>
@@ -492,29 +492,31 @@
             <rect x="1" y="4" width="14" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
             <path d="M8 7v2M7 8h2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
-          <h2>Adding a Product to a Project BOM</h2>
+          <h2>Adding a Product to a BOM</h2>
         </div>
         <div class="lcb">
 
           <details class="qa">
             <summary>How do I start a brand new BOM?</summary>
             <div class="qa-body">
-              <p>Click <strong>New BOM</strong> at the top of the left sidebar. If the current BOM has anything in it, you'll be asked to confirm first — it clears every product group and resets the Project Information fields (SE name, default term, and any boilerplate scope notes come back from your Settings defaults).</p>
-              <p>This does not touch anything in <strong>Saved Projects</strong>, so save the current build from <strong>File ▸ Save Project</strong> first if you want to come back to it later.</p>
+              <p>Click <strong>New BOM</strong> at the top of the left sidebar. If the current BOM has anything in it, you'll be asked to confirm first — it clears every product and resets the Project Information fields (SE name, default term, and any boilerplate scope notes come back from your Settings defaults).</p>
+              <p>This does not touch anything in <strong>Saved BOMs</strong>, so click <strong>Save</strong> in the BOM toolbar first if you want to come back to it later.</p>
             </div>
           </details>
 
           <details class="qa" open>
-            <summary>How do I add a new SKU or part number to my Project BOM?</summary>
+            <summary>How do I add a new SKU or part number to my BOM?</summary>
             <div class="qa-body">
-              <p>There are a few ways to add a new SKU (Stock Keeping Unit) or part number to your Project BOM:</p>
+              <p><strong>Quickest, with a price list loaded:</strong> type part of a part number or description in the search box at the top of the left sidebar (or press <kbd>/</kbd>). Matching part numbers appear under the menu with their price; tap <strong>+</strong> to add one, or tap the result to see its card with every term's price and <strong>Add to BOM</strong>. These go into an <em>Added from search</em> block at the very end of the BOM, and the BOM scrolls to the new line and highlights it. The same <strong>+</strong> and card are on every row of <strong>Search price list</strong>.</p>
+              <p>Or click the red <strong>Add</strong> button just below <em>Project Information</em>. It offers three choices:</p>
               <ul>
-                <li><strong>The "Add Item" Button:</strong> Under the <em>Project Information</em> section, there is a red <strong>Add Item</strong> dropdown menu. Clicking this will give you options to append a new product line or group directly to your current build.</li>
-                <li><strong>Product Categories:</strong> In the left-hand sidebar, products are categorized by solution (e.g., <em>Network Security</em>, <em>Cloud Security</em>, <em>Network Access</em>). Clicking on a specific product family like <strong>FortiGate (FGT)</strong> or <strong>FortiSwitch (FSW)</strong> will allow you to browse and select specific SKUs to add to your BOM.</li>
-                <li><strong>Search &amp; Custom Entry:</strong> If you know the exact part number (like <code>FG-401G</code> or <code>FC-10-348GF</code>), you can use the <strong>Filter products…</strong> search bar at the top left, or scroll down to the <strong>CATALOG SEARCH</strong> section and click <strong>Search &amp; Custom Entry</strong> to manually look up and add the SKU.</li>
+                <li><strong>Add part numbers</strong> — for SKUs you already know. With a price list loaded (in <strong>Settings</strong>), it opens on a search box: type part of a part number or a description, such as <code>60F UTP</code> or <code>FortiSwitch 148F</code>, and tap <strong>+ Add</strong> on each result you want. Tapping it again adds one more. Subscriptions and bundles show their 1, 3 and 5-year prices side by side, with your project's license term highlighted. To bring in a list from an email or a spreadsheet, use <strong>or paste a list</strong> beside the search box: one part number per line, with an optional quantity (<code>FS-148F 4</code>, <code>FS-148F, 4</code> and <code>4x FS-148F</code> all work). Part numbers in the price list are filled in for you, the same part listed twice becomes one line, and anything the price list doesn't have is listed with <strong>Add anyway</strong> so you can type its description. Searches understand <code>OR</code>, <code>NOT</code> and <code>"quoted phrases"</code>, and the family / type filters narrow the list. Without a price list, or for anything not in it, use <strong>Enter a part number manually</strong> and type the part number, description and quantity. Everything you add collects in <strong>Your list</strong> below the search, one line per part number: set the quantity with <strong>−</strong> / <strong>+</strong>, pick the type (Required, Optional…), and tap <strong>More</strong> for the description, notes, and whether to keep the part number's own term (<strong>As-Is</strong>) instead of the project's. Give the lines a <strong>Heading in the BOM</strong> if you like, then tap <strong>Add N to BOM</strong>. Subscription SKUs are added with <code>-DD</code>, so the project's license term is applied for you. A part number the price list only sells in one term (some services are 1-year only) keeps its own suffix and says <em>1 year only</em>; in the BOM it stays as it is whatever term you pick. A line that keeps its own term says so under its description, with a <strong>Use … term</strong> link to make it follow the project term.</li>
+                <li><strong>Configure a product…</strong> — opens the product list (on a phone it's behind the ☰ button) so you can pick a product such as <strong>FortiGate (FGT)</strong> or <strong>FortiSwitch (FSW)</strong> and build it step by step.</li>
+                <li><strong>Add section</strong> — a divider for the BOM; see <em>Sections</em> below.</li>
               </ul>
+              <p><strong>Add part numbers</strong> is also in the sidebar, under <strong>PART NUMBERS</strong>.</p>
               <a class="media-thumb" href="javascript:void(0)" onclick="openLightbox('screenshots/fabricbom-docs-adding_sku.gif')" aria-label="View full-size walkthrough">
-                <img src="screenshots/fabricbom-docs-adding_sku.gif" alt="Walkthrough: adding a SKU to a Project BOM" loading="lazy">
+                <img src="screenshots/fabricbom-docs-adding_sku.gif" alt="Walkthrough: adding a SKU to a BOM" loading="lazy">
               </a>
               <div class="media-caption">
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="5" stroke="currentColor" stroke-width="1"/><path d="M5.5 3.5v3M5.5 8v.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
@@ -533,20 +535,20 @@
             <path d="M9.5 2.5l4 4L5 15H1v-4L9.5 2.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
             <path d="M7.5 4.5l4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
-          <h2>Editing Items on a Project BOM</h2>
+          <h2>Editing Items on a BOM</h2>
         </div>
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I edit an existing item on a Project BOM?</summary>
+            <summary>How do I edit an existing item on a BOM?</summary>
             <div class="qa-body">
               <p>This is only applicable if the BOM is <strong>not</strong> in Read-Only mode. You can make changes directly within the table for that specific product block:</p>
               <ul>
                 <li><strong>Change Quantity:</strong> Click directly into the number box in the <strong>QTY</strong> column to adjust the unit count.</li>
                 <li><strong>Change Item Type:</strong> Click the dropdown in the <strong>TYPE</strong> column (showing options like <em>REQUIRED</em>, <em>OPTIONAL</em>, or <em>EXCLUDED</em>) to change how the item is factored into your project.</li>
                 <li><strong>Update Notes:</strong> Click the text field in the <strong>NOTES</strong> column to add, modify, or delete custom details.</li>
-                <li><strong>Edit the Item Header:</strong> To rename the title of a product block, click the small <strong>pencil icon</strong> located at the top-right corner of that block.</li>
-                <li><strong>Remove an Item:</strong> To delete a block entirely, click the <strong>✕</strong> button next to the pencil icon.</li>
+                <li><strong>Rename a product:</strong> Click its title at the top of the block and type, or use the <strong>pencil icon</strong> at the top-right of the block to edit its line items.</li>
+                <li><strong>Remove a product:</strong> To delete a block entirely, click the <strong>✕</strong> button next to the pencil icon.</li>
               </ul>
             </div>
           </details>
@@ -555,7 +557,7 @@
             <summary>How do I reorder the line items inside a product block?</summary>
             <div class="qa-body">
               <p>Each row in the table has a <strong>grip handle</strong> in the left-most column. Drag it up or down to move that line item — this works with a mouse and by touch on a phone or tablet. You can also click the handle and use the <kbd>↑</kbd> and <kbd>↓</kbd> arrow keys.</p>
-              <p>Section header rows move the same way, and dragging a SKU past one changes which section it belongs to.</p>
+              <p>Sub-heading rows inside a block move the same way, and dragging a SKU past one changes which sub-heading it sits under.</p>
               <p>Reordering works <em>within</em> a product block. To move a line item into a different block, open that block's <strong>pencil</strong> (Edit) icon and add it there.</p>
             </div>
           </details>
@@ -563,18 +565,18 @@
           <details class="qa">
             <summary>Can I copy an item and paste it somewhere else in the BOM?</summary>
             <div class="qa-body">
-              <p>Yes. Every product block has a <strong>copy icon</strong> (two overlapping pages) next to its pencil and ✕ buttons, and every group header has one too — copying a header takes the whole section, including all of the blocks underneath it.</p>
-              <p>Once something is copied, a <strong>Paste</strong> button appears next to <strong>Add Item</strong> showing what's on the clipboard. Use it to:</p>
+              <p>Yes. Every product block has a <strong>copy icon</strong> (two overlapping pages) next to its pencil and ✕ buttons, and every section has one too — copying a section takes all of the products underneath it.</p>
+              <p>Once something is copied, a <strong>Paste</strong> button appears next to <strong>Add</strong> showing what's on the clipboard. Use it to:</p>
               <ul>
-                <li><strong>Paste at the end of the BOM</strong> — click the Paste button in the toolbar, choose <em>Paste</em> from the <strong>Add Item</strong> menu, or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>.</li>
-                <li><strong>Paste into a specific section</strong> — click the clipboard icon that appears on that group header.</li>
+                <li><strong>Paste at the end of the BOM</strong> — click the Paste button in the toolbar, choose <em>Paste</em> from the <strong>Add</strong> menu, or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>.</li>
+                <li><strong>Paste into a specific section</strong> — click the clipboard icon that appears on that section.</li>
               </ul>
               <p>The pasted copy is fully independent, so editing it won't change the original. The clipboard holds one item at a time, survives a page reload, and is shared with other FabricBOM tabs in the same browser — which makes it a quick way to move a product block from one project into another. Click the <strong>×</strong> on the Paste button to clear it.</p>
             </div>
           </details>
 
           <a class="media-thumb" href="javascript:void(0)" onclick="openLightbox('screenshots/fabricbom-docs-editing_bom_items.gif')" aria-label="View full-size walkthrough">
-            <img src="screenshots/fabricbom-docs-editing_bom_items.gif" alt="Walkthrough: editing items on a Project BOM" loading="lazy">
+            <img src="screenshots/fabricbom-docs-editing_bom_items.gif" alt="Walkthrough: editing items on a BOM" loading="lazy">
           </a>
 
         </div>
@@ -586,21 +588,22 @@
           <svg class="lch-icon" viewBox="0 0 16 16" fill="none">
             <path d="M1 4h14M1 8h10M1 12h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
-          <h2>Adding and Working with Group Headers</h2>
+          <h2>Sections</h2>
         </div>
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I add a header to my Project BOM?</summary>
+            <summary>How do I add a section to my BOM?</summary>
             <div class="qa-body">
-              <p>To add a custom section header, navigate to your active Project BOM. Just below the Project Information section at the top of your workspace, click the red <strong>Add Item</strong> dropdown menu (or <strong>Add SKU</strong>) and select the option to <strong>Add Header</strong>.</p>
+              <p>A section is a divider in the BOM, such as a site, a phase, or an option. Click the red <strong>Add</strong> button below Project Information and choose <strong>Add section</strong>, then give it a name and an optional note. The new section goes at the bottom of the BOM; drag products below it — everything below a section belongs to it until the next one.</p>
+              <p>Sections are different from <em>sub-headings</em>, which sit inside one product block (for example "Hardware + Enterprise Bundle") and are added with <strong>Add sub-heading</strong> when you add or edit part numbers.</p>
             </div>
           </details>
 
           <details class="qa">
-            <summary>Why should I use headers in my build?</summary>
+            <summary>Why should I use sections?</summary>
             <div class="qa-body">
-              <p>Headers are an excellent way to keep your Bill of Materials clean and organized, especially for larger or more complex projects. You can use them to logically group products by:</p>
+              <p>Sections keep a Bill of Materials organized, especially for larger or more complex projects. Use them to group products by:</p>
               <ul>
                 <li><strong>Physical location</strong> — e.g., "HQ Data Center," "Branch Offices"</li>
                 <li><strong>Solution category</strong> — e.g., "Core Networking," "Endpoint Security"</li>
@@ -610,23 +613,23 @@
           </details>
 
           <details class="qa">
-            <summary>How do I customize the text of a new header?</summary>
+            <summary>How do I rename a section?</summary>
             <div class="qa-body">
-              <p>Once a header block is added to your project workspace, click directly on the default text or use the <strong>Edit</strong> (pencil) icon on that block to rename it to whatever fits your organizational needs.</p>
+              <p>Click its name and type, or use the <strong>pencil</strong> icon on the section to change its name, note, or whether it shows a price total.</p>
             </div>
           </details>
 
           <details class="qa">
-            <summary>Can I reorganize my BOM using these headers?</summary>
+            <summary>Can I reorganize my BOM using sections?</summary>
             <div class="qa-body">
-              <p>Absolutely. FabricBOM is designed to be flexible. You can drag and drop your configured product blocks to move them beneath your newly created headers, allowing you to structure your final export exactly how you want to present it.</p>
+              <p>Absolutely. FabricBOM is designed to be flexible. You can drag product blocks beneath any section — or drag a whole section, which brings its products along — allowing you to structure your final export exactly how you want to present it.</p>
             </div>
           </details>
 
           <details class="qa">
-            <summary>How do I delete a header I no longer need?</summary>
+            <summary>How do I remove a section I no longer need?</summary>
             <div class="qa-body">
-              <p>Just like any other item on your BOM, look for the <strong>✕</strong> (remove) button located on the right side of the header block. Clicking this will remove the header from your project layout.</p>
+              <p>Click the <strong>✕</strong> on the right of the section. Only the divider is removed — the products under it stay in the BOM.</p>
             </div>
           </details>
 
@@ -645,10 +648,10 @@
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I edit the Project Information on a Project BOM?</summary>
+            <summary>How do I edit the Project Information on a BOM?</summary>
             <div class="qa-body">
               <ol>
-                <li><strong>Locate the Project Information Section:</strong> Look at the white box at the top of your main working area, just above the "Add Item" button. This section displays details like your project name, Engineer, Date, and Term.</li>
+                <li><strong>Locate the Project Information Section:</strong> Look at the white box at the top of your main working area, just above the "Add" button. This section displays details like your project name, Engineer, Date, and Term.</li>
                 <li><strong>Click the Edit Button:</strong> In the top-right corner of that white box, click the <strong>Edit</strong> button (which features a small pencil icon).</li>
               </ol>
               <p>Clicking this will allow you to modify those top-level project details.</p>
@@ -666,18 +669,16 @@
             <rect x="4" y="1" width="6" height="5" rx=".5" stroke="currentColor" stroke-width="1.1"/>
             <rect x="3" y="9" width="10" height="6" rx=".5" stroke="currentColor" stroke-width="1.1"/>
           </svg>
-          <h2>Saving a Project BOM</h2>
+          <h2>Saving a BOM</h2>
         </div>
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I save my current Project BOM?</summary>
+            <summary>How do I save my current BOM?</summary>
             <div class="qa-body">
-              <ol>
-                <li><strong>Locate the File Menu:</strong> On the right side of the screen, just above your first list of items (and right next to the <strong>Share</strong> button), you will see a button labeled <strong>File</strong>.</li>
-                <li><strong>Save the Project:</strong> Click the <strong>File</strong> dropdown menu and select <strong>Save</strong> or <strong>Save As…</strong> to store your current build.</li>
-              </ol>
-              <p>Once your project is saved, you can easily retrieve it later by clicking on <strong>Saved Projects</strong> in the top-left sidebar menu.</p>
+              <p>Click <strong>Save</strong> in the toolbar just above your first list of items (it's also under <strong>File ▸ Save Project</strong>). If the project doesn't have a Customer / Opportunity name yet, you'll be asked for one — saves are grouped by that name, and each save of the same name is kept as a version.</p>
+              <p>The button shows whether you're up to date: <strong>Save</strong> with an orange dot means there are unsaved changes; a green <strong>Saved</strong> means the BOM matches its last save.</p>
+              <p>Once your project is saved, you can easily retrieve it later by clicking on <strong>Saved BOMs</strong> in the top-left sidebar menu.</p>
             </div>
           </details>
 
@@ -690,16 +691,16 @@
           <svg class="lch-icon" viewBox="0 0 16 16" fill="none">
             <path d="M1 4.5A1.5 1.5 0 0 1 2.5 3h3.086a1 1 0 0 1 .707.293L7.5 4.5H13.5A1.5 1.5 0 0 1 15 6v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12V4.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
           </svg>
-          <h2>Opening Previously Saved Projects</h2>
+          <h2>Opening Saved BOMs</h2>
         </div>
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I open a previously saved Project BOM?</summary>
+            <summary>How do I open a previously saved BOM?</summary>
             <div class="qa-body">
               <ol>
                 <li><strong>Locate the Left Sidebar:</strong> Look at the dark grey menu panel on the far left.</li>
-                <li><strong>Click on "Saved Projects":</strong> Under the top <strong>PROJECT</strong> heading, click on <strong>Saved Projects</strong>.</li>
+                <li><strong>Click on "Saved BOMs":</strong> Near the top of the sidebar, click <strong>Saved BOMs</strong>.</li>
               </ol>
               <p>Clicking this will take you to a screen where you can view, select, and load any of your previously saved builds.</p>
             </div>
@@ -721,11 +722,11 @@
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I restore a previous version of a Project BOM?</summary>
+            <summary>How do I restore a previous version of a BOM?</summary>
             <div class="qa-body">
               <p>FabricBOM retains a history of your previous saves, allowing you to easily recover an older version if an accidental overwrite occurs.</p>
               <ol>
-                <li>Navigate to the <strong>Saved Projects</strong> menu in the left-hand sidebar.</li>
+                <li>Navigate to the <strong>Saved BOMs</strong> menu in the left-hand sidebar.</li>
                 <li>Locate the project you need to restore in the main viewing area.</li>
                 <li>Beneath the project details, click the toggle labeled <strong>▼ [X] prior save(s)</strong> to expand the version history for that specific build.</li>
                 <li>Locate the desired previous save by reviewing the date and time stamps.</li>
@@ -761,14 +762,14 @@
           <details class="qa" open>
             <summary>Where do I go to upload my pricing file?</summary>
             <div class="qa-body">
-              <p>Navigate to the <strong>Saved Projects</strong> menu located in the left-hand sidebar. Scroll down just below your list of saved projects, and you will find the <strong>SAVED PRICING</strong> section.</p>
+              <p>Until a price list is loaded, there's an <strong>Upload price list</strong> button on the welcome screen, on an empty BOM, under the BOM's total, and in the notifications bell at the top right. In the sidebar, <strong>Part numbers &amp; pricing</strong> shows <strong>Add a price list</strong> until one is loaded, and <strong>Price list</strong> afterwards, which opens the <strong>Pricing</strong> section of <strong>Settings</strong>, where you add newer (or older) price lists and delete ones you no longer need.</p>
             </div>
           </details>
 
           <details class="qa" open>
             <summary>How do I upload the pricing file?</summary>
             <div class="qa-body">
-              <p>Inside the <strong>SAVED PRICING</strong> section, there is a designated upload area (a dashed box with a "+" icon). You can either drag and drop your file directly into this box, or click anywhere inside the box to browse your computer and select your file.</p>
+              <p>Tap <strong>Upload price list</strong> and pick the file, or drag and drop the file onto the <strong>Add a price list</strong> box (on a computer). In <strong>Settings ▸ Pricing</strong> there is also an upload area (<strong>+ Add a price list</strong> once you have one) that works the same way. You can pick or drop several files at once.</p>
             </div>
           </details>
 
@@ -782,7 +783,13 @@
           <details class="qa" open>
             <summary>What happens after I upload the file?</summary>
             <div class="qa-body">
-              <p>FabricBOM will automatically read the file to determine the name and effective date of the price list. Once successfully uploaded, the system will begin applying those specific prices to the items in your Project BOMs.</p>
+              <p>FabricBOM will automatically read the file to determine the name and effective date of the price list. Once successfully uploaded, the system will begin applying those specific prices to the items in your BOMs.</p>
+              <p>It also checks every line of the BOM against the price list, again whenever you change a part number or the license term:</p>
+              <ul>
+                <li><strong>Terms</strong> — a subscription only moves to a term the price list actually has. A part number sold as 1-year only stays <code>-12</code> whatever term you pick, and one that has no version in the chosen term uses the nearest term it does have, with a note under it saying so.</li>
+                <li><strong>Descriptions</strong> — each line shows the price list's description for its part number. Your own text isn't lost: turn off <strong>Settings ▸ Currency &amp; Pricing ▸ Use price list descriptions</strong> to see it again.</li>
+                <li><strong>Unknown part numbers</strong> — a line the price list doesn't have is marked <em>Attention</em>, and the bell at the top right says how many there are; <strong>Show it</strong> takes you to the first one.</li>
+              </ul>
               <a class="media-thumb" href="javascript:void(0)" onclick="openLightbox('screenshots/fabricbom-docs-saving_pricing.gif')" aria-label="View full-size walkthrough">
                 <img src="screenshots/fabricbom-docs-saving_pricing.gif" alt="Walkthrough: uploading and saving a pricing file" loading="lazy">
               </a>
@@ -790,6 +797,91 @@
                 <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="5" stroke="currentColor" stroke-width="1"/><path d="M5.5 3.5v3M5.5 8v.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
                 Click to view full size
               </div>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>Can I keep more than one price list?</summary>
+            <div class="qa-body">
+              <p>Yes. Each price list you upload is kept, and FabricBOM always uses the <strong>newest</strong> one for the BOM, Search price list and Pricing &amp; Quotes. "Newest" goes by the effective date in the file, or in the file name, or failing both the day you uploaded it. Uploading an older list adds it to your price history without changing the one in use.</p>
+              <ul>
+                <li><strong>Earlier price lists</strong> keep only the part number, price and description, so they take little space. They're listed under the one in use in <strong>Settings ▸ Pricing</strong>, each with a <strong>Delete</strong> button.</li>
+                <li>Uploading the <strong>same list again</strong> replaces it rather than adding a copy.</li>
+                <li>If a new file looks like a <strong>different region or currency</strong> (a different name after the "|", few part numbers in common, or prices far apart), FabricBOM asks first. Choosing OK replaces all your price lists with it, so prices in different currencies are never compared.</li>
+                <li>Deleting the list in use switches to the next newest. Only part numbers, prices and descriptions were kept for that one, so a note asks you to upload its file again if you need the other columns.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How do I find the subscriptions and support for a model?</summary>
+            <div class="qa-body">
+              <p>Open the card for the hardware (FG-401G, say) or any of its subscriptions, from search or by clicking the part number in your BOM, and expand <strong>Goes with FortiGate-401G</strong>. It lists everything in your price list for that model:</p>
+              <ul>
+                <li><strong>Hardware</strong>, including region versions such as FAP-431F-A and FAP-431F-E</li>
+                <li><strong>Hardware bundles</strong></li>
+                <li><strong>Subscriptions</strong>, priciest first, such as Enterprise and NGFW services, single FortiGuard services, and cloud services</li>
+                <li><strong>FortiCare &amp; RMA</strong>, and any one-time services</li>
+              </ul>
+              <p>Prices are for the project's term. <strong>+</strong> adds a part number and keeps the card open, so you can add several; open one to see its own card.</p>
+              <p>Where it goes depends on where you opened the card. From the BOM, it goes right under the line you clicked, in the same product, at that line's quantity: two FG-401G get two Enterprise AI Service. If that product already has the part number, its quantity goes up instead. From search, it goes into <em>Added from search</em> at the end of the BOM. On a phone, tap the line in the BOM, then <strong>Details</strong>.</p>
+              <p>FabricBOM works this out from the price list itself: each subscription's description starts with the model's name, so it doesn't need updating when Fortinet adds a model. Accessories such as power supplies aren't listed, because the price list doesn't tie them to one model.</p>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How do I see how a part number's price changed?</summary>
+            <div class="qa-body">
+              <p>Open its card from Search price list or the sidebar search. With two or more price lists loaded, a line under the descriptions shows the change since the previous list, such as <em>▲ 4.0% since the Mar 2, 2026 list</em>. Tap it, or open <strong>All details</strong>, for the price history chart:</p>
+              <ul>
+                <li>One point per price list. Hover or tap a point for its price and the percentage change from then to today; on a keyboard, the arrow keys move between points.</li>
+                <li>The line is smoothed, but it never goes above or below the real prices.</li>
+                <li>A dashed <em>New</em> marker shows where the part number first appeared. That means first among the price lists you've loaded, so add older lists to look further back.</li>
+                <li>For a subscription, tap 1 yr, 3 yr or 5 yr above the chart to see that term.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How much has my whole BOM's price gone up?</summary>
+            <div class="qa-body">
+              <p>Click or tap the <strong>Project total</strong> at the bottom of the BOM. Like a part number's card, it stays out of sight until you ask, so nothing on the BOM shows a price rise to someone looking over your shoulder. With two or more price lists loaded, you get the BOM's price history:</p>
+              <ul>
+                <li>A chart with the BOM's list price in each price list you've loaded. Hover or tap a point for that list's total and the change from then to today.</li>
+                <li>It compares like for like: each list's total counts only the part numbers priced in <em>all</em> of your lists, so a model that's new this year doesn't show up as a price rise. Anything left out is listed under <strong>Not counted</strong> with the reason, such as <em>New in the Mar 2, 2026 list</em>, so the figure can be a little under the Project total.</li>
+                <li><strong>Biggest changes</strong> lists the part numbers that moved the total most, in dollars, with the price then and now. Tap one to open its card and its own price history.</li>
+              </ul>
+              <p>It counts lines the way the Project total does: the BOM's term, optional lines in, excluded lines out. It's always list price, before any partner discount.</p>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How do I see everything that changed in a new price list?</summary>
+            <div class="qa-body">
+              <p>After you add a newer price list, the bell shows <strong>What changed in the … price list</strong> with the counts, and <strong>Settings ▸ Pricing</strong> has a <strong>What changed since …</strong> button. Both open a list with four tabs: <strong>Prices up</strong> (largest change first), <strong>Prices down</strong>, <strong>New</strong> and <strong>Removed</strong>. Type in the box to filter, and tap a part number to open its card. A price that moved by less than 0.1% (a cent or so) counts as unchanged.</p>
+              <p>If a BOM line's part number was dropped from the newest list, the line says so, for example <em>Removed in the Nov 2, 2026 price list · last price $1,295.00</em>.</p>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>Why does FabricBOM say my price list is over 90 days old?</summary>
+            <div class="qa-body">
+              <p>Fortinet publishes new price lists regularly. Once the list in use took effect more than 90 days ago, the bell and <strong>Settings ▸ Pricing</strong> suggest getting a newer one, and the sidebar marks it <em>90+ days old</em>. Upload the new list and the notice goes away; <strong>Remind me next week</strong> hides it for seven days.</p>
+            </div>
+          </details>
+
+          <details class="qa" open>
+            <summary>How do I apply partner discounts and export a quote to Salesforce?</summary>
+            <div class="qa-body">
+              <p>Open <strong>Pricing &amp; Quotes</strong> under <strong>Part numbers &amp; pricing</strong>. Three choices at the top set up the quote, and it updates as soon as you change any of them:</p>
+              <ul>
+                <li><strong>BOM</strong>: the current BOM (picked for you) or a saved one.</li>
+                <li><strong>Section</strong>: the whole BOM, or one section such as a phase or a site. This only shows when the BOM has sections.</li>
+                <li><strong>Partner type</strong>: whose discount rates to use. FabricBOM remembers your pick. A partner type with no rates says <em>no rates yet</em>. Picking one explains what's missing and offers to import your rate CSV or enter the rates.</li>
+              </ul>
+              <p>Each line shows its list price, discount and net price, grouped like the BOM. The bar at the bottom shows the list total, the discount in dollars and percent, and the net total. To give one line a different discount, type it in the line's <strong>Discount</strong> box (on a phone, tap the line). A typed discount is shaded, and its ↺ button puts the partner type's rate back.</p>
+              <p><strong>Export to SFDC</strong> asks for the region (AMER, EMEA or APAC) and downloads a CSV for Salesforce CPQ. A line with no discount exports at list price (a 0% Disti Discount), and the export menu says how many lines that is.</p>
+              <p>Discounts come from a <strong>discount rate matrix</strong>, under <strong>Discount rate matrix</strong> at the bottom: a discount % for each price list category, per partner type. Until you have one, the quote stays at list price. Import your <code>partner_rate_matrix.csv</code> (or drop it on the panel), type rates in, or add columns for extra partner types and named customers. If the partner type you picked is missing a rate the quote needs, a note above the quote says which category, and <strong>Enter rates</strong> takes you to it.</p>
             </div>
           </details>
 
@@ -809,9 +901,9 @@
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I mark my Project BOM as Read-Only?</summary>
+            <summary>How do I mark my BOM as Read-Only?</summary>
             <div class="qa-body">
-              <p>In the white Project Information box at the top of your workspace, locate the small checkbox labeled <strong>RO</strong> (next to the Save button). Click the checkbox to toggle Read-Only mode on.</p>
+              <p>In the white Project Information box at the top of your workspace, locate the checkbox with the padlock labeled <strong>Read-only</strong> (on a phone it shows just the padlock). Click the checkbox to toggle Read-Only mode on.</p>
             </div>
           </details>
 
@@ -825,7 +917,7 @@
           <details class="qa" open>
             <summary>Will I be prompted to enter a password when making a BOM Read-Only?</summary>
             <div class="qa-body">
-              <p>Yes. When you check the <strong>RO</strong> box, a prompt will appear asking if you would like to require a password to unlock the BOM. You can choose to generate a password or proceed without one by clicking <strong>No, read-only only</strong>.</p>
+              <p>Yes. When you check the <strong>Read-only</strong> box, a prompt will appear asking if you would like to require a password to unlock the BOM. You can choose to generate a password or proceed without one by clicking <strong>No, read-only only</strong>.</p>
             </div>
           </details>
 
@@ -855,16 +947,30 @@
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I export my current Project BOM?</summary>
+            <summary>How do I export my current BOM?</summary>
             <div class="qa-body">
-              <p>You can export your current build directly from your workspace. Look at the menu panel on the far right side of your screen. Under the <strong>FILE</strong> heading, click the <strong>Export FabricBOM</strong> button. This will download a copy of your project file to your computer.</p>
+              <p>Click <strong>Export</strong> in the BOM toolbar:</p>
+              <ul>
+                <li><strong>Excel (.xlsx)</strong> — project details plus a line-item table you can sort and filter, with list prices and totals when a price list is loaded. Best for sending to a customer.</li>
+                <li><strong>CSV (.csv)</strong> — the same line items as a plain CSV, for importing into other tools.</li>
+                <li><strong>Print / Save as PDF</strong> — a printer-friendly layout of the whole BOM.</li>
+                <li><strong>Copy share link</strong> — a link that opens this BOM in FabricBOM; paste it into email, Teams, or Slack.</li>
+                <li><strong>Copy to clipboard</strong> — the line items as a table for Excel, CSV, or Markdown.</li>
+              </ul>
+              <p>To keep a copy of the full project that you can reopen in FabricBOM later, use <strong>File ▸ Download .fbom file</strong>.</p>
             </div>
           </details>
 
           <details class="qa" open>
-            <summary>How do I import a previously exported Project BOM?</summary>
+            <summary>How do I import a previously exported BOM?</summary>
             <div class="qa-body">
-              <p>To load an external BOM file into the tool, navigate to the menu panel on the far right side of your screen. Under the <strong>FILE</strong> heading, click the <strong>Import FabricBOM</strong> button. This will prompt you to browse your computer and select the FabricBOM file you wish to upload and open.</p>
+              <p>Click <strong>File ▸ Open file</strong> in the BOM toolbar (or <strong>Open file</strong> on the start screen), then pick or drop the file. FabricBOM opens three kinds of file:</p>
+              <ul>
+                <li><strong>.fbom</strong> — the full project.</li>
+                <li><strong>Excel (.xlsx) exported from FabricBOM</strong> — if you haven't changed it, the project comes back exactly. If you edited it in Excel (quantities, added or deleted rows, types, project details), your edits are kept. Leave the hidden <em>FabricBOM data</em> sheet in place — it's what lets the file reopen as a full project.</li>
+                <li><strong>CSV</strong> — read row by row. Because a CSV has no Project Information, it replaces only the BOM's line items and keeps your current project details. Any spreadsheet with a <em>Part Number</em> (or <em>SKU</em>) column works, so you can also bring in a parts list from somewhere else.</li>
+              </ul>
+              <p>Opening a file replaces the current BOM, so save it first if you want to keep it.</p>
             </div>
           </details>
 
@@ -885,12 +991,12 @@
         <div class="lcb">
 
           <details class="qa" open>
-            <summary>How do I print my Project BOM?</summary>
+            <summary>How do I print my BOM?</summary>
             <div class="qa-body">
               <p>Because FabricBOM is a web-based tool, you can print your BOM using a couple of straightforward methods:</p>
               <ul>
-                <li><strong>Directly from your web browser:</strong> The application is built to be printer-friendly. Simply press <strong>Ctrl + P</strong> (Windows/Linux) or <strong>Cmd + P</strong> (Mac), or navigate to your browser's settings menu and select "Print."</li>
-                <li><strong>Export to a spreadsheet first (Recommended for formatting):</strong> If you want more control over page breaks, column widths, or custom formatting, export your build first using the <strong>File</strong> menu, then open and print the file using Microsoft Excel or your preferred spreadsheet application.</li>
+                <li><strong>Directly from your web browser:</strong> The application is built to be printer-friendly. Choose <strong>Export ▸ Print / Save as PDF</strong>, or press <strong>Ctrl + P</strong> (Windows/Linux) or <strong>Cmd + P</strong> (Mac).</li>
+                <li><strong>Export to a spreadsheet first (Recommended for formatting):</strong> If you want more control over page breaks, column widths, or custom formatting, choose <strong>Export ▸ Excel (.xlsx)</strong>, then open and print the file using Microsoft Excel or your preferred spreadsheet application.</li>
               </ul>
             </div>
           </details>
@@ -912,7 +1018,7 @@
           <details class="qa" open>
             <summary>Where is my project data and pricing information stored? Is it secure?</summary>
             <div class="qa-body">
-              <p>Yes, your data is completely secure. FabricBOM is designed with a strict privacy-first approach. All of your information—including your saved Project BOMs, uploaded price lists, and project details—is stored entirely <strong>locally on your own computer</strong>.</p>
+              <p>Yes, your data is completely secure. FabricBOM is designed with a strict privacy-first approach. All of your information—including your saved BOMs, uploaded price lists, and project details—is stored entirely <strong>locally on your own computer</strong>.</p>
             </div>
           </details>
 

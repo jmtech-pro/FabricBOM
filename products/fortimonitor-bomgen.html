@@ -409,7 +409,7 @@ tbody tr:nth-child(even) td { background: var(--forti-table-stripe); }
 <div class="card" style="margin-bottom:14px;">
   <div class="action-row">
     <button class="btn btn-primary" onclick="generateBOM()">Preview BOM</button>
-    <button class="btn btn-success" onclick="addToProjectBOM()">Add to Project BOM</button>
+    <button class="btn btn-success" onclick="addToProjectBOM()">Add to BOM</button>
     <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
     <span id="smsg"></span>
   </div>
@@ -602,7 +602,7 @@ function generateBOM() {
     packTier(agents, tiers).forEach(r => {
       rows.push({ sku: r.sku, desc: r.desc, qty: r.qty, kind: 'req', note: 'Annual (-12) fixed term · max 15 outbound checks/agent' });
     });
-    rows.push({ sku: '⚠', desc: 'End User Agent SKUs use fixed annual (-12) term — not subject to Project BOM term substitution', qty: null, kind: 'note', note: '' });
+    rows.push({ sku: '⚠', desc: 'End User Agent SKUs use fixed annual (-12) term — not subject to BOM term substitution', qty: null, kind: 'note', note: '' });
   }
 
   // ── STM / DEM Instances (fixed -12 SKUs per ordering guide) ───────────────
@@ -617,7 +617,7 @@ function generateBOM() {
     packTier(stm, tiers).forEach(r => {
       rows.push({ sku: r.sku, desc: r.desc, qty: r.qty, kind: 'req', note: 'Annual (-12) · 1 check from 1 location = 1 license · OnSight or Public PoP' });
     });
-    rows.push({ sku: '⚠', desc: 'STM SKUs use fixed annual (-12) term — not subject to Project BOM term substitution', qty: null, kind: 'note', note: '' });
+    rows.push({ sku: '⚠', desc: 'STM SKUs use fixed annual (-12) term — not subject to BOM term substitution', qty: null, kind: 'note', note: '' });
   }
 
   // ── FortiMonitor 100F Hardware ─────────────────────────────────────────────
@@ -735,7 +735,7 @@ function addToProjectBOM() {
     rows:    _lastRows,
     meta:    _lastMeta
   }, '*');
-  showStatus('Added to Project BOM ✓', 'ok');
+  showStatus('Added to BOM ✓', 'ok');
 }
 
 // ─── resetForm ────────────────────────────────────────────────────────────────

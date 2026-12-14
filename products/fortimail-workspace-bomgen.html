@@ -497,7 +497,7 @@ hr.section-sep { border: none; border-top: 1px solid var(--forti-border); margin
   <div class="card-body">
     <div class="actions">
       <button class="btn-primary" onclick="generateBOM()">Preview BOM</button>
-      <button class="btn-success" onclick="addToProjectBOM()">Add to Project BOM</button>
+      <button class="btn-success" onclick="addToProjectBOM()">Add to BOM</button>
       <button class="btn-ghost" onclick="resetForm()">Reset</button>
       <span id="smsg"></span>
     </div>
@@ -902,9 +902,9 @@ function addToProjectBOM() {
       rows:    _lastRows,
       meta:    _lastMeta,
     }, '*');
-    setStatus('✓ Added to Project BOM.', '#2E7D32');
+    setStatus('✓ Added to BOM.', '#2E7D32');
   } else {
-    setStatus('✓ BOM ready (open in FortiBOM to add to Project BOM).', '#2E7D32');
+    setStatus('✓ BOM ready (open in FortiBOM to add to BOM).', '#2E7D32');
   }
 }
 

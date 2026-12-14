@@ -337,7 +337,7 @@ tbody tr:nth-child(even) td { background:var(--forti-table-stripe); }
 <!-- ─── ACTION BUTTONS ───────────────────────────────────────────── -->
 <div class="btn-row" style="margin-bottom:20px;">
   <button class="btn-primary" onclick="generateBOM()">&#9654; Preview BOM</button>
-  <button class="btn-add" onclick="addToProjectBOM()">＋ Add to Project BOM</button>
+  <button class="btn-add" onclick="addToProjectBOM()">＋ Add to BOM</button>
   <button class="btn-reset" onclick="resetForm()">↺ Reset</button>
   <span id="smsg"></span>
 </div>
@@ -758,7 +758,7 @@ function addToProjectBOM() {
       rows:    _lastRows,
       meta:    _lastMeta,
     }, '*');
-    document.getElementById('smsg').textContent = '✓ Added to Project BOM';
+    document.getElementById('smsg').textContent = '✓ Added to BOM';
     setTimeout(() => { document.getElementById('smsg').textContent = ''; }, 3000);
   } catch(e) {
     document.getElementById('smsg').textContent = 'postMessage failed: '+e.message;
