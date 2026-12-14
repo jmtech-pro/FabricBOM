@@ -12,7 +12,7 @@
 // '/' at a domain root, '/a/b/app/' from a nested path. Never hardcoded.
 const SCOPE_DIR = new URL('./', self.location).pathname;
 
-const VERSION = 'v1.0.3.3.33';
+const VERSION = 'v1.0.3.3.34';
 
 // The directory is percent-encoded so it cannot contain the '|' delimiter.
 // That keeps namespaces of nested installs disjoint as string prefixes: a root
@@ -112,8 +112,14 @@ const SHELL = [
 ];
 
 self.addEventListener('install', event => {
+  // cache: 'reload' goes past the browser's own HTTP cache. Without it, a page
+  // the browser fetched minutes ago (GitHub Pages lets it keep one for up to
+  // 10 minutes) lands in the new version's cache and is served until the next
+  // release, so an update could show an old page next to a new one.
   event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then(cache => cache.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
