@@ -118,6 +118,49 @@ npx serve .
 python3 -m http.server 8080
 ```
 
+**Run as a Docker container:**
+
+The repo includes a `Dockerfile`, `compose.yaml` and `nginx.conf` that serve FabricBOM from a small, non-root nginx container on port 8080.
+
+```bash
+# Get the code
+git clone https://github.com/jmtech-pro/FabricBOM.git
+cd FabricBOM
+
+# Option 1 — Docker Compose (recommended)
+docker compose up -d --build
+
+# Option 2 — plain Docker
+docker build -t fabricbom:latest .
+docker run -d --name fabricbom --restart unless-stopped \
+  -p 8080:8080 --read-only --tmpfs /tmp \
+  --cap-drop ALL --security-opt no-new-privileges:true \
+  fabricbom:latest
+```
+
+Then browse to `http://<server>:8080`. To use another host port, change the left side of `8080:8080`.
+
+```bash
+# Check status and health
+docker compose ps
+curl http://localhost:8080/healthz
+
+# View logs
+docker compose logs -f
+
+# Update to the latest code and redeploy
+git pull
+docker compose up -d --build
+
+# Stop and remove
+docker compose down
+```
+
+Notes:
+
+- The browser only enables offline mode and "install as app" over HTTPS (or `localhost`). Over plain HTTP the app still works; put it behind a reverse proxy with a certificate for the full PWA experience.
+- All BOM data lives in each browser's IndexedDB and is tied to the site's address. Data saved on another copy of FabricBOM (for example the GitHub Pages site) does not carry over — export a backup there and import it here.
+
 **Basic workflow:**
 
 1. Select a product from the sidebar (use the search box at the top to filter quickly)
