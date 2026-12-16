@@ -1,0 +1,15 @@
+services:
+  fabricbom:
+    build: .
+    image: fabricbom:latest
+    container_name: fabricbom
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # change the left side to use a different host port
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
